@@ -7,7 +7,7 @@ SITE = B.parent
 D = B / 'data'
 NOINDEX = True          # muestra: al lanzar con el dominio real, poner False
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "13"
+V = "14"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
@@ -39,6 +39,22 @@ def fdate(s, year=True):
 
 def miles(n):
     return f'{n:,}'.replace(',', '.')
+
+
+# Espacios de publicidad (muestra: todos llevan a /publicidad/ hasta que haya avisos reales)
+PUB_TXT = {
+    'res': ('Tu marca, al lado de cada tiempo', 'Después de cada carrera, los corredores entran a buscar su posición. Este lugar lo ven todos.'),
+    'race': ('Tu marca en esta carrera', 'La ven los que se están por inscribir: un aviso por carrera o para toda la temporada.'),
+}
+def pub(kind):
+    t, d = PUB_TXT[kind]
+    return ('<aside class="pub" aria-label="Espacio publicitario"><a class="pub-in" href="{{R}}publicidad/">'
+            '<span class="pub-tag">Espacio publicitario</span><span class="pub-x"><b class="pub-t">' + t + '</b>'
+            '<span class="pub-s">' + d + '</span></span><span class="pub-cta">Quiero este lugar</span></a></aside>')
+def pub_strip():
+    tiles = ''.join('<a class="pub-logo" href="{{R}}publicidad/"><span>Tu logo</span></a>' for _ in range(6))
+    return ('<section class="sec pubs"><div class="wrap"><div class="pubs-h"><h2>Nos acompañan</h2>'
+            '<a class="btn line" href="{{R}}publicidad/">Sumá tu marca</a></div><div class="pub-logos">' + tiles + '</div></div></section>')
 
 
 def img(name, cls='', sizes='', lazy=True, attrs=''):
@@ -97,7 +113,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False, sitemap
 </main>
 <footer><div class="wrap foot-m on-ink">
 <div><a class="brand" href="{R}"><img src="{R}assets/img/logo-kmi.webp" width="58" height="58" alt="">Kilómetro Infinito</a><p>Cronometraje, clasificación y locución de carreras. Ayacucho, provincia de Buenos Aires. “Único límite, tu imaginación”.</p></div>
-<ul>{''.join(f'<li><a href="{R}{u}">{n}</a></li>' for n, u in NAV)}<li><a href="{R}inscripcion/">Cómo inscribirme</a></li><li><a href="{R}contacto/">Contacto</a></li><li><a href="{IG}" rel="noopener">Instagram</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul>
+<ul>{''.join(f'<li><a href="{R}{u}">{n}</a></li>' for n, u in NAV)}<li><a href="{R}inscripcion/">Cómo inscribirme</a></li><li><a href="{R}contacto/">Contacto</a></li><li><a href="{R}publicidad/">Publicitá en KMI</a></li><li><a href="{IG}" rel="noopener">Instagram</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul>
 </div><p class="wrap credit">Sitio hecho por <a href="https://tranqueraweb.com.ar" rel="noopener">Tranquera Digital</a>.</p></footer>
 {cta}
 <script src="{R}assets/script.js?v={V}" defer></script>
@@ -286,6 +302,8 @@ home = f'''
 <div><h2>De Rauch a Quequén</h2><p style="margin:16px 0 22px;max-width:44ch">Carreras con resultados en esta web, por localidad. Balcarce va primero, pero Ayacucho es la casa.</p><ul class="places">{place_list}</ul></div>
 </div></section>
 
+{pub_strip()}
+
 <section class="sec soft"><div class="wrap faqg">
 {img('corredoras-sonrientes-podio')}
 <div><h2 style="margin-bottom:22px">Lo que más nos preguntan</h2>
@@ -346,6 +364,7 @@ for r in RACES:
 <div><h2>Costo de inscripción</h2>{tiers}<p style="margin-top:18px">{esc(r.get('refund', ''))}</p><p style="margin-top:10px"><b>Incluye:</b> {esc(r['incl'])}</p>{f'<p style="margin-top:10px"><b>Premios:</b> {esc(r["prizes"])}</p>' if r.get('prizes') else ''}
 <p style="margin-top:10px"><b>En persona:</b> Bikes Amigorena, Colón 7199, Mar del Plata, o con nosotros en las carreras previas.</p></div>
 </div></section>
+<section class="sec" style="padding-block:0 clamp(28px,4vw,56px)"><div class="wrap">{pub("race")}</div></section>
 <section class="sec soft"><div class="wrap"><h2>Todas las categorías</h2><p style="margin-top:8px">Edad al 31 de diciembre de 2026.</p>{cats_html}</div></section>
 <script id="races-data" type="application/json">{json.dumps({r['id']: data}, ensure_ascii=False)}</script>'''
     elif r.get('incl'):
@@ -459,7 +478,7 @@ for f in glob.glob(str(D / 'results' / '*.json')):
     kind = 'general' if 'general' in d['title'].lower() else 'por categorías' if 'categ' in d['title'].lower() else ''
     tot = sum(len(s['rows']) for s in secs)
     bodyp = f'''<section class="ph"><div class="wrap{' ph-g' if fl else ''}"><div><p class="crumbs"><a href="{{{{R}}}}resultados/">Resultados</a></p><h1 class="mid">{esc(name)}</h1><p class="lead">{ser}{fdate(date)}{' · ' + esc(place) if place else ''} · {tot} en la clasificación{' ' + kind if kind else ''}</p>{sib}</div>{fl}</div></section>
-<section class="sec" id="res" style="padding-top:12px"><div class="wrap"><div class="tools"><input id="res-q" type="search" placeholder="Buscá tu nombre, placa o ciudad" aria-label="Filtrar la tabla">{f'<select id="res-cat" aria-label="Ir a la categoría"><option value="">Ir a la categoría</option>{opts}</select>' if len(secs) > 1 else ''}</div>{blocks}
+<section class="sec" id="res" style="padding-top:12px"><div class="wrap">{pub("res")}<div class="tools"><input id="res-q" type="search" placeholder="Buscá tu nombre, placa o ciudad" aria-label="Filtrar la tabla">{f'<select id="res-cat" aria-label="Ir a la categoría"><option value="">Ir a la categoría</option>{opts}</select>' if len(secs) > 1 else ''}</div>{blocks}
 <p class="small" style="margin-top:26px"><a href="{{{{R}}}}calendario/">Próximas carreras</a> · ¿Ves un error? <a href="mailto:{MAIL}">Escribinos</a></p></div></section>'''
     page(f'p/{slug}.html', f'{name} {date[:4]} | Clasificación{" " + kind if kind else ""}', f'Clasificación{" " + kind if kind else ""} de {name}, {fdate(date)}{", " + place if place else ""}: {tot} corredores, tiempos y posiciones. Cronometró KMI.', bodyp, 'resultados/')
     count_p += 1
@@ -543,6 +562,37 @@ insc = f'''<section class="ph"><div class="wrap"><h1>Cómo inscribirme</h1><p cl
 <section class="sec"><div class="wrap scene"><div class="pic rv">{img('corredoras-con-numero-mar-de-cobo')}</div><div><ol class="say" style="list-style:none">{''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in PASOS)}</ol><a class="btn" href="{{{{R}}}}calendario/">Elegir carrera</a></div></div></section>
 <section class="sec soft"><div class="wrap"><h2 style="margin-bottom:20px">Preguntas</h2>{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)}</div></section>'''
 page('inscripcion/index.html', 'Cómo inscribirme en una carrera de KMI | Paso a paso', 'Datos, transferencia y comprobante, todo desde la web: cómo inscribirte en las carreras con el crono de Kilómetro Infinito y a quién preguntarle.', insc, schema=[faq_schema(FAQ)])
+
+# ---------------------------------------------------------------- Publicidad (muestra pedida por Adrián, 27/11)
+PUB_WA = 'Hola Adrián! Quiero poner publicidad en la web de KMI. Mi marca es: '
+PUB_SPACES = [
+    ('res', 'En los resultados', 'Arriba de la tabla de cada carrera. Es lo más visitado: después de correr, todos entran a buscar su tiempo, y lo vuelven a mirar con la familia.'),
+    ('race', 'En cada carrera', 'En la página de la carrera, al lado del costo y la inscripción. Lo ve el que está por anotarse. Puede ser una sola carrera o toda la temporada.'),
+    ('home', 'En el inicio', 'En la franja "Nos acompañan", con tu logo y el link a tu web o tu Instagram.'),
+]
+def pub_mock(k):
+    if k == 'home':
+        return '<div class="mock" aria-hidden="true"><span class="mk-bar"></span><span class="mk-l"></span><div class="mk-logos"><i></i><i class="on"></i><i></i><i></i></div><span class="mk-l s"></span></div>'
+    if k == 'race':
+        return '<div class="mock" aria-hidden="true"><span class="mk-bar"></span><div class="mk-two"><span class="mk-b"></span><span class="mk-b"></span></div><span class="mk-ad"></span><span class="mk-l"></span></div>'
+    return '<div class="mock" aria-hidden="true"><span class="mk-bar"></span><span class="mk-l"></span><span class="mk-ad"></span><span class="mk-row"></span><span class="mk-row"></span><span class="mk-row"></span></div>'
+pub_cards = ''.join(f'<article class="pub-card">{pub_mock(k)}<h3>{t}</h3><p>{d}</p></article>' for k, t, d in PUB_SPACES)
+pub_wa = f'https://wa.me/{WA}?text={esc(PUB_WA)}'
+pubp = f"""<section class="ph"><div class="wrap"><h1>Publicitá en KMI</h1><p class="lead">Tu marca en la web donde los corredores del sudeste bonaerense miran el calendario, se inscriben y buscan sus tiempos.</p>
+<div class="btns" style="margin-top:22px"><a class="btn y" href="{pub_wa}" rel="noopener">Consultar por WhatsApp</a></div></div></section>
+<section class="sec"><div class="wrap"><dl class="pub-nums">
+<div><dt>{miles(S["events"])}</dt><dd>carreras con resultados en esta web</dd></div>
+<div><dt>{miles(S["runners"])}</dt><dd>corredores con su historial acá</dd></div>
+<div><dt>{miles(S["results_unique"])}</dt><dd>tiempos para buscar por nombre</dd></div>
+<div><dt>{S["places"]}</dt><dd>localidades, de Rauch a Quequén</dd></div>
+</dl></div></section>
+<section class="sec soft"><div class="wrap"><h2 style="margin-bottom:26px">Dónde aparece tu marca</h2><div class="pub-cards">{pub_cards}</div></div></section>
+<section class="sec"><div class="wrap two"><div><h2>Cómo es</h2>
+<ul class="pub-list"><li>Elegís el lugar y por cuánto tiempo: una carrera, un campeonato o el año.</li><li>Nos mandás tu logo o tu aviso, y el link a donde querés que vaya la gente.</li><li>Lo publicamos y queda andando en la web.</li></ul>
+<p style="margin-top:18px">El precio depende del lugar y del tiempo. Escribinos y te pasamos las opciones.</p><!-- A CONFIRMAR: precios y duraciones con Adrián -->
+<div class="btns" style="margin-top:22px"><a class="btn y" href="{pub_wa}" rel="noopener">Quiero publicitar</a><a class="btn line" href="mailto:{MAIL}?subject=Publicidad%20en%20la%20web%20de%20KMI">{MAIL}</a></div></div>
+{img('largada-mtb-arco-negro-peloton')}</div></section>"""
+page('publicidad/index.html', 'Publicidad en la web de KMI | Kilómetro Infinito', f'Poné tu marca en los resultados y el calendario de KMI: {miles(S["runners"])} corredores y {S["events"]} carreras del sudeste bonaerense. Consultá espacios y precios.', pubp)
 
 # ---------------------------------------------------------------- Inscribirme (formulario completo)
 OPEN = [r for r in RACES if r['open'] and not r.get('ext')]
