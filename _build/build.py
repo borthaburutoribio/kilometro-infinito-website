@@ -7,7 +7,7 @@ SITE = B.parent
 D = B / 'data'
 NOINDEX = True          # muestra: al lanzar con el dominio real, poner False
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "14"
+V = "15"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
@@ -557,7 +557,7 @@ fotos = f'''<section class="ph"><div class="wrap"><h1>Fotos</h1><p class="lead">
 page('fotos/index.html', 'Fotos y afiches de las carreras | Kilómetro Infinito', 'Fotos de largadas, barro y podios, y el archivo de afiches de las carreras cronometradas por KMI.', fotos, 'fotos/')
 
 # ---------------------------------------------------------------- Inscripción
-PASOS = [('Elegí tu carrera', 'En el calendario entrás a la carrera, elegís la modalidad y la rama, ponés tu año y ves tu categoría.'), ('Cargá tus datos', 'Tocás Inscribirme y completás nombre, DNI, fecha de nacimiento, celular y mail. Si ya te anotaste antes desde el mismo celular, se completan solos.'), ('Transferí y subí el comprobante', 'Te mostramos el monto de hoy y la cuenta. Transferís y subís la foto o el PDF del comprobante. Sin comprobante no queda hecha la preinscripción.'), ('Te confirmamos', 'Revisamos el pago y te confirmamos con el horario de acreditación y de largada. Y ya aparecés en la lista de inscriptos.')]
+PASOS = [('Elegí tu carrera', 'En el calendario entrás a la carrera, elegís la modalidad y la rama, ponés tu año y ves tu categoría.'), ('Cargá tus datos', 'Tocás Inscribirme y completás nombre, DNI, fecha de nacimiento, celular y mail. Si ya te anotaste antes desde el mismo celular, se completan solos.'), ('Transferí y subí el comprobante', 'Te mostramos el monto de hoy y la cuenta. Transferís y subís la foto o el PDF del comprobante. Sin comprobante no queda hecha la preinscripción.'), ('Te confirmamos', 'Te llega un mail apenas te anotás. Revisamos el pago y, cuando queda confirmada, te llega otro mail con tu categoría.')]
 insc = f'''<section class="ph"><div class="wrap"><h1>Cómo inscribirme</h1><p class="lead">Son cuatro pasos y se hacen todos desde la web. El precio sube por tramos, así que conviene no dejarlo para último momento.</p></div></section>
 <section class="sec"><div class="wrap scene"><div class="pic rv">{img('corredoras-con-numero-mar-de-cobo')}</div><div><ol class="say" style="list-style:none">{''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in PASOS)}</ol><a class="btn" href="{{{{R}}}}calendario/">Elegir carrera</a></div></div></section>
 <section class="sec soft"><div class="wrap"><h2 style="margin-bottom:20px">Preguntas</h2>{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)}</div></section>'''
@@ -653,7 +653,7 @@ ins = f'''<section class="ph"><div class="wrap"><h1>Inscribirme</h1><p class="le
 <p class="small" style="margin-top:12px">Sin comprobante no queda hecha la preinscripción.</p>
 <div class="nav-st"><button type="button" class="btn line" data-prev>Volver</button><button type="submit" class="btn y" id="i-send">Enviar preinscripción</button></div></fieldset>
 
-<div class="st done" data-st="5" hidden tabindex="-1"><h2>Listo, recibimos tu preinscripción</h2><p id="i-res"></p><p>Revisamos el pago a mano, de lunes a viernes a las 13 y a las 20, y te confirmamos con el horario de acreditación y de largada.</p><p class="small" id="i-demo" hidden>Versión de muestra: todavía no se guarda en la planilla de KMI.</p><div class="btns" style="margin-top:20px"><a class="btn line" id="i-lista" href="#" target="_blank" rel="noopener" hidden>Ver lista de inscriptos</a><a class="btn" href="{{{{R}}}}calendario/">Volver al calendario</a></div></div>
+<div class="st done" data-st="5" hidden tabindex="-1"><h2>Listo, recibimos tu preinscripción</h2><p id="i-res"></p><p>Te mandamos un mail con los datos. Revisamos el pago a mano, de lunes a viernes a las 13 y a las 20, y cuando quede confirmada te llega otro mail. Si no lo ves, fijate en Spam o Promociones.</p><p class="small" id="i-demo" hidden>Versión de muestra: todavía no se guarda en la planilla de KMI.</p><div class="btns" style="margin-top:20px"><a class="btn line" id="i-lista" href="#" target="_blank" rel="noopener" hidden>Ver lista de inscriptos</a><a class="btn" href="{{{{R}}}}calendario/">Volver al calendario</a></div></div>
 <p class="err" id="i-err" role="alert" hidden></p>
 </form></div></section>
 <script id="races-data" type="application/json">{json.dumps(races_map, ensure_ascii=False)}</script>
