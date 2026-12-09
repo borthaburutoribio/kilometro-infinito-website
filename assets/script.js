@@ -209,7 +209,7 @@
     const check = () => {
       if (n === 1) {
         const s = curPick(), race = RACES[sel.value];
-        if (!s || !s.mod) return 'Elegí en qué te anotás: Competitiva, Promocional o Principiantes.';
+        if (!s || !s.mod) return 'Elegí en qué te anotás (distancia o modalidad).';
         if (!s.g) return 'Elegí Damas o Caballeros.';
         if (!s.cat) return 'Poné tu año de nacimiento (4 números) para ver tu categoría.';
         if (!tierOf(race)) return 'La inscripción de esta carrera no está abierta hoy. Escribinos y lo vemos.';

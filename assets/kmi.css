@@ -450,3 +450,15 @@ tr.me td{background:#FFF3B8!important;font-weight:600}
 .mk-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk-b{height:34px}
 .mk-logos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mk-logos i{height:26px}.mock .mk-logos i.on{background:var(--gold)}
 .pub-list{padding-left:1.1em;display:grid;gap:8px;margin-top:16px}
+
+/* tarjeta de carrera sin afiche todavía */
+.lineup .fl-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center;background:var(--night)}
+.fl-ph b{font-size:clamp(4rem,9vw,6.5rem);line-height:.9;color:var(--gold);letter-spacing:-.04em}
+.fl-ph span{font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.fl-ph small{margin-top:10px;font-size:.8125rem;opacity:.7}
+/* franja de publicidad arriba de todo (pedido de Adrián, 9/12) */
+.pub-top{display:flex;justify-content:center;align-items:center;gap:6px;min-height:34px;padding:5px var(--m);background:var(--gold);color:var(--night);font-size:.875rem;font-weight:500;text-decoration:none;text-align:center;line-height:1.25}
+.pub-top b{font-weight:700;text-decoration:underline 2px;text-underline-offset:3px}
+.pub-top b::after{content:" →"}
+.pub-top:hover b{text-decoration-color:transparent}
+@media(max-width:520px){.pub-top span{display:none}}

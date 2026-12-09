@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01",
+ "actualizado": "2026-12-09",
  "anio_referencia": 2026,
  "carreras": [
   {
@@ -220,8 +220,8 @@
    "sede": "Cicles Club Ayacucho, Moreno esquina Arenales",
    "mapa": "https://maps.app.goo.gl/GJ5sBAbbQz1abSqG6",
    "tipo": "1° Rural Bike Nocturno, contrarreloj individual",
-   "estado": "Inscripción abierta hasta el 10 de diciembre",
-   "inscripcion_abierta": true,
+   "estado": "Postergada: la nueva fecha la avisamos acá",
+   "inscripcion_abierta": false,
    "cierre_inscripcion": "2026-12-10",
    "horarios": [
     "18 a 20 hs: Acreditación",
@@ -237,7 +237,7 @@
    "organiza": "Cicles Club Ayacucho",
    "info": "2296-406020 (Ricardo)",
    "link": "calendario/caminos-de-luna-2026/",
-   "inscribirme": "inscribirme/?c=caminos-de-luna-2026",
+   "inscribirme": "",
    "lista_inscriptos": "",
    "tramos": [
     {
@@ -350,27 +350,409 @@
    }
   },
   {
+   "id": "batan-run-2027",
+   "nombre": "Batán Run, 2ª edición",
+   "fecha": "2027-03-06",
+   "lugar": "Batán",
+   "sede": "Predio El Mojón",
+   "mapa": "https://maps.app.goo.gl/xhChCMjd56Zw2gug8",
+   "tipo": "Running, 5K y 10K",
+   "estado": "Inscripción abierta hasta el 3 de marzo",
+   "inscripcion_abierta": true,
+   "cierre_inscripcion": "2027-03-03",
+   "horarios": [
+    "Viernes 5/3, 10 a 18 hs: Acreditación",
+    "Sábado 6/3, 10 a 13.30 hs: Acreditación",
+    "Sábado 6/3, 14.30 hs: Largada",
+    "17 hs aprox.: Premiación"
+   ],
+   "distancias": {
+    "5k": "5 km",
+    "10k": "10 km"
+   },
+   "campeonato": "",
+   "incluye": "Remera técnica, seguro y asistencia médica, hidratación y fruta, dorsal, medalla finisher y kit.",
+   "organiza": "Batán Bike Team",
+   "info": "223 436-0342 (Marcelo) · 223 504-9446 (Walter)",
+   "link": "calendario/batan-run-2027/",
+   "inscribirme": "inscribirme/?c=batan-run-2027",
+   "lista_inscriptos": "",
+   "tramos": [
+    {
+     "desde": "2026-12-10",
+     "hasta": "2027-01-15",
+     "5k": 60000,
+     "10k": 80000
+    },
+    {
+     "desde": "2027-01-16",
+     "hasta": "2027-03-03",
+     "5k": 70000,
+     "10k": 90000
+    }
+   ],
+   "categorias": {
+    "5k": {
+     "damas": [
+      [
+       "5K Damas hasta 29",
+       0,
+       29
+      ],
+      [
+       "5K Damas 30 a 39",
+       30,
+       39
+      ],
+      [
+       "5K Damas 40 a 49",
+       40,
+       49
+      ],
+      [
+       "5K Damas 50 a 59",
+       50,
+       59
+      ],
+      [
+       "5K Damas 60 y más",
+       60,
+       200
+      ]
+     ],
+     "caballeros": [
+      [
+       "5K Caballeros hasta 29",
+       0,
+       29
+      ],
+      [
+       "5K Caballeros 30 a 39",
+       30,
+       39
+      ],
+      [
+       "5K Caballeros 40 a 49",
+       40,
+       49
+      ],
+      [
+       "5K Caballeros 50 a 59",
+       50,
+       59
+      ],
+      [
+       "5K Caballeros 60 y más",
+       60,
+       200
+      ]
+     ]
+    },
+    "10k": {
+     "damas": [
+      [
+       "10K Damas hasta 29",
+       0,
+       29
+      ],
+      [
+       "10K Damas 30 a 39",
+       30,
+       39
+      ],
+      [
+       "10K Damas 40 a 49",
+       40,
+       49
+      ],
+      [
+       "10K Damas 50 a 59",
+       50,
+       59
+      ],
+      [
+       "10K Damas 60 y más",
+       60,
+       200
+      ]
+     ],
+     "caballeros": [
+      [
+       "10K Caballeros hasta 29",
+       0,
+       29
+      ],
+      [
+       "10K Caballeros 30 a 39",
+       30,
+       39
+      ],
+      [
+       "10K Caballeros 40 a 49",
+       40,
+       49
+      ],
+      [
+       "10K Caballeros 50 a 59",
+       50,
+       59
+      ],
+      [
+       "10K Caballeros 60 y más",
+       60,
+       200
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "vuelta-mtb-batan-2027",
-   "nombre": "9ª Vuelta de MTB Rural a Batán",
+   "nombre": "9ª Vuelta MTB Rural a Batán",
    "fecha": "2027-03-07",
    "lugar": "Batán",
-   "sede": "",
-   "mapa": "",
-   "tipo": "MTB rural",
-   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
-   "inscripcion_abierta": false,
-   "cierre_inscripcion": "",
-   "horarios": [],
-   "distancias": {},
-   "campeonato": "",
-   "incluye": "",
-   "organiza": "",
-   "info": "",
+   "sede": "Predio El Mojón",
+   "mapa": "https://maps.app.goo.gl/xhChCMjd56Zw2gug8",
+   "tipo": "MTB, gravel y e-bike",
+   "estado": "Inscripción abierta hasta el 4 de marzo",
+   "inscripcion_abierta": true,
+   "cierre_inscripcion": "2027-03-04",
+   "horarios": [
+    "Sábado 6/3, 15 a 18 hs: Acreditación en el predio El Mojón",
+    "Domingo 7/3, 7 a 8.30 hs: Acreditación",
+    "Domingo 7/3, 9.30 hs: Largada",
+    "14 hs aprox.: Premiación"
+   ],
+   "distancias": {
+    "competitiva": "78 km, 2 vueltas",
+    "pro_copa_argentina": "78 km, 2 vueltas",
+    "gravel": "78 km, 2 vueltas",
+    "promocional": "39 km, 1 vuelta",
+    "principiante": "22 km, 1 vuelta"
+   },
+   "campeonato": "Copa Argentina de Rural Bike",
+   "incluye": "Medalla finisher, número, seguro, kit del corredor, 3 puestos de hidratación en el circuito y fruta e hidratación en la llegada, 2 ambulancias con médicos y 5 puestos de primeros auxilios.",
+   "organiza": "Batán Bike Team",
+   "info": "223 436-0342 (Marcelo) · 223 504-9446 (Walter)",
    "link": "calendario/vuelta-mtb-batan-2027/",
-   "inscribirme": "",
+   "inscribirme": "inscribirme/?c=vuelta-mtb-batan-2027",
    "lista_inscriptos": "",
-   "tramos": [],
-   "categorias": {}
+   "tramos": [
+    {
+     "desde": "2026-12-11",
+     "hasta": "2027-01-15",
+     "competitiva": 120000,
+     "pro_copa_argentina": 120000,
+     "gravel": 120000,
+     "promocional": 80000,
+     "principiante": 60000
+    },
+    {
+     "desde": "2027-01-16",
+     "hasta": "2027-02-16",
+     "competitiva": 130000,
+     "pro_copa_argentina": 130000,
+     "gravel": 130000,
+     "promocional": 90000,
+     "principiante": 70000
+    },
+    {
+     "desde": "2027-02-17",
+     "hasta": "2027-03-04",
+     "competitiva": 150000,
+     "pro_copa_argentina": 150000,
+     "gravel": 150000,
+     "promocional": 100000,
+     "principiante": 80000
+    }
+   ],
+   "categorias": {
+    "competitiva": {
+     "damas": [
+      [
+       "Damas A",
+       0,
+       29
+      ],
+      [
+       "Damas B",
+       30,
+       39
+      ],
+      [
+       "Damas C",
+       40,
+       49
+      ],
+      [
+       "Damas D",
+       50,
+       200
+      ]
+     ],
+     "caballeros": [
+      [
+       "Elite",
+       18,
+       34
+      ],
+      [
+       "Master A",
+       35,
+       39
+      ],
+      [
+       "Master B1",
+       40,
+       44
+      ],
+      [
+       "Master B2",
+       45,
+       49
+      ],
+      [
+       "Master C1",
+       50,
+       54
+      ],
+      [
+       "Master C2",
+       55,
+       59
+      ],
+      [
+       "Master D1",
+       60,
+       64
+      ],
+      [
+       "Master D2",
+       65,
+       69
+      ],
+      [
+       "Master E",
+       70,
+       200
+      ]
+     ]
+    },
+    "pro_copa_argentina": {
+     "damas": [
+      [
+       "Damas PRO",
+       0,
+       200
+      ]
+     ],
+     "caballeros": [
+      [
+       "Caballeros PRO libre",
+       0,
+       200
+      ]
+     ]
+    },
+    "gravel": {
+     "damas": [
+      [
+       "Gravel Damas, única",
+       0,
+       200
+      ]
+     ],
+     "caballeros": [
+      [
+       "Gravel Caballeros, única",
+       0,
+       200
+      ]
+     ]
+    },
+    "promocional": {
+     "damas": [
+      [
+       "Promo Damas A",
+       0,
+       39
+      ],
+      [
+       "Promo Damas B",
+       40,
+       49
+      ],
+      [
+       "Promo Damas C",
+       50,
+       59
+      ],
+      [
+       "Promo Damas D",
+       60,
+       200
+      ]
+     ],
+     "caballeros": [
+      [
+       "Promo Caballeros A",
+       0,
+       39
+      ],
+      [
+       "Promo Caballeros B",
+       40,
+       49
+      ],
+      [
+       "Promo Caballeros C",
+       50,
+       59
+      ],
+      [
+       "Promo Caballeros D",
+       60,
+       200
+      ]
+     ]
+    },
+    "principiante": {
+     "damas": [
+      [
+       "Principiantes Damas A",
+       0,
+       39
+      ],
+      [
+       "Principiantes Damas B",
+       40,
+       49
+      ],
+      [
+       "Principiantes Damas C",
+       50,
+       200
+      ]
+     ],
+     "caballeros": [
+      [
+       "Principiantes Caballeros A",
+       0,
+       39
+      ],
+      [
+       "Principiantes Caballeros B",
+       40,
+       49
+      ],
+      [
+       "Principiantes Caballeros C",
+       50,
+       200
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "vuelta-escuela-granja-2027",
@@ -390,6 +772,121 @@
    "organiza": "",
    "info": "",
    "link": "calendario/vuelta-escuela-granja-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
+   "id": "vuelta-a-gardey-2027",
+   "nombre": "11ª Vuelta a Gardey",
+   "fecha": "2027-05-30",
+   "lugar": "Gardey",
+   "sede": "",
+   "mapa": "",
+   "tipo": "En parejas",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/vuelta-a-gardey-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
+   "id": "rally-cross-miramar-2027",
+   "nombre": "6º Rally Cross Miramar",
+   "fecha": "2027-06-06",
+   "lugar": "Miramar",
+   "sede": "",
+   "mapa": "",
+   "tipo": "Rally cross",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/rally-cross-miramar-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
+   "id": "rally-mtb-mar-de-las-pampas-2027",
+   "nombre": "4º Rally MTB Mar de las Pampas",
+   "fecha": "2027-08-08",
+   "lugar": "Mar de las Pampas",
+   "sede": "",
+   "mapa": "",
+   "tipo": "Rally MTB",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/rally-mtb-mar-de-las-pampas-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
+   "id": "desafio-de-los-leones-2027",
+   "nombre": "9º Desafío de los Leones",
+   "fecha": "2027-09-05",
+   "lugar": "Balcarce",
+   "sede": "",
+   "mapa": "",
+   "tipo": "En parejas",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/desafio-de-los-leones-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
+   "id": "vuelta-a-azucena-2027",
+   "nombre": "3ª Vuelta a Azucena",
+   "fecha": "2027-09-12",
+   "lugar": "Azucena",
+   "sede": "",
+   "mapa": "",
+   "tipo": "",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/vuelta-a-azucena-2027/",
    "inscribirme": "",
    "lista_inscriptos": "",
    "tramos": [],
