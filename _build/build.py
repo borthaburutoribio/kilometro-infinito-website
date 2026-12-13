@@ -710,7 +710,7 @@ ins = f'''<section class="ph"><div class="wrap"><h1>Inscribirme</h1><p class="le
 
 <fieldset class="st" data-st="3" hidden><legend>3. Transferí</legend>
 <div class="pay"><p class="small">Monto de hoy</p><p class="pay-m" id="i-monto">-</p><p class="small" id="i-tramo"></p>
-<dl class="facts"><dt>Alias</dt><dd><b id="i-alias">{PAGO['alias']}</b> <button type="button" class="copy" data-copy="i-alias">Copiar</button></dd><dt>CBU</dt><dd><span id="i-cbu">{PAGO['cbu']}</span> <button type="button" class="copy" data-copy="i-cbu">Copiar</button></dd><dt>Titular</dt><dd id="i-tit">{PAGO['titular']}</dd><dt>CUIT</dt><dd id="i-cuit"></dd><dt>Banco</dt><dd id="i-banco"></dd></dl>
+<dl class="facts"><dt>Alias</dt><dd><b id="i-alias">-</b> <button type="button" class="copy" data-copy="i-alias">Copiar</button></dd><dt>CBU</dt><dd><span id="i-cbu">-</span> <button type="button" class="copy" data-copy="i-cbu">Copiar</button></dd><dt>Titular</dt><dd id="i-tit">-</dd><dt>CUIT</dt><dd id="i-cuit"></dd><dt>Banco</dt><dd id="i-banco"></dd></dl>
 <p class="small">Cuando hagas la transferencia, guardá la captura del comprobante: la subís en el paso siguiente.</p></div>
 <div class="nav-st"><button type="button" class="btn line" data-prev>Volver</button><button type="button" class="btn y" data-next>Ya transferí</button></div></fieldset>
 
