@@ -373,13 +373,13 @@ tr.me td{background:#FFF3B8!important;font-weight:600}
 .cp .cp-y{width:100%;min-height:52px;padding:10px 18px;border:0;border-radius:var(--r-s);background:#fff;color:var(--text);font:600 1.125rem "Plus Jakarta Sans",sans-serif}
 
 /* Inscripción completa */
-.ins{max-width:760px;margin-inline:auto;scroll-margin-top:92px}
+.ins{max-width:760px;margin-inline:auto;scroll-margin-top:130px}
 .steps{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:st}
 .steps li{counter-increment:st;font-size:.8125rem;font-weight:600;color:var(--mute);padding-top:10px;border-top:4px solid var(--line)}
 .steps li::before{content:counter(st) ". "}
 .steps li.on{color:var(--text);border-color:var(--gold)}
 .steps li.ok{color:var(--text);border-color:var(--blue)}
-.st{border:0;padding:0;margin:0;min-width:0;scroll-margin-top:96px}
+.st{border:0;padding:0;margin:0;min-width:0;scroll-margin-top:130px}
 .st legend{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:700;letter-spacing:-.03em;margin-bottom:16px;padding:0}
 .st .tool{margin-top:16px}
 .flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
@@ -462,3 +462,29 @@ tr.me td{background:#FFF3B8!important;font-weight:600}
 .pub-top b::after{content:" →"}
 .pub-top:hover b{text-decoration-color:transparent}
 @media(max-width:520px){.pub-top span{display:none}}
+
+/* lo que está oculto, está oculto (los botones .btn lo pisaban) */
+[hidden]{display:none!important}
+/* modalidades en una sola línea (pedido de Adrián, 11/12) */
+.seg-mod{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;container-type:inline-size}
+.seg-mod .seg-b{min-width:0;min-height:56px;padding:8px 4px;font-size:.9375rem;line-height:1.2;text-align:center}
+.seg-mod .seg-b span{font-size:.75rem;white-space:nowrap}
+@media(min-width:861px){.seg-mod .seg-b{font-size:clamp(.75rem,1vw,.9375rem)}.seg-mod .seg-b span{font-size:clamp(.6875rem,.82vw,.75rem)}.ins .seg-mod .seg-b{font-size:.9375rem}}
+@media(max-width:560px){.seg-mod .seg-b{font-size:.875rem}.seg-mod[style*="5"]{grid-template-columns:repeat(6,minmax(0,1fr))}.seg-mod[style*="5"] .seg-b{grid-column:span 2}.seg-mod[style*="5"] .seg-b:nth-child(n+4){grid-column:span 3}}
+.cp-ys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cp .cp-y2{width:100%;min-height:52px;padding:10px 18px;border:0;border-radius:var(--r-s);background:#fff;color:var(--text);font:600 1.125rem "Plus Jakarta Sans",sans-serif}
+@media(max-width:560px){.cp-ys{grid-template-columns:1fr}}
+/* barra de la carrera: reloj, lista e inscripción */
+.race-bar{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:700px){.race-bar{grid-template-columns:minmax(0,1fr)}.race-bar .btns .btn{flex:1 1 auto;padding-inline:16px}}
+/* lista de inscriptos */
+.l-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+@media(max-width:760px){.l-top{grid-template-columns:minmax(0,1fr)}}
+.l-n{margin-top:26px;font-weight:700;font-size:var(--lead);letter-spacing:-.02em}
+.l-cat{margin-top:30px}
+.l-cat h2{font-size:1.25rem;letter-spacing:-.02em;padding-bottom:10px;border-bottom:3px solid var(--gold)}
+.l-cat h2 span{font-weight:500;color:var(--mute);margin-left:4px}
+.l-cat ul{list-style:none;padding:0;margin:0}
+.l-cat li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.l-cat li span{color:var(--mute)}
+@media(min-width:760px){.pub-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

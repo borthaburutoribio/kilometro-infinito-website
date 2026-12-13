@@ -7,12 +7,13 @@ SITE = B.parent
 D = B / 'data'
 NOINDEX = True          # muestra: al lanzar con el dominio real, poner False
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "16"
+V = "17"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
 # A CONFIRMAR con Adrián: datos de la cuenta para transferir.
 PAGO = {'alias': 'lorem.ipsum.kmi', 'cbu': '0000000000000000000000', 'titular': 'Lorem Ipsum (a confirmar)'}
+PAGO_BATAN = {'alias': 'Batanbike.mtb', 'cbu': '0110157330015713591283', 'titular': 'Marcelo Bonelli', 'cuit': '23-22916315-9', 'banco': 'Banco Nación'}  # Adrián, 11/12/2026
 # Cada carrera puede tener su propia cuenta ('pago': {...}) y, si inscribe el organizador, su link ('ext': 'https://...').
 def pago_de(r): return r.get('pago') or PAGO
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSegLqTnWHF24_hhah0eCGhpEGIKlq71XwLnVv1Ek3I0skuifA/viewform'
@@ -135,11 +136,11 @@ def finder(pid='home', on_ink=True, label='Escribí tu nombre o apellido'):
 
 
 FAQ = [
- ('¿Cómo me inscribo en una carrera?', 'Entrás a la carrera en el calendario y tocás Inscribirme. Cargás tus datos, ves a qué cuenta transferir, pagás y subís la foto del comprobante ahí mismo. Sin comprobante no queda hecha la preinscripción. Después te confirmamos, con el horario de acreditación y de largada.'),
+ ('¿Cómo me inscribo en una carrera?', 'Entrás a la carrera en el calendario y tocás Inscribirme. Cargás tus datos, ves a qué cuenta transferir, pagás y subís la foto del comprobante ahí mismo. Sin comprobante no queda hecha la inscripción. Después te confirmamos, con el horario de acreditación y de largada.'),
  ('¿Cuándo me confirman?', 'Revisamos los pagos a mano, de lunes a viernes, a las 13 y a las 20. Por lo general no pasan más de 24 horas. Revisá también la carpeta de spam.'),
  ('¿Puedo anotarme por WhatsApp o por redes?', 'Por redes y por WhatsApp no tomamos inscripciones. Anotate desde la página de la carrera, o anotate en persona en Bikes Amigorena (Colón 7199, Mar del Plata) o con nosotros en las carreras previas.'),
  ('¿En qué categoría corro?', 'Se inscribe por año de nacimiento: se toma la edad que vas a tener al 31 de diciembre. En la página de cada carrera elegís la modalidad y la rama, ponés tu año y te dice tu categoría.'),
- ('Me anoté y no puedo ir. ¿Me devuelven la plata?', 'Lo que dice el reglamento de Caminos de Luna: lo abonado no se devuelve, pero se puede transferir a otra persona hasta el 4 de diciembre. Cada sede fija su regla, así que fijate en la página de tu carrera.'),
+ ('Me anoté y no puedo ir. ¿Me devuelven la plata?', 'Cada organizador fija su regla. Fijate en la página de tu carrera y, si tenés dudas, llamá al número de Informes que figura ahí.'),
  ('¿Cuándo salen los resultados?', 'En general el mismo día de la carrera, acá en la web. Por categoría y por general. Con tu nombre también encontrás todas tus carreras anteriores.'),
  ('Quiero cronometrar mi carrera. ¿Qué hago?', 'Contanos fecha, lugar y cuántos corredores esperás, y te pasamos un presupuesto. Vas a Cronometraje, completás cuatro datos y nos llega por WhatsApp.'),
 ]
@@ -169,13 +170,13 @@ RACES = [
   'cats': {'comp': {'d': DAM_COMP, 'c': CAB_COMP}, 'promo': {'d': [['Promo Damas A', 0, 39], ['Promo Damas B', 40, 49], ['Promo Damas C', 50, 200]], 'c': [['Promo Caballeros A', 0, 39], ['Promo Caballeros B', 40, 49], ['Promo Caballeros C', 50, 59], ['Promo Caballeros D', 60, 200]]},
            'prin': {'d': [['Damas Principiantes A', 0, 44], ['Damas Principiantes B', 45, 200]], 'c': [['Caballeros Principiantes A', 0, 44], ['Caballeros Principiantes B', 45, 200]]}}},
  {'id': 'caminos-de-luna-2026', 'old': 'caminos-de-luna-sabado-12-de-diciembre', 'name': 'Caminos de Luna', 'date': '2026-12-12', 'start': '2026-12-12T20:30:00-03:00', 'flyer': '2026-11-01_002.jpg',
-  'place': 'Ayacucho', 'venue': 'Cicles Club Ayacucho, Moreno esquina Arenales', 'map': 'https://maps.app.goo.gl/GJ5sBAbbQz1abSqG6', 'org': 'Cicles Club Ayacucho', 'mode': '1° Rural Bike Nocturno, contrarreloj individual', 'status': 'Postergada: la nueva fecha la avisamos acá', 'open': False,
+  'place': 'Ayacucho', 'venue': 'Cicles Club Ayacucho, Moreno esquina Arenales', 'map': 'https://maps.app.goo.gl/GJ5sBAbbQz1abSqG6', 'org': 'Cicles Club Ayacucho', 'mode': '1° Rural Bike Nocturno, contrarreloj individual', 'status': 'Postergada: la nueva fecha la avisamos acá', 'open': False, 'tbd': True,
   'sched': [('18 a 20 hs', 'Acreditación'), ('20.30 hs', 'Inicio de la competencia'), ('22.30 hs aprox.', 'Premiación')], 'dist': {'comp': '45 km, 1 vuelta', 'promo': '45 km, 1 vuelta'}, 'champ': '',
   'incl': 'Kit del corredor, seguro, placa, asistencia sanitaria y clasificación. Hay cantina.', 'prizes': '1º al 5º en todas las categorías. 1º al 3º en ambas generales competitivas.', 'refund': 'Lo abonado no se devuelve si decidís no correr, pero podés transferirlo a otra persona hasta el 4 de diciembre.',
   'insc': '', 'info': '2296-406020 (Ricardo)', 'infoTel': '+542296406020',
   'tiers': [{'from': '2026-10-01', 'to': '2026-10-30', 'comp': 45000, 'promo': 40000}, {'from': '2026-10-31', 'to': '2026-11-27', 'comp': 55000, 'promo': 50000}, {'from': '2026-11-28', 'to': '2026-12-10', 'comp': 70000, 'promo': 65000}],
   'cats': {'comp': {'d': DAM_COMP, 'c': CAB_COMP[:6] + [['Master D', 60, 200]]}, 'promo': {'d': [['Promo Damas A', 0, 39], ['Promo Damas B', 40, 200]], 'c': [['Promo Caballeros A', 0, 39], ['Promo Caballeros B', 40, 54], ['Promo Caballeros C', 55, 200]]}}},
- {'id': 'batan-run-2027', 'old': 'batan-run-2da-edicion-06marzo2027-batan', 'name': 'Batán Run, 2ª edición', 'date': '2027-03-06', 'start': '2027-03-06T14:30:00-03:00', 'flyer': '2027-03-06_run.jpg', 'year': 2027,
+ {'id': 'batan-run-2027', 'old': 'batan-run-2da-edicion-06marzo2027-batan', 'name': 'Batán Run, 2ª edición', 'date': '2027-03-06', 'start': '2027-03-06T14:30:00-03:00', 'flyer': '2027-03-06_run.jpg', 'year': 2027, 'pago': PAGO_BATAN, 'band': 'largada-running-arco-rojo',
   'place': 'Batán', 'venue': 'Predio El Mojón', 'map': 'https://maps.app.goo.gl/xhChCMjd56Zw2gug8', 'org': 'Batán Bike Team', 'mode': 'Running, 5K y 10K', 'status': 'Inscripción abierta hasta el 3 de marzo', 'open': True,
   'sched': [('Viernes 5/3, 10 a 18 hs', 'Acreditación'), ('Sábado 6/3, 10 a 13.30 hs', 'Acreditación'), ('Sábado 6/3, 14.30 hs', 'Largada'), ('17 hs aprox.', 'Premiación')], 'dist': {'5k': '5 km', '10k': '10 km'}, 'champ': '',
   'incl': 'Remera técnica, seguro y asistencia médica, hidratación y fruta, dorsal, medalla finisher y kit.', 'prizes': 'Medallones del 1º al 3º de cada categoría. Trofeos del 1º al 5º de las generales. Premio al team más numeroso y al mejor atleta de Batán, dama y caballero, en 10K.',
@@ -184,23 +185,24 @@ RACES = [
   'tiers': [{'from': '2026-12-10', 'to': '2027-01-15', '5k': 60000, '10k': 80000}, {'from': '2027-01-16', 'to': '2027-03-03', '5k': 70000, '10k': 90000}],
   'cats': {m: {'d': [[f'{m.upper()} Damas hasta 29', 0, 29], [f'{m.upper()} Damas 30 a 39', 30, 39], [f'{m.upper()} Damas 40 a 49', 40, 49], [f'{m.upper()} Damas 50 a 59', 50, 59], [f'{m.upper()} Damas 60 y más', 60, 200]],
                'c': [[f'{m.upper()} Caballeros hasta 29', 0, 29], [f'{m.upper()} Caballeros 30 a 39', 30, 39], [f'{m.upper()} Caballeros 40 a 49', 40, 49], [f'{m.upper()} Caballeros 50 a 59', 50, 59], [f'{m.upper()} Caballeros 60 y más', 60, 200]]} for m in ('5k', '10k')}},
- {'id': 'vuelta-mtb-batan-2027', 'old': '9na-vuelta-mtb-rural-batan-copa', 'name': '9ª Vuelta MTB Rural a Batán', 'date': '2027-03-07', 'start': '2027-03-07T09:30:00-03:00', 'flyer': '2027-03-07_mtb.jpg', 'year': 2027,
+ {'id': 'vuelta-mtb-batan-2027', 'old': '9na-vuelta-mtb-rural-batan-copa', 'name': '9ª Vuelta MTB Rural a Batán', 'date': '2027-03-07', 'start': '2027-03-07T09:30:00-03:00', 'flyer': '2027-03-07_mtb.jpg', 'year': 2027, 'pago': PAGO_BATAN, 'band': 'ciclista-barro-bosque',  # Adrián va a mandar fotos de Batán para 'band'
+ 
   'place': 'Batán', 'venue': 'Predio El Mojón', 'map': 'https://maps.app.goo.gl/xhChCMjd56Zw2gug8', 'org': 'Batán Bike Team', 'mode': 'MTB, gravel y e-bike', 'status': 'Inscripción abierta hasta el 4 de marzo', 'open': True, 'series': 'vuelta-mtb-batan',
   'sched': [('Sábado 6/3, 15 a 18 hs', 'Acreditación en el predio El Mojón'), ('Domingo 7/3, 7 a 8.30 hs', 'Acreditación'), ('Domingo 7/3, 9.30 hs', 'Largada'), ('14 hs aprox.', 'Premiación')],
-  'dist': {'comp': '78 km, 2 vueltas', 'pro': '78 km, 2 vueltas', 'grav': '78 km, 2 vueltas', 'promo': '39 km, 1 vuelta', 'prin': '22 km, 1 vuelta'}, 'champ': 'Copa Argentina de Rural Bike',
+  'dist': {'comp': '78 km, 2 vueltas', 'pro': '78 km, 2 vueltas, con licencia Facimo', 'grav': '78 km, 2 vueltas', 'promo': '39 km, 1 vuelta', 'prin': '22 km, 1 vuelta'}, 'champ': 'Copa Argentina de Rural Bike',
   'incl': 'Medalla finisher, número, seguro, kit del corredor, 3 puestos de hidratación en el circuito y fruta e hidratación en la llegada, 2 ambulancias con médicos y 5 puestos de primeros auxilios.',
   'prizes': 'Del 1º al 5º en todas las categorías. Generales competitivas del 1º al 10º, damas y caballeros (incluye la PRO Copa Argentina); promocionales y principiantes del 1º al 5º. Jersey de campeón Copa Argentina y de ganadores de las categorías competitivas. Premio al mejor corredor de Batán, dama y caballero. En efectivo para la general competitiva, damas y caballeros: $ 300.000 al 1º, $ 250.000 al 2º, $ 200.000 al 3º, $ 180.000 al 4º, $ 150.000 al 5º, $ 120.000 al 6º y $ 100.000 del 7º al 10º.',
   'centros': 'Mar del Plata: GoldenBike, Alberti 1266. Tandil: PF Bike, San Lorenzo 441. Necochea: Martínez Bike, Diagonal San Martín 1217. Tres Arroyos: Greco’s Bike Store, Alte. Blanco Escalada 6211. Chascomús: BjBike, Alvear 607. La Plata: Wayra Cycling, Camino Centenario entre 403 y 405, Villa Elisa. Quilmes Oeste: Servis Bike, Fornabaio 2104 esq. Marconi. Morón: Nitro Bike, Salta 490.',
   'note': 'Pagando en los centros de inscripción, 10% menos. Los menores de edad necesitan una autorización de su padre, madre o tutor.',
   'insc': '', 'info': '223 436-0342 (Marcelo) · 223 504-9446 (Walter)', 'infoTel': '+542234360342',
-  # A CONFIRMAR: competitiva del 1er período se ve cortada en el Blogger ("$$108.000)"): 120.000 sale de 108.000 + 10%. Gravel y PRO con el precio de la competitiva.
+  # Precios confirmados por Adrián el 11/12: gravel y PRO pagan lo mismo que la competitiva.
   'tiers': [{'from': '2026-12-11', 'to': '2027-01-15', 'comp': 120000, 'pro': 120000, 'grav': 120000, 'promo': 80000, 'prin': 60000},
             {'from': '2027-01-16', 'to': '2027-02-16', 'comp': 130000, 'pro': 130000, 'grav': 130000, 'promo': 90000, 'prin': 70000},
             {'from': '2027-02-17', 'to': '2027-03-04', 'comp': 150000, 'pro': 150000, 'grav': 150000, 'promo': 100000, 'prin': 80000}],
   'cats': {'comp': {'d': [['Damas A', 0, 29], ['Damas B', 30, 39], ['Damas C', 40, 49], ['Damas D', 50, 200]],
                     'c': [['Elite', 18, 34], ['Master A', 35, 39], ['Master B1', 40, 44], ['Master B2', 45, 49], ['Master C1', 50, 54], ['Master C2', 55, 59], ['Master D1', 60, 64], ['Master D2', 65, 69], ['Master E', 70, 200]]},
            'pro': {'d': [['Damas PRO', 0, 200]], 'c': [['Caballeros PRO libre', 0, 200]]},
-           'grav': {'d': [['Gravel Damas, única', 0, 200]], 'c': [['Gravel Caballeros, única', 0, 200]]},
+           'grav': {'d': [['Gravel Damas', 0, 200]], 'c': [['Gravel Caballeros', 0, 200]]},
            'promo': {'d': [['Promo Damas A', 0, 39], ['Promo Damas B', 40, 49], ['Promo Damas C', 50, 59], ['Promo Damas D', 60, 200]], 'c': [['Promo Caballeros A', 0, 39], ['Promo Caballeros B', 40, 49], ['Promo Caballeros C', 50, 59], ['Promo Caballeros D', 60, 200]]},
            'prin': {'d': [['Principiantes Damas A', 0, 39], ['Principiantes Damas B', 40, 49], ['Principiantes Damas C', 50, 200]], 'c': [['Principiantes Caballeros A', 0, 39], ['Principiantes Caballeros B', 40, 49], ['Principiantes Caballeros C', 50, 200]]}}},
  {'id': 'vuelta-escuela-granja-2027', 'name': '21ª Vuelta a la Escuela Granja', 'date': '2027-03-21', 'start': '2027-03-21T09:00:00-03:00', 'flyer': None, 'place': 'Tandil', 'mode': 'MTB rural', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'vuelta-escuela-granja'},
@@ -216,11 +218,13 @@ RACES[1]['series'] = 'vuelta-coronel-vidal'
 
 # Lo que se muestra en el inicio y el calendario: lo que viene, por fecha; las postergadas al final. Las ya corridas conservan su página.
 _hoy = datetime.date.today().isoformat()
-UPCOMING = sorted([r for r in RACES if r['date'] >= _hoy], key=lambda r: (r['status'].startswith('Postergada'), r['date']))
+UPCOMING = sorted([r for r in RACES if r['date'] >= _hoy or r.get('tbd')], key=lambda r: (bool(r.get('tbd')), r['date']))
 NEXT = UPCOMING[0] if UPCOMING else RACES[-1]
 
 
 def when(r):
+    if r.get('tbd'):
+        return 'Nueva fecha a confirmar'
     d = datetime.date.fromisoformat(r['date'])
     return f'{DIAS[d.weekday()].capitalize()} {d.day} de {MES[d.month - 1]}' + (f' de {d.year}' if d.year != 2026 else '')
 
@@ -234,7 +238,7 @@ def noflyer(r):
 
 
 def race_row(r, h='h3'):
-    return f"""<li data-race-date="{r['date']}T23:59:00-03:00">
+    return f"""<li{'' if r.get('tbd') else f' data-race-date="{r["date"]}T23:59:00-03:00"'}>
 {flyer(r['flyer'], r['name'], 'fl') or noflyer(r)}
 <div class="tx"><{h}><a href="{{{{R}}}}calendario/{r['id']}/">{esc(r['name'])}</a></{h}><p class="when">{when(r)} · {esc(r['place'])}</p><p class="st">{esc(r['status'].split(':')[0].split(', todavía')[0])}</p></div>
 </li>"""
@@ -324,7 +328,7 @@ home = f'''
 <div>
 <h2>Vos organizás. El reloj es nuestro.</h2>
 <ul class="say">
-<li class="rv"><h3>Antes de largar</h3><p>Podemos tomar las preinscripciones, confirmar los pagos por mail y dejar la lista de inscriptos a la vista de todos, como en Coronel Vidal y Mechongué.</p></li>
+<li class="rv"><h3>Antes de largar</h3><p>Podemos tomar las inscripciones, confirmar los pagos por mail y dejar la lista de inscriptos a la vista de todos, como en Coronel Vidal y Mechongué.</p></li>
 <li class="rv"><h3>En la largada y la llegada</h3><p>Cronometramos con tiempos por vuelta, y locución si la querés: fue lo que hicimos en Rauch en 2010 y lo seguimos haciendo con el sombrero puesto.</p></li>
 <li class="rv"><h3>Esa misma tarde</h3><p>Clasificación por categoría y general publicada en la web, con diferencias y promedio. Y si tu carrera suma a un campeonato, también los puntos.</p></li>
 </ul>
@@ -373,14 +377,35 @@ MOD = {'comp': 'Competitiva', 'pro': 'PRO con licencia Facimo', 'grav': 'Gravel'
 MODS = {'comp': 'Competitivas', 'pro': 'PRO Copa Argentina, con licencia Facimo', 'grav': 'Gravel', 'promo': 'Promocionales', 'prin': 'Principiantes', '5k': '5K', '10k': '10K'}
 
 
+BTN = {'comp': 'Competitiva', 'pro': 'PRO', 'grav': 'Gravel', 'promo': 'Promo', 'prin': 'Principiantes', '5k': '5K', '10k': '10K'}
+def corta(d):
+    """'78 km, 2 vueltas' -> '78 K · 2 Vtas' (pedido de Adrián, 11/12)"""
+    m = re.match(r'([\d,.]+) km(?:, (\d+) vueltas?)?', d or '')
+    return '' if not m else f'{m[1]} K' + (f' · {m[2]} Vta{"" if m[2] == "1" else "s"}' if m[2] else '')
+
+
 def catpicker(r, p):
     """Modalidad y rama con botones, año de nacimiento: la categoría sale sola. p = prefijo de ids."""
-    mods = ''.join(f'<button type="button" class="seg-b" data-v="{m}" aria-pressed="false">{MOD[m]}<span>{esc(r["dist"].get(m, ""))}</span></button>' for m in r['cats'])
+    run = any(m in ('5k', '10k') for m in r['cats'])
+    mods = ''.join(f'<button type="button" class="seg-b" data-v="{m}" aria-pressed="false">{BTN[m]}' + ('' if run else f'<span>{corta(r["dist"].get(m, ""))}</span>') + '</button>' for m in r['cats'])
+    pair = r.get('pair')
+    anio = (f'''<p class="cp-l">3. Año de nacimiento de cada uno</p><div class="cp-ys"><input id="{p}-year" class="cp-y" type="number" inputmode="numeric" placeholder="El tuyo. Ej.: 1971" aria-label="Tu año de nacimiento" min="1920" max="2020"><input class="cp-y2" type="number" inputmode="numeric" placeholder="El de tu pareja. Ej.: 2004" aria-label="Año de nacimiento de tu pareja" min="1920" max="2020"></div>''' if pair else
+            f'<label class="cp-l" for="{p}-year">3. Año de nacimiento</label><input id="{p}-year" class="cp-y" type="number" inputmode="numeric" placeholder="Ej.: 1971" min="1920" max="2020">')
     return f'''<div class="cp" data-cp="{p}" data-race="{r['id']}">
-<p class="cp-l">1. ¿En qué te anotás?</p><div class="seg" data-k="mod">{mods}</div>
-<p class="cp-l">2. Rama</p><div class="seg" data-k="g"><button type="button" class="seg-b" data-v="d" aria-pressed="false">Damas</button><button type="button" class="seg-b" data-v="c" aria-pressed="false">Caballeros</button></div>
-<label class="cp-l" for="{p}-year">3. Año de nacimiento</label><input id="{p}-year" class="cp-y" type="number" inputmode="numeric" placeholder="Ej.: 1971" min="1920" max="2020">
+<p class="cp-l">1. ¿En qué te anotás?</p><div class="seg seg-mod" data-k="mod" style="--n:{len(r['cats'])}">{mods}</div>
+<p class="cp-l">2. {'Pareja' if pair else 'Rama'}</p><div class="seg" data-k="g"><button type="button" class="seg-b" data-v="d" aria-pressed="false">Damas</button><button type="button" class="seg-b" data-v="c" aria-pressed="false">Caballeros</button>{'<button type="button" class="seg-b" data-v="m" aria-pressed="false">Mixta</button>' if pair else ''}</div>
+{anio}
 <div class="out cp-out" hidden aria-live="polite"></div></div>'''
+def tels(r):
+    ps = r['info'].split(' · ')
+    if len(ps) == 1:
+        return f'<a href="tel:{r["infoTel"]}">{r["info"]}</a>'
+    return ' · '.join(f'<a href="tel:+54{re.sub("[^0-9]", "", x.split("(")[0])}">{x}</a>' for x in ps)
+
+
+def lista_de(r): return r['insc'] or f'{{{{R}}}}inscriptos/?c={r["id"]}'
+
+
 for r in RACES:
     tiers = ''
     if r['tiers']:
@@ -390,19 +415,20 @@ for r in RACES:
     cats_html = ''
     if r['cats']:
         for m, gs in r['cats'].items():
-            cats_html += f'<h3 style="margin-top:22px">{MODS[m]}' + (f' · {r["dist"].get(m)}' if r['dist'].get(m) else '') + '</h3><p style="margin-top:6px;max-width:80ch">' + ' · '.join(c[0] + ('' if not c[1] and c[2] >= 200 else f' ({c[1]} a {c[2]})' if c[1] and c[2] < 200 else (f' (hasta {c[2]})' if not c[1] else f' ({c[1]} y más)')) for g in ('d', 'c') for c in gs[g]) + '</p>'
+            cats_html += f'<h3 style="margin-top:22px">{MODS[m]}' + (f' · {r["dist"].get(m)}' if r['dist'].get(m) else '') + '</h3><p style="margin-top:6px;max-width:80ch">' + ' · '.join(c[0] + ('' if not c[1] and c[2] >= 200 else f' ({c[1]} a {c[2]})' if c[1] and c[2] < 200 else (f' (hasta {c[2]})' if not c[1] else f' ({c[1]} y más)')) for g in ('d', 'c', 'm') for c in gs.get(g, [])) + '</p>'
     facts = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in [
-        ('Cuándo', when(r)), ('Dónde', esc(r.get('venue') or r['place']) + (f' · <a href="{r["map"]}" rel="noopener">Ver en el mapa</a>' if r.get('map') else '')), ('Modalidad', esc(r['mode'])), ('Organiza', esc(r.get('org', ''))), ('Campeonato', esc(r.get('champ', ''))), ('Informes', (f'<a href="tel:{r["infoTel"]}">{r["info"]}</a> · ' if r.get('info') else '') + f'<a href="mailto:{MAIL}">{MAIL}</a>')] if v)
+        ('Cuándo', when(r)), ('Dónde', esc(r.get('venue') or r['place']) + (f' · <a href="{r["map"]}" rel="noopener">Ver en el mapa</a>' if r.get('map') else '')), ('Modalidad', esc(r['mode'])), ('Organiza', esc(r.get('org', ''))), ('Campeonato', esc(r.get('champ', ''))), ('Informes', (tels(r) + ' · ' if r.get('info') else '') + f'<a href="mailto:{MAIL}">{MAIL}</a>')] if v)
     sched = ''.join(f'<dt>{a}</dt><dd>{esc(b)}</dd>' for a, b in r['sched'])
     tool = ''
     if r['open']:
         data = {k: r[k] for k in ('tiers', 'cats', 'dist')}
+        data['pair'] = bool(r.get('pair'))
         data['year'] = r.get('year', 2026)
         tool = f'''<section class="sec" id="inscripcion"><div class="wrap two">
 <div class="tool on-ink" id="catfinder"><h2>Tu categoría</h2>
 {catpicker(r, 'cf')}
-<div class="btns" style="margin-top:22px">{f'<a class="btn y" href="{r["ext"]}" target="_blank" rel="noopener">Inscribirme en la web del organizador</a>' if r.get('ext') else f'<a class="btn y" href="{{{{R}}}}inscribirme/?c={r["id"]}">Inscribirme</a>'}{f'<a class="btn line" href="{r["insc"]}" rel="noopener">Ver lista de inscriptos</a>' if r['insc'] else ''}</div>
-<p class="small" style="margin-top:14px">Te anotás desde acá: cargás tus datos, transferís y subís el comprobante. Sin comprobante no queda hecha la preinscripción.</p>
+<div class="btns" style="margin-top:22px">{f'<a class="btn y" href="{r["ext"]}" target="_blank" rel="noopener">Inscribirme en la web del organizador</a>' if r.get('ext') else f'<a class="btn y" href="{{{{R}}}}inscribirme/?c={r["id"]}">Inscribirme</a>'}<a class="btn line" href="{lista_de(r)}">Lista de inscriptos</a></div>
+<p class="small" style="margin-top:14px">Te anotás desde acá: cargás tus datos, transferís y subís el comprobante. Sin comprobante no queda hecha la inscripción.</p>
 </div>
 <div><h2>Costo de inscripción</h2>{tiers}{f'<p style="margin-top:12px" class="small">{esc(r["note"])}</p>' if r.get('note') else ''}<p style="margin-top:18px">{esc(r.get('refund', ''))}</p><p style="margin-top:10px"><b>Incluye:</b> {esc(r['incl'])}</p>{f'<p style="margin-top:10px"><b>Premios:</b> {esc(r["prizes"])}</p>' if r.get('prizes') else ''}
 <p style="margin-top:10px"><b>En persona:</b> {esc(r.get('centros') or 'Bikes Amigorena, Colón 7199, Mar del Plata, o con nosotros en las carreras previas.')}</p></div>
@@ -418,11 +444,11 @@ for r in RACES:
         eds = [E[i] for i in SER[sid]['editions']][:6]
         past = f'''<section class="sec yel"><div class="wrap"><div class="sec-h"><h2>Ediciones anteriores</h2><p><a href="{{{{R}}}}competencias/{sid}/">Toda la historia de {esc(SER[sid]['name'])}</a></p></div><ul class="races">{''.join(race_li(e) for e in eds) if False else ''}</ul>{'<div class="cards">' + ''.join(f'<a href="{{{{R}}}}p/{e["pages"][0]["slug"]}.html">{flyer(e["flyer"], e["name"])}<h3>{esc(e["name"])}</h3><p class="small">{fdate(e["date"])} · {e["n"]} corredores</p></a>' for e in eds if e['flyer']) + '</div>'}</div></section>'''
     body = f'''<section class="ph"><div class="wrap ph-g"><div><p class="crumbs"><a href="{{{{R}}}}calendario/">Calendario</a></p><h1 class="mid">{esc(r['name'])}</h1><p class="lead">{when(r)} · {esc(r['place'])}</p><p style="margin-top:8px;font-weight:600">{esc(r['status'])}</p></div>{flyer(r['flyer'], r['name'], '', False)}</div></section>
-<section class="nextbar on-ink"><div class="wrap" style="grid-template-columns:minmax(0,1fr) auto"><div class="clock" data-clock="{r['start']}" data-done="Ya se corrió">0d 00:00:00</div>{'<a class="btn y" href="#inscripcion">Inscribirme</a>' if r['open'] else ''}</div></section>
+<section class="nextbar on-ink"{' hidden' if r.get('tbd') else ''}><div class="wrap race-bar"><div class="clock" data-clock="{r['start']}" data-done="Ya se corrió">0d 00:00:00</div>{f'<div class="btns"><a class="btn line" href="{lista_de(r)}">Lista de inscriptos</a><a class="btn y" href="#inscripcion">Inscribirme</a></div>' if r['open'] else ''}</div></section>
 <section class="sec"><div class="wrap two"><dl class="facts">{facts}</dl><dl class="facts">{sched}</dl></div></section>
 {tool}{past}'''
-    schema = [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': r['name'], 'startDate': r['start'], 'eventStatus': 'https://schema.org/EventScheduled', 'location': {'@type': 'Place', 'name': r.get('venue') or r['place'], 'address': {'@type': 'PostalAddress', 'addressLocality': r['place'], 'addressRegion': 'Buenos Aires', 'addressCountry': 'AR'}}, 'organizer': {'@type': 'Organization', 'name': r.get('org') or 'Kilómetro Infinito'}}]
-    page(f'calendario/{r["id"]}/index.html', f'{r["name"]}, {fdate(r["date"])} | Inscripción y categorías', f'{r["name"]} en {r["place"]}, {fdate(r["date"])}. {r["status"]}. Categorías, precios por fecha e inscripción.', body, 'calendario/', schema=schema)
+    schema = [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': r['name'], 'startDate': r['start'], 'eventStatus': 'https://schema.org/' + ('EventPostponed' if r.get('tbd') else 'EventScheduled'), 'location': {'@type': 'Place', 'name': r.get('venue') or r['place'], 'address': {'@type': 'PostalAddress', 'addressLocality': r['place'], 'addressRegion': 'Buenos Aires', 'addressCountry': 'AR'}}, 'organizer': {'@type': 'Organization', 'name': r.get('org') or 'Kilómetro Infinito'}}]
+    page(f'calendario/{r["id"]}/index.html', f'{r["name"]}, {"postergada" if r.get("tbd") else fdate(r["date"])} | Inscripción y categorías', f'{r["name"]} en {r["place"]}, {when(r)}. {r["status"]}. Categorías, precios por fecha e inscripción.', body, 'calendario/', schema=schema, band=r.get('band'), fab=not r['open'])
     if r.get('old'):
         page(f'p/{r["old"]}.html', r['name'], r['status'], f'<section class="ph"><div class="wrap"><h1 class="mid">{esc(r["name"])}</h1><p class="lead"><a href="{{{{R}}}}calendario/{r["id"]}/">Esta carrera se mudó acá</a></p></div></section><script>location.replace("../calendario/{r["id"]}/")</script>', noindex=True, sitemap=False)
 
@@ -599,7 +625,7 @@ fotos = f'''<section class="ph"><div class="wrap"><h1>Fotos</h1><p class="lead">
 page('fotos/index.html', 'Fotos y afiches de las carreras | Kilómetro Infinito', 'Fotos de largadas, barro y podios, y el archivo de afiches de las carreras cronometradas por KMI.', fotos, 'fotos/')
 
 # ---------------------------------------------------------------- Inscripción
-PASOS = [('Elegí tu carrera', 'En el calendario entrás a la carrera, elegís la modalidad y la rama, ponés tu año y ves tu categoría.'), ('Cargá tus datos', 'Tocás Inscribirme y completás nombre, DNI, fecha de nacimiento, celular y mail. Si ya te anotaste antes desde el mismo celular, se completan solos.'), ('Transferí y subí el comprobante', 'Te mostramos el monto de hoy y la cuenta. Transferís y subís la foto o el PDF del comprobante. Sin comprobante no queda hecha la preinscripción.'), ('Te confirmamos', 'Te llega un mail apenas te anotás. Revisamos el pago y, cuando queda confirmada, te llega otro mail con tu categoría.')]
+PASOS = [('Elegí tu carrera', 'En el calendario entrás a la carrera, elegís la modalidad y la rama, ponés tu año y ves tu categoría.'), ('Cargá tus datos', 'Tocás Inscribirme y completás nombre, DNI, fecha de nacimiento, celular y mail. Si ya te anotaste antes desde el mismo celular, se completan solos.'), ('Transferí y subí el comprobante', 'Te mostramos el monto de hoy y la cuenta. Transferís y subís la foto o el PDF del comprobante. Sin comprobante no queda hecha la inscripción.'), ('Te confirmamos', 'Te llega un mail apenas te anotás. Revisamos el pago y, cuando queda confirmada, te llega otro mail con tu categoría.')]
 insc = f'''<section class="ph"><div class="wrap"><h1>Cómo inscribirme</h1><p class="lead">Son cuatro pasos y se hacen todos desde la web. El precio sube por tramos, así que conviene no dejarlo para último momento.</p></div></section>
 <section class="sec"><div class="wrap scene"><div class="pic rv">{img('corredoras-con-numero-mar-de-cobo')}</div><div><ol class="say" style="list-style:none">{''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in PASOS)}</ol><a class="btn" href="{{{{R}}}}calendario/">Elegir carrera</a></div></div></section>
 <section class="sec soft"><div class="wrap"><h2 style="margin-bottom:20px">Preguntas</h2>{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)}</div></section>'''
@@ -609,7 +635,6 @@ page('inscripcion/index.html', 'Cómo inscribirme en una carrera de KMI | Paso a
 PUB_WA = 'Hola Adrián! Quiero poner publicidad en la web de KMI. Mi marca es: '
 PUB_SPACES = [
     ('res', 'En los resultados', 'Arriba de la tabla de cada carrera. Es lo más visitado: después de correr, todos entran a buscar su tiempo, y lo vuelven a mirar con la familia.'),
-    ('race', 'En cada carrera', 'En la página de la carrera, al lado del costo y la inscripción. Lo ve el que está por anotarse. Puede ser una sola carrera o toda la temporada.'),
     ('home', 'En el inicio', 'En la franja "Nos acompañan", con tu logo y el link a tu web o tu Instagram.'),
 ]
 def pub_mock(k):
@@ -654,7 +679,7 @@ _bot = {'actualizado': datetime.date.today().isoformat(), 'anio_referencia': 202
 (SITE / 'assets/data').mkdir(parents=True, exist_ok=True)
 json.dump(_bot, open(SITE / 'assets/data/carreras.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
-races_map = {r['id']: {'name': r['name'], 'date': r['date'], 'tiers': r['tiers'], 'cats': r['cats'], 'dist': r['dist'], 'insc': r['insc'], 'pago': pago_de(r), 'year': r.get('year', 2026)} for r in OPEN}
+races_map = {r['id']: {'name': r['name'], 'date': r['date'], 'tiers': r['tiers'], 'cats': r['cats'], 'dist': r['dist'], 'insc': r['insc'], 'pago': pago_de(r), 'year': r.get('year', 2026), 'pair': bool(r.get('pair'))} for r in OPEN}
 race_opts = ''.join(f'<option value="{r["id"]}">{esc(r["name"])} · {fdate(r["date"])}</option>' for r in OPEN)
 pickers = ''.join(f'<div data-for="{r["id"]}" hidden>{catpicker(r, "i-" + r["id"])}</div>' for r in OPEN)
 
@@ -678,28 +703,35 @@ ins = f'''<section class="ph"><div class="wrap"><h1>Inscribirme</h1><p class="le
 {fld('i-dni', 'DNI', extra='inputmode="numeric" required')}{fld('i-nac', 'Fecha de nacimiento', 'date', 'required')}
 {fld('i-cel', 'Celular con WhatsApp', 'tel', 'autocomplete="tel" placeholder="Ej.: 2494 551251" required')}{fld('i-mail', 'Mail', 'email', 'autocomplete="email" required')}
 {fld('i-ciudad', 'Ciudad', extra='autocomplete="address-level2" required')}{fld('i-equipo', 'Equipo o club (si tenés)')}
-{fld('i-pareja', 'Si corrés en pareja o en posta: nombre y DNI de tu compañero/a', full=True)}
 {fld('i-coment', 'Comentarios (por ejemplo, talle de remera)', full=True)}</div>
+<div id="i-par" hidden><h3 style="margin:26px 0 14px">Datos de tu pareja</h3><div class="flds">{fld('i-pnombre', 'Nombre de tu pareja')}{fld('i-papellido', 'Apellido de tu pareja')}{fld('i-pdni', 'DNI de tu pareja', extra='inputmode="numeric"')}{fld('i-pnac', 'Nacimiento de tu pareja', 'date')}{fld('i-pcel', 'Celular de tu pareja', 'tel')}{fld('i-pciudad', 'Ciudad de tu pareja')}</div></div>
 <label class="chk"><input type="checkbox" id="i-rec" checked> Recordar mis datos en este celular para la próxima carrera</label>
 <div class="nav-st"><button type="button" class="btn line" data-prev>Volver</button><button type="button" class="btn y" data-next>Seguir</button></div></fieldset>
 
 <fieldset class="st" data-st="3" hidden><legend>3. Transferí</legend>
 <div class="pay"><p class="small">Monto de hoy</p><p class="pay-m" id="i-monto">-</p><p class="small" id="i-tramo"></p>
-<dl class="facts"><dt>Alias</dt><dd><b id="i-alias">{PAGO['alias']}</b> <button type="button" class="copy" data-copy="i-alias">Copiar</button></dd><dt>CBU</dt><dd><span id="i-cbu">{PAGO['cbu']}</span> <button type="button" class="copy" data-copy="i-cbu">Copiar</button></dd><dt>Titular</dt><dd id="i-tit">{PAGO['titular']}</dd></dl>
+<dl class="facts"><dt>Alias</dt><dd><b id="i-alias">{PAGO['alias']}</b> <button type="button" class="copy" data-copy="i-alias">Copiar</button></dd><dt>CBU</dt><dd><span id="i-cbu">{PAGO['cbu']}</span> <button type="button" class="copy" data-copy="i-cbu">Copiar</button></dd><dt>Titular</dt><dd id="i-tit">{PAGO['titular']}</dd><dt>CUIT</dt><dd id="i-cuit"></dd><dt>Banco</dt><dd id="i-banco"></dd></dl>
 <p class="small">Cuando hagas la transferencia, guardá la captura del comprobante: la subís en el paso siguiente.</p></div>
 <div class="nav-st"><button type="button" class="btn line" data-prev>Volver</button><button type="button" class="btn y" data-next>Ya transferí</button></div></fieldset>
 
 <fieldset class="st" data-st="4" hidden><legend>4. Subí el comprobante</legend>
 <label class="drop" for="i-comp"><b>Tocá para elegir la foto o el PDF</b><span class="small" id="i-comp-n">La captura de la transferencia, hasta 8 MB</span></label>
 <input id="i-comp" type="file" accept="image/*,application/pdf" class="sr">
-<p class="small" style="margin-top:12px">Sin comprobante no queda hecha la preinscripción.</p>
-<div class="nav-st"><button type="button" class="btn line" data-prev>Volver</button><button type="submit" class="btn y" id="i-send">Enviar preinscripción</button></div></fieldset>
+<p class="small" style="margin-top:12px">Sin comprobante no queda hecha la inscripción.</p>
+<div class="nav-st"><button type="button" class="btn line" data-prev>Volver</button><button type="submit" class="btn y" id="i-send">Enviar inscripción</button></div></fieldset>
 
-<div class="st done" data-st="5" hidden tabindex="-1"><h2>Listo, recibimos tu preinscripción</h2><p id="i-res"></p><p>Te mandamos un mail con los datos. Revisamos el pago a mano, de lunes a viernes a las 13 y a las 20, y cuando quede confirmada te llega otro mail. Si no lo ves, fijate en Spam o Promociones.</p><p class="small" id="i-demo" hidden>Versión de muestra: todavía no se guarda en la planilla de KMI.</p><div class="btns" style="margin-top:20px"><a class="btn line" id="i-lista" href="#" target="_blank" rel="noopener" hidden>Ver lista de inscriptos</a><a class="btn" href="{{{{R}}}}calendario/">Volver al calendario</a></div></div>
+<div class="st done" data-st="5" hidden tabindex="-1"><h2>Listo, recibimos tu inscripción</h2><p id="i-res"></p><p>Te mandamos un mail con los datos. Revisamos el pago a mano, de lunes a viernes a las 13 y a las 20, y cuando quede confirmada te llega otro mail. Si no lo ves, fijate en Spam o Promociones.</p><p class="small" id="i-demo" hidden>Versión de muestra: todavía no se guarda en la planilla de KMI.</p><div class="btns" style="margin-top:20px"><a class="btn line" id="i-lista" href="{{{{R}}}}inscriptos/">Lista de inscriptos</a><a class="btn" href="{{{{R}}}}calendario/">Volver al calendario</a></div></div>
 <p class="err" id="i-err" role="alert" hidden></p>
 </form></div></section>
 <script id="races-data" type="application/json">{json.dumps(races_map, ensure_ascii=False)}</script>
 <script id="ins-cfg" type="application/json">{json.dumps({'url': INSC_URL}, ensure_ascii=False)}</script>'''
+lst = f'''<section class="ph"><div class="wrap"><h1 class="mid">Lista de inscriptos</h1><p class="lead" id="l-sub">Elegí la carrera.</p></div></section>
+<section class="sec"><div class="wrap" id="lista" data-url="{INSC_URL}">
+<div class="l-top"><div class="fld"><label for="l-race">Carrera</label><select id="l-race">{race_opts}</select></div><div class="fld"><label for="l-q">Buscar por nombre, ciudad o equipo</label><input id="l-q" type="search" placeholder="Ej: Torres" autocomplete="off"></div><a class="btn" id="l-go" href="{{{{R}}}}calendario/">Inscribirme</a></div>
+<p id="l-n" class="l-n" aria-live="polite">Cargando la lista…</p><div id="l-out"></div>
+<p class="small" style="margin-top:26px;max-width:62ch">¿Te anotaste y no aparecés? Te sumamos a la lista cuando confirmamos el pago, de lunes a viernes a las 13 y a las 20.</p></div></section>
+<script id="l-cfg" type="application/json">{json.dumps({r['id']: {'name': r['name'], 'when': when(r) + ' · ' + r['place'], 'cats': [c[0] for g in r['cats'].values() for k in ('d', 'c', 'm') for c in g.get(k, [])]} for r in OPEN}, ensure_ascii=False)}</script>'''
+page('inscriptos/index.html', 'Lista de inscriptos | Kilómetro Infinito', 'Inscriptos confirmados de las próximas carreras con el crono de KMI, por categoría.', lst, 'calendario/', noindex=True, sitemap=False, fab=False)
 page('inscribirme/index.html', 'Inscribirme | Kilómetro Infinito', 'Inscribite en las carreras con el crono de KMI: elegís la carrera, cargás tus datos, transferís y subís el comprobante.', ins, 'calendario/', noindex=True, sitemap=False, fab=False)
 
 # ---------------------------------------------------------------- Contacto

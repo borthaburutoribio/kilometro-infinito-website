@@ -2,7 +2,7 @@
  * Kilómetro Infinito: inscripciones y fotos de la web.
  * Se pega en una hoja de cálculo de Google (de Adrián o de Toribio) (Extensiones > Apps Script) y se publica como "App web".
  * Hace dos cosas:
- *  1. Recibe cada preinscripción de la web: guarda el comprobante en Drive, agrega una fila a la planilla
+ *  1. Recibe cada inscripción de la web: guarda el comprobante en Drive, agrega una fila a la planilla
  *     de esa carrera (la de Adrián o la que comparte con el organizador) y le avisa a Adrián por mail.
  *  2. Le pasa a la web la lista de fotos de cada carrera, sacada de una carpeta de Drive.
  *  3. Le escribe al corredor: un mail apenas se anota ("la recibimos") y otro cuando Adrián cambia
@@ -109,10 +109,10 @@ function mailCorredor_(para, asunto, cuerpo) {
 }
 
 function mailRecibida_(f, carrera) {
-  return mailCorredor_(f.mail, `Recibimos tu preinscripción · ${carrera}`,
+  return mailCorredor_(f.mail, `Recibimos tu inscripción · ${carrera}`,
 `Hola ${f.nombre},
 
-Recibimos tu preinscripción a ${carrera} y el comprobante de pago.
+Recibimos tu inscripción a ${carrera} y el comprobante de pago.
 ${f.categoria}${f.modalidad ? ' · ' + f.modalidad : ''}${f.monto ? ' · $ ' + Number(f.monto).toLocaleString('es-AR') : ''}
 
 Revisamos el pago a mano y te escribimos de nuevo cuando quede confirmada.
@@ -174,7 +174,7 @@ function instalar() {
   });
 }
 
-// ---------------------------------------------------------------- 1. Preinscripciones
+// ---------------------------------------------------------------- 1. Inscripciones
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
@@ -209,13 +209,13 @@ function doPost(e) {
     } else if (hoja.getRange(1, COL_AVISO).getValue() !== COLUMNAS[COL_AVISO - 1]) prepararHoja_(hoja);
     const fila = [
       new Date(), 'Pendiente', texto_(d.apellido, 60), texto_(d.nombre, 60), "'" + dni, texto_(d.nac, 10), texto_(d.rama, 12),
-      ({ comp: 'Competitiva', promo: 'Promocional', prin: 'Principiante' })[d.modalidad] || texto_(d.modalidad, 20), texto_(d.categoria, 40), Number(d.monto) || '', "'" + texto_(d.cel, 30), texto_(d.mail, 80),
-      texto_(d.ciudad, 60), texto_(d.equipo, 60), texto_(d.pareja, 120), archivo.getUrl(), texto_(d.coment, 300), ''
+      ({ comp: 'Competitiva', pro: 'PRO', grav: 'Gravel', promo: 'Promocional', prin: 'Principiantes', '5k': '5K', '10k': '10K' })[d.modalidad] || texto_(d.modalidad, 20), texto_(d.categoria, 40), Number(d.monto) || '', "'" + texto_(d.cel, 30), texto_(d.mail, 80),
+      texto_(d.ciudad, 60), texto_(d.equipo, 60), texto_(d.pareja, 220), archivo.getUrl(), texto_(d.coment, 300), ''
     ];
     hoja.appendRow(fila);
     const filaN = hoja.getLastRow();
 
-    // Mail al corredor: "recibimos tu preinscripción"
+    // Mail al corredor: "recibimos tu inscripción"
     try {
       const ok = mailRecibida_({ nombre: fila[3], categoria: fila[8], modalidad: fila[7], monto: fila[9], mail: fila[11] }, carrera);
       hoja.getRange(filaN, COL_AVISO).setValue(ok ? `Recibida enviada ${ahora_()}` : 'Mail inválido');
@@ -224,8 +224,8 @@ function doPost(e) {
     // Aviso por mail a Adrián (a la cuenta de Google donde está instalado esto)
     if (AVISAR_POR_MAIL) {
       try {
-        MailApp.sendEmail(destinatarios_(), `Nueva preinscripción: ${fila[2]} ${fila[3]} · ${carrera}`,
-          `${fila[2]} ${fila[3]} (DNI ${dni}) se preinscribió desde la web en ${carrera}.\n${fila[8]} · $ ${fila[9]}\nCelular: ${fila[10]} · Mail: ${fila[11]}\n\nComprobante: ${fila[15]}\nPlanilla: ${libro.getUrl()}`);
+        MailApp.sendEmail(destinatarios_(), `Nueva inscripción: ${fila[2]} ${fila[3]} · ${carrera}`,
+          `${fila[2]} ${fila[3]} (DNI ${dni}) se inscribió desde la web en ${carrera}.\n${fila[8]} · $ ${fila[9]}\nCelular: ${fila[10]} · Mail: ${fila[11]}\n\nComprobante: ${fila[15]}\nPlanilla: ${libro.getUrl()}`);
       } catch (e2) { /* si se pasa del límite diario de mails, la inscripción igual queda guardada */ }
     }
     return json_({ ok: true });
@@ -236,11 +236,29 @@ function doPost(e) {
   }
 }
 
+// Lista pública de una carrera: solo los confirmados, y solo nombre, categoría, ciudad y equipo (nunca DNI, mail, celular ni pago).
+function inscriptos_(carrera) {
+  const cache = CacheService.getScriptCache(), clave = 'ins:' + carrera, c = cache.get(clave);
+  if (c) return json_(JSON.parse(c));
+  const destino = planillaDe_(carrera);
+  const libro = destino ? SpreadsheetApp.openByUrl(destino) : SpreadsheetApp.getActiveSpreadsheet();
+  const hoja = libro.getSheetByName(destino ? 'Inscriptos por la web' : carrera);
+  let out = [];
+  if (hoja && hoja.getRange(1, COL_ESTADO).getValue() === 'Estado' && hoja.getLastRow() > 1) {
+    out = hoja.getRange(2, 1, hoja.getLastRow() - 1, 15).getValues().filter(v => String(v[1]).trim() === 'Confirmado')
+      .map(v => ({ apellido: String(v[2]), nombre: String(v[3]), modalidad: String(v[7]), categoria: String(v[8]), ciudad: String(v[12]), equipo: String(v[13]), pareja: String(v[14]).split(' · ')[0] }));
+  }
+  const r = { ok: true, inscriptos: out }, txt = JSON.stringify(r);
+  if (txt.length < 90000) cache.put(clave, txt, 60);
+  return json_(r);
+}
+
 // ---------------------------------------------------------------- 2. Fotos por carrera
 // Adrián crea, dentro de "KMI - Fotos de carreras", una carpeta por carrera (ej.: "2026-11-22 Vuelta a Coronel Vidal")
 // y la comparte como "Cualquier persona con el enlace puede ver". La web muestra las carpetas compartidas.
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.inscriptos) return inscriptos_(texto_(p.inscriptos, 90));
   if (p.fotos === 'lista') {
     const cache = CacheService.getScriptCache(), c = cache.get('lista');
     if (c) return json_(JSON.parse(c));

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-13",
  "anio_referencia": 2026,
  "carreras": [
   {
@@ -525,7 +525,7 @@
    ],
    "distancias": {
     "competitiva": "78 km, 2 vueltas",
-    "pro_copa_argentina": "78 km, 2 vueltas",
+    "pro_copa_argentina": "78 km, 2 vueltas, con licencia Facimo",
     "gravel": "78 km, 2 vueltas",
     "promocional": "39 km, 1 vuelta",
     "principiante": "22 km, 1 vuelta"
@@ -657,14 +657,14 @@
     "gravel": {
      "damas": [
       [
-       "Gravel Damas, única",
+       "Gravel Damas",
        0,
        200
       ]
      ],
      "caballeros": [
       [
-       "Gravel Caballeros, única",
+       "Gravel Caballeros",
        0,
        200
       ]

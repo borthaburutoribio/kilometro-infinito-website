@@ -28,7 +28,7 @@ Cada vez que alguien se anota por la web, a Adrián le llega un **mail de aviso*
 - Regenero la web y pruebo una inscripción de punta a punta.
 
 ## 3. Cómo lo usa Adrián después
-- **Cada preinscripción** aparece en una pestaña con el nombre de la carrera, con estado "Pendiente" y el link al comprobante (carpeta "KMI - Comprobantes").
+- **Cada inscripción** aparece en una pestaña con el nombre de la carrera, con estado "Pendiente" y el link al comprobante (carpeta "KMI - Comprobantes").
 - Él revisa el pago, cambia el estado a "Confirmado" y confirma al corredor como hoy. Después lo pasa a la lista de inscriptos pública de siempre.
 - **La planilla de preinscripciones es privada**: tiene DNI y teléfonos. La lista pública tiene que mostrar solo nombre y categoría.
 
