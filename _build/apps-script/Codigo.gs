@@ -15,8 +15,12 @@
 const CARPETA_COMPROBANTES = 'KMI - Comprobantes';
 const CARPETA_FOTOS = 'KMI - Fotos de carreras';
 const MAX_MB = 9;
-const COLUMNAS = ['Fecha', 'Estado', 'Apellido', 'Nombre', 'DNI', 'Nacimiento', 'Rama', 'Modalidad', 'Categoría', 'Monto', 'Celular', 'Mail', 'Ciudad', 'Equipo', 'Pareja o posta', 'Comprobante', 'Comentarios', 'Mail al corredor'];
-const COL_ESTADO = 2, COL_AVISO = COLUMNAS.length;
+// Orden en que nace cada pestaña. Después Adrián puede mover las columnas como quiera: el código busca cada una por su título.
+const COLUMNAS = ['Fecha', 'Estado', 'Apellido', 'Nombre', 'Ciudad', 'DNI', 'Nacimiento', 'Categoría', 'Edad', 'Monto', 'Celular', 'Mail', 'Equipo', 'Pareja o posta', 'Comprobante', 'Comentarios', 'Mail al corredor'];
+// Si alguna de estas se borra, se vuelve a agregar al final.
+const IMPRESCINDIBLES = ['Estado', 'Apellido', 'Nombre', 'Categoría', 'Mail', 'Comprobante', 'Mail al corredor'];
+// La categoría va por la edad al 31 de diciembre de este año, salvo que la carrera diga otro.
+const ANIO = 2027;
 const ESTADOS = ['Pendiente', 'Confirmado', 'Rechazado'];
 
 function carpeta_(nombre, padre) {
@@ -77,26 +81,72 @@ function texto_(v, max) {
 }
 
 // ---------------------------------------------------------------- Pestañas de cada carrera
-function prepararHoja_(hoja) {
-  if (hoja.getLastRow() === 0) {
-    hoja.appendRow(COLUMNAS);
-    hoja.setFrozenRows(1);
-  }
-  // Pestañas viejas: si les falta la columna "Mail al corredor", se agrega
-  if (hoja.getRange(1, COL_AVISO).getValue() !== COLUMNAS[COL_AVISO - 1]) hoja.getRange(1, COL_AVISO).setValue(COLUMNAS[COL_AVISO - 1]);
-  hoja.getRange(1, 1, 1, COLUMNAS.length).setFontWeight('bold');
-  // La columna Estado es una listita: Pendiente / Confirmado / Rechazado
-  const regla = SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS, true).setAllowInvalid(true).build();
-  hoja.getRange(2, COL_ESTADO, hoja.getMaxRows() - 1, 1).setDataValidation(regla);
+function clave_(t) {
+  const k = String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  return /^edad\b/.test(k) ? 'edad' : k;
 }
 
-// Pestaña "<carrera> · por categoría": los confirmados ordenados por rama, modalidad y categoría. Se arma sola con una fórmula.
+// { 'apellido': 3, 'mail': 12, ... } según los títulos de la fila 1, estén en el orden que estén
+function columnas_(hoja) {
+  const n = hoja.getLastColumn(), out = {};
+  if (n) hoja.getRange(1, 1, 1, n).getValues()[0].forEach((t, i) => { const k = clave_(t); if (k && !out[k]) out[k] = i + 1; });
+  return out;
+}
+
+function tituloEdad_(anio) { return 'Edad al 31/12/' + String(anio).slice(-2); }
+
+// Edad al 31 de diciembre del año de la carrera. nac puede ser una fecha de la planilla o un texto (1971-07-21 o 21/07/1971).
+function edad_(nac, anio, zona) {
+  const t = nac instanceof Date ? Utilities.formatDate(nac, zona, 'yyyy') : String(nac);
+  const m = t.match(/(19|20)\d\d/), e = m ? anio - Number(m[0]) : NaN;
+  return e >= 0 && e < 110 ? e : '';
+}
+
+function prepararHoja_(hoja, anio) {
+  if (hoja.getLastRow() === 0) {
+    hoja.getRange(1, 1, 1, COLUMNAS.length).setValues([COLUMNAS.map(c => c === 'Edad' ? tituloEdad_(anio || ANIO) : c)]);
+    hoja.setFrozenRows(1);
+  }
+  let col = columnas_(hoja);
+  IMPRESCINDIBLES.forEach(c => { if (!col[clave_(c)]) { hoja.getRange(1, hoja.getLastColumn() + 1).setValue(c); col = columnas_(hoja); } });
+  hoja.getRange(1, 1, 1, hoja.getLastColumn()).setFontWeight('bold');
+  // La columna Estado es una listita: Pendiente / Confirmado / Rechazado
+  const regla = SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS, true).setAllowInvalid(true).build();
+  hoja.getRange(2, col.estado, hoja.getMaxRows() - 1, 1).setDataValidation(regla);
+  return col;
+}
+
+// Pestañas hechas antes del 14/12/2026: "Rama" pasa a ser la edad y se borra "Modalidad" (pedido de Adrián; la categoría ya dice las dos cosas).
+function migrarHoja_(hoja) {
+  let col = columnas_(hoja);
+  if (hoja.getLastRow() === 1 && (col.rama || col.modalidad)) {   // vacía: solo se cambian los títulos
+    hoja.getRange(1, 1, 1, hoja.getLastColumn()).clearContent();
+    hoja.getRange(1, 1, 1, COLUMNAS.length).setValues([COLUMNAS.map(c => c === 'Edad' ? tituloEdad_(ANIO) : c)]);
+    return;
+  }
+  if (col.rama && !col.edad) {
+    const n = hoja.getLastRow() - 1, zona = hoja.getParent().getSpreadsheetTimeZone();
+    const nac = hoja.getRange(2, col.nacimiento, n, 1).getValues();
+    hoja.getRange(1, col.rama).setValue(tituloEdad_(ANIO));
+    hoja.getRange(2, col.rama, n, 1).setValues(nac.map(v => [edad_(v[0], ANIO, zona)]));
+    col = columnas_(hoja);
+  }
+  if (col.modalidad) hoja.deleteColumn(col.modalidad);
+}
+
+function letra_(n) { let t = ''; while (n > 0) { const r = (n - 1) % 26; t = String.fromCharCode(65 + r) + t; n = (n - 1 - r) / 26; } return t; }
+
+// Pestaña "<carrera> · por categoría": los confirmados ordenados por categoría. Se arma sola con una fórmula,
+// que se vuelve a escribir si Adrián movió las columnas.
 function pestanaCategorias_(libro, hoja) {
   const nombre = (hoja.getName().slice(0, 80) + ' · por categoría');
-  if (libro.getSheetByName(nombre)) return;
-  const t = libro.insertSheet(nombre, hoja.getIndex());
-  const ref = "'" + hoja.getName().replace(/'/g, "''") + "'";
-  t.getRange('A1').setFormula(`=QUERY(${ref}!A:R, "select G, H, I, C, D, M, N where B = 'Confirmado' order by G, H, I, C label G 'Rama', H 'Modalidad', I 'Categoría', C 'Apellido', D 'Nombre', M 'Ciudad', N 'Equipo'", 1)`);
+  const t = libro.getSheetByName(nombre) || libro.insertSheet(nombre, hoja.getIndex());
+  const col = columnas_(hoja), ref = "'" + hoja.getName().replace(/'/g, "''") + "'";
+  const ver = ['Categoría', 'Apellido', 'Nombre', 'Ciudad', 'Equipo'].filter(c => col[clave_(c)]), L = c => letra_(col[clave_(c)]);
+  const f = `=QUERY(${ref}!A:${letra_(hoja.getLastColumn())}, "select ${ver.map(L).join(', ')} where ${L('Estado')} = 'Confirmado' order by ${L('Categoría')}, ${L('Apellido')} label ${ver.map(c => `${L(c)} '${c}'`).join(', ')}", 1)`;
+  if (t.getRange('A1').getFormula() === f) return;
+  t.clearContents();
+  t.getRange('A1').setFormula(f);
   t.setFrozenRows(1);
   t.getRange(1, 1, 1, 7).setFontWeight('bold');
 }
@@ -126,7 +176,7 @@ function mailConfirmada_(f, carrera) {
 `Hola ${f.nombre},
 
 Tu inscripción a ${carrera} está confirmada.
-${f.categoria}${f.modalidad ? ' · ' + f.modalidad : ''}
+${f.categoria}
 
 Nos vemos en la largada.
 Si tenés alguna duda, respondé este mail.
@@ -139,26 +189,35 @@ function ahora_() {
 }
 
 // Cuando Adrián cambia el Estado de una fila a "Confirmado", le llega el mail al corredor (una sola vez).
+// Si corrige o carga a mano un nacimiento, se recalcula la edad.
 // La llama el disparador que crea instalar(). No se ejecuta a mano.
 function alEditar(e) {
   const hoja = e.range.getSheet();
   if (hoja.getName() === 'Carreras' || / · por categoría$/.test(hoja.getName())) return;
-  if (hoja.getRange(1, COL_ESTADO).getValue() !== 'Estado') return;
-  const c0 = e.range.getColumn(), c1 = c0 + e.range.getNumColumns() - 1;
-  if (COL_ESTADO < c0 || COL_ESTADO > c1) return;
-  const r0 = Math.max(2, e.range.getRow()), r1 = e.range.getRow() + e.range.getNumRows() - 1;
+  const col = columnas_(hoja);
+  if (!col.estado || !col.mail || !col['mail al corredor']) return;
+  const c0 = e.range.getColumn(), c1 = c0 + e.range.getNumColumns() - 1, toca = c => c && c >= c0 && c <= c1;
+  if (!toca(col.estado) && !toca(col.nacimiento)) return;
+  const r0 = Math.max(2, e.range.getRow()), r1 = Math.min(hoja.getLastRow(), e.range.getRow() + e.range.getNumRows() - 1);
+  const ancho = hoja.getLastColumn();
   for (let r = r0; r <= r1; r++) {
-    const v = hoja.getRange(r, 1, 1, COL_AVISO).getValues()[0];
-    if (String(v[COL_ESTADO - 1]).trim() !== 'Confirmado') continue;
-    if (/confirmación/i.test(String(v[COL_AVISO - 1]))) continue;
-    const f = { nombre: v[3], categoria: v[8], modalidad: v[7], mail: String(v[11]).trim() };
+    const v = hoja.getRange(r, 1, 1, ancho).getValues()[0], de = k => col[k] ? v[col[k] - 1] : '';
+    if (toca(col.nacimiento) && col.edad) {
+      const a = String(hoja.getRange(1, col.edad).getValue()).match(/(\d\d)\s*$/);
+      hoja.getRange(r, col.edad).setValue(edad_(de('nacimiento'), a ? 2000 + Number(a[1]) : ANIO, hoja.getParent().getSpreadsheetTimeZone()));
+    }
+    if (!toca(col.estado) || String(de('estado')).trim() !== 'Confirmado') continue;
+    const aviso = hoja.getRange(r, col['mail al corredor']);
+    if (/confirmación/i.test(String(de('mail al corredor')))) continue;
+    const f = { nombre: de('nombre'), categoria: de('categoria'), mail: String(de('mail')).trim() };
     try {
       const ok = mailConfirmada_(f, hoja.getName());
-      hoja.getRange(r, COL_AVISO).setValue(ok ? `Confirmación enviada ${ahora_()}` : 'Mail inválido: avisale por WhatsApp');
+      aviso.setValue(ok ? `Confirmación enviada ${ahora_()}` : 'Mail inválido: avisale por WhatsApp');
     } catch (err) {
-      hoja.getRange(r, COL_AVISO).setValue('No salió el mail (¿límite diario?): reintentá mañana cambiando el Estado');
+      aviso.setValue('No salió el mail (¿límite diario?): reintentá mañana cambiando el Estado');
     }
   }
+  if (toca(col.estado)) pestanaCategorias_(hoja.getParent(), hoja);
 }
 
 // Correr UNA VEZ después de pegar el código: crea el disparador de alEditar y prepara las pestañas que ya existen.
@@ -168,7 +227,9 @@ function instalar() {
   ScriptApp.newTrigger('alEditar').forSpreadsheet(libro).onEdit().create();
   libro.getSheets().forEach(h => {
     if (h.getName() === 'Carreras' || / · por categoría$/.test(h.getName())) return;
-    if (h.getRange(1, 1).getValue() !== 'Fecha') return;
+    const col = columnas_(h);
+    if (!col.estado || !col.apellido) return;
+    migrarHoja_(h);
     prepararHoja_(h);
     pestanaCategorias_(libro, h);
   });
@@ -201,31 +262,37 @@ function doPost(e) {
     const destino = planillaDe_(carrera);
     const libro = destino ? SpreadsheetApp.openByUrl(destino) : SpreadsheetApp.getActiveSpreadsheet();
     const nombreHoja = destino ? 'Inscriptos por la web' : carrera;
-    let hoja = libro.getSheetByName(nombreHoja);
-    if (!hoja) {
-      hoja = libro.insertSheet(nombreHoja);
-      prepararHoja_(hoja);
-      if (!destino) pestanaCategorias_(libro, hoja);
-    } else if (hoja.getRange(1, COL_AVISO).getValue() !== COLUMNAS[COL_AVISO - 1]) prepararHoja_(hoja);
-    const fila = [
-      new Date(), 'Pendiente', texto_(d.apellido, 60), texto_(d.nombre, 60), "'" + dni, texto_(d.nac, 10), texto_(d.rama, 12),
-      ({ comp: 'Competitiva', pro: 'PRO', grav: 'Gravel', promo: 'Promocional', prin: 'Principiantes', '5k': '5K', '10k': '10K' })[d.modalidad] || texto_(d.modalidad, 20), texto_(d.categoria, 40), Number(d.monto) || '', "'" + texto_(d.cel, 30), texto_(d.mail, 80),
-      texto_(d.ciudad, 60), texto_(d.equipo, 60), texto_(d.pareja, 220), archivo.getUrl(), texto_(d.coment, 300), ''
-    ];
-    hoja.appendRow(fila);
-    const filaN = hoja.getLastRow();
+    const anio = Number(d.anio) >= 2026 && Number(d.anio) < 2100 ? Number(d.anio) : ANIO;
+    const hoja = libro.getSheetByName(nombreHoja) || libro.insertSheet(nombreHoja);
+    const col = prepararHoja_(hoja, anio);
+    if (!destino) pestanaCategorias_(libro, hoja);
+    if (col.edad && hoja.getRange(1, col.edad).getValue() !== tituloEdad_(anio)) hoja.getRange(1, col.edad).setValue(tituloEdad_(anio));
+    const f = {
+      fecha: new Date(), estado: 'Pendiente', apellido: texto_(d.apellido, 60), nombre: texto_(d.nombre, 60), ciudad: texto_(d.ciudad, 60),
+      dni: "'" + dni, nacimiento: texto_(d.nac, 10), categoria: texto_(d.categoria, 40), edad: edad_(texto_(d.nac, 10), anio), monto: Number(d.monto) || '',
+      celular: "'" + texto_(d.cel, 30), mail: texto_(d.mail, 80), equipo: texto_(d.equipo, 60), 'pareja o posta': texto_(d.pareja, 220),
+      comprobante: archivo.getUrl(), comentarios: texto_(d.coment, 300), 'mail al corredor': ''
+    };
+    // Cada dato va a la columna que tiene su título; las columnas que agregue Adrián quedan vacías
+    const fila = new Array(hoja.getLastColumn()).fill('');
+    Object.keys(f).forEach(k => { if (col[k]) fila[col[k] - 1] = f[k]; });
+    const filaN = hoja.getLastRow() + 1;
+    if (filaN > hoja.getMaxRows()) hoja.insertRowsAfter(hoja.getMaxRows(), 50);
+    hoja.getRange(filaN, 1, 1, fila.length).setValues([fila]);
+    const modalidad = ({ comp: 'Competitiva', pro: 'PRO', grav: 'Gravel', promo: 'Promocional', prin: 'Principiantes', '5k': '5K', '10k': '10K' })[d.modalidad] || texto_(d.modalidad, 20);
 
     // Mail al corredor: "recibimos tu inscripción"
+    const aviso = hoja.getRange(filaN, col['mail al corredor']);
     try {
-      const ok = mailRecibida_({ nombre: fila[3], categoria: fila[8], modalidad: fila[7], monto: fila[9], mail: fila[11] }, carrera);
-      hoja.getRange(filaN, COL_AVISO).setValue(ok ? `Recibida enviada ${ahora_()}` : 'Mail inválido');
-    } catch (e3) { hoja.getRange(filaN, COL_AVISO).setValue('No salió el mail de recibida'); }
+      const ok = mailRecibida_({ nombre: f.nombre, categoria: f.categoria, modalidad: modalidad, monto: f.monto, mail: f.mail }, carrera);
+      aviso.setValue(ok ? `Recibida enviada ${ahora_()}` : 'Mail inválido');
+    } catch (e3) { aviso.setValue('No salió el mail de recibida'); }
 
     // Aviso por mail a Adrián (a la cuenta de Google donde está instalado esto)
     if (AVISAR_POR_MAIL) {
       try {
-        MailApp.sendEmail(destinatarios_(), `Nueva inscripción: ${fila[2]} ${fila[3]} · ${carrera}`,
-          `${fila[2]} ${fila[3]} (DNI ${dni}) se inscribió desde la web en ${carrera}.\n${fila[8]} · $ ${fila[9]}\nCelular: ${fila[10]} · Mail: ${fila[11]}\n\nComprobante: ${fila[15]}\nPlanilla: ${libro.getUrl()}`);
+        MailApp.sendEmail(destinatarios_(), `Nueva inscripción: ${f.apellido} ${f.nombre} · ${carrera}`,
+          `${f.apellido} ${f.nombre} (DNI ${dni}) se inscribió desde la web en ${carrera}.\n${f.categoria} · $ ${f.monto}\nCelular: ${texto_(d.cel, 30)} · Mail: ${f.mail}\n\nComprobante: ${f.comprobante}\nPlanilla: ${libro.getUrl()}`);
       } catch (e2) { /* si se pasa del límite diario de mails, la inscripción igual queda guardada */ }
     }
     return json_({ ok: true });
@@ -244,9 +311,11 @@ function inscriptos_(carrera) {
   const libro = destino ? SpreadsheetApp.openByUrl(destino) : SpreadsheetApp.getActiveSpreadsheet();
   const hoja = libro.getSheetByName(destino ? 'Inscriptos por la web' : carrera);
   let out = [];
-  if (hoja && hoja.getRange(1, COL_ESTADO).getValue() === 'Estado' && hoja.getLastRow() > 1) {
-    out = hoja.getRange(2, 1, hoja.getLastRow() - 1, 15).getValues().filter(v => String(v[1]).trim() === 'Confirmado')
-      .map(v => ({ apellido: String(v[2]), nombre: String(v[3]), modalidad: String(v[7]), categoria: String(v[8]), ciudad: String(v[12]), equipo: String(v[13]), pareja: String(v[14]).split(' · ')[0] }));
+  const col = hoja ? columnas_(hoja) : {};
+  if (col.estado && col.apellido && hoja.getLastRow() > 1) {
+    out = hoja.getRange(2, 1, hoja.getLastRow() - 1, hoja.getLastColumn()).getValues().map(v => k => col[k] ? String(v[col[k] - 1]) : '')
+      .filter(de => de('estado').trim() === 'Confirmado')
+      .map(de => ({ apellido: de('apellido'), nombre: de('nombre'), categoria: de('categoria'), ciudad: de('ciudad'), equipo: de('equipo'), pareja: de('pareja o posta').split(' · ')[0] }));
   }
   const r = { ok: true, inscriptos: out }, txt = JSON.stringify(r);
   if (txt.length < 90000) cache.put(clave, txt, 60);
