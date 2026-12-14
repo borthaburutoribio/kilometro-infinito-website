@@ -10,7 +10,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kmi.css?v=19">
+<link rel="stylesheet" href="../assets/kmi.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -20,10 +20,12 @@
 <nav class="nav" aria-label="Principal"><a href="../calendario/" aria-current="page">Calendario</a><a href="../resultados/">Resultados</a><a href="../competencias/">Competencias</a><a href="../campeonatos/">Campeonatos</a><a href="../cronometraje/">Cronometraje</a><a href="../historia/">Historia</a><a href="../fotos/">Fotos</a><a class="btn" href="../contacto/">Contacto</a></nav>
 </div></header>
 <main id="main">
-<section class="ph"><img src="../assets/img/ciclista-barro-bosque.webp" width="1440" height="1800" alt="Ciclista con casco blanco atravesando el barro en el bosque" class="ph-bg"><div class="wrap"><h1 class="mid">Lista de inscriptos</h1><p class="lead" id="l-sub">Elegí la carrera.</p></div></section>
+<section class="ph"><img src="../assets/img/ciclista-barro-bosque.webp" width="1440" height="1800" alt="Ciclista con casco blanco atravesando el barro en el bosque" class="ph-bg"><div class="wrap"><h1 class="mid">Lista de inscriptos</h1><p class="lead" id="l-sub">Elegí la carrera.</p><div class="btns" style="margin-top:18px"><a class="btn y" id="l-go" href="../calendario/">Inscribirme en esta carrera</a></div></div></section>
 <section class="sec"><div class="wrap" id="lista" data-url="https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec">
-<div class="l-top"><div class="fld"><label for="l-race">Carrera</label><select id="l-race"><option value="batan-run-2027">Batán Run, 2ª edición · 6 de marzo de 2027</option><option value="vuelta-mtb-batan-2027">9ª Vuelta MTB Rural a Batán · 7 de marzo de 2027</option></select></div><div class="fld"><label for="l-q">Buscar por nombre, ciudad o equipo</label><input id="l-q" type="search" placeholder="Ej: Torres" autocomplete="off"></div><a class="btn" id="l-go" href="../calendario/">Inscribirme</a></div>
-<p id="l-n" class="l-n" aria-live="polite">Cargando la lista…</p><div id="l-out"></div>
+<div class="fld l-race"><label for="l-race">¿De qué carrera querés ver la lista?</label><select id="l-race"><option value="batan-run-2027">Batán Run, 2ª edición · 6 de marzo de 2027</option><option value="vuelta-mtb-batan-2027">9ª Vuelta MTB Rural a Batán · 7 de marzo de 2027</option></select></div>
+<p id="l-n" class="l-n" aria-live="polite">Cargando la lista…</p>
+<form class="l-busca" id="l-busca" role="search" hidden><div class="fld"><label for="l-q">Buscá a alguien en la lista</label><input id="l-q" type="search" placeholder="Nombre o apellido" autocomplete="off" enterkeyhint="search"></div><button class="btn" type="submit">Buscar</button></form>
+<div id="l-out"></div>
 <p class="small" style="margin-top:26px;max-width:62ch">¿Te anotaste y no aparecés? Te sumamos a la lista cuando confirmamos el pago, de lunes a viernes a las 13 y a las 20.</p></div></section>
 <script id="l-cfg" type="application/json">{"batan-run-2027": {"name": "Batán Run, 2ª edición", "when": "Sábado 6 de marzo de 2027 · Batán", "cats": ["5K Damas hasta 29", "5K Damas 30 a 39", "5K Damas 40 a 49", "5K Damas 50 a 59", "5K Damas 60 y más", "5K Caballeros hasta 29", "5K Caballeros 30 a 39", "5K Caballeros 40 a 49", "5K Caballeros 50 a 59", "5K Caballeros 60 y más", "10K Damas hasta 29", "10K Damas 30 a 39", "10K Damas 40 a 49", "10K Damas 50 a 59", "10K Damas 60 y más", "10K Caballeros hasta 29", "10K Caballeros 30 a 39", "10K Caballeros 40 a 49", "10K Caballeros 50 a 59", "10K Caballeros 60 y más"]}, "vuelta-mtb-batan-2027": {"name": "9ª Vuelta MTB Rural a Batán", "when": "Domingo 7 de marzo de 2027 · Batán", "cats": ["Damas A", "Damas B", "Damas C", "Damas D", "Elite", "Master A", "Master B1", "Master B2", "Master C1", "Master C2", "Master D1", "Master D2", "Master E", "Damas PRO", "Caballeros PRO libre", "Gravel Damas", "Gravel Caballeros", "Promo Damas A", "Promo Damas B", "Promo Damas C", "Promo Damas D", "Promo Caballeros A", "Promo Caballeros B", "Promo Caballeros C", "Promo Caballeros D", "Principiantes Damas A", "Principiantes Damas B", "Principiantes Damas C", "Principiantes Caballeros A", "Principiantes Caballeros B", "Principiantes Caballeros C"]}}</script>
 </main>
@@ -32,5 +34,5 @@
 <ul><li><a href="../calendario/">Calendario</a></li><li><a href="../resultados/">Resultados</a></li><li><a href="../competencias/">Competencias</a></li><li><a href="../campeonatos/">Campeonatos</a></li><li><a href="../cronometraje/">Cronometraje</a></li><li><a href="../historia/">Historia</a></li><li><a href="../fotos/">Fotos</a></li><li><a href="../inscripcion/">Cómo inscribirme</a></li><li><a href="../contacto/">Contacto</a></li><li><a href="../publicidad/">Publicitá en KMI</a></li><li><a href="https://www.instagram.com/kminfinito/" rel="noopener">Instagram</a></li><li><a href="mailto:kminfinito@live.com.ar">kminfinito@live.com.ar</a></li></ul>
 </div><p class="wrap credit">Sitio hecho por <a href="https://tranqueraweb.com.ar" rel="noopener">Tranquera Digital</a>.</p></footer>
 
-<script src="../assets/script.js?v=19" defer></script>
+<script src="../assets/script.js?v=20" defer></script>
 </body></html>

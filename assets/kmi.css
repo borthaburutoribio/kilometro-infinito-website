@@ -478,8 +478,12 @@ tr.me td{background:#FFF3B8!important;font-weight:600}
 .race-bar{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:700px){.race-bar{grid-template-columns:minmax(0,1fr)}.race-bar .btns .btn{flex:1 1 auto;padding-inline:16px}}
 /* lista de inscriptos */
-.l-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:14px;align-items:end}
-@media(max-width:760px){.l-top{grid-template-columns:minmax(0,1fr)}}
+.l-race{max-width:620px}
+.l-busca{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;max-width:620px;margin-top:18px}
+.rv.in>.l-busca,.rv>.l-busca{opacity:1;transform:none;transition:none}
+.l-busca[hidden]{display:none}
+.l-busca .btn{min-height:52px}
+@media(max-width:420px){.l-busca .btn{padding-inline:20px}}
 .l-n{margin-top:26px;font-weight:700;font-size:var(--lead);letter-spacing:-.02em}
 .l-cat{margin-top:30px}
 .l-cat h2{font-size:1.25rem;letter-spacing:-.02em;padding-bottom:10px;border-bottom:3px solid var(--gold)}

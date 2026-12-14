@@ -292,26 +292,26 @@
   // Lista de inscriptos confirmados, en vivo desde la planilla
   const lst = $('#lista');
   if (lst) {
-    const cfg = JSON.parse($('#l-cfg').textContent), sel = $('#l-race'), inp = $('#l-q'), out = $('#l-out'), num = $('#l-n');
+    const cfg = JSON.parse($('#l-cfg').textContent), sel = $('#l-race'), inp = $('#l-q'), out = $('#l-out'), num = $('#l-n'), busca = $('#l-busca');
     const c0 = new URLSearchParams(location.search).get('c'); if (cfg[c0]) sel.value = c0;
     const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     let rows = [], turno = 0;
     const draw = () => {
       const t = norm(inp.value.trim()), f = rows.filter(r => !t || norm(Object.values(r).join(' ')).includes(t));
       const orden = cfg[sel.value].cats, cats = [...new Set(f.map(r => r.categoria))].sort((a, b) => (orden.indexOf(a) + 1 || 999) - (orden.indexOf(b) + 1 || 999));
-      num.textContent = !rows.length ? 'Todavía no hay inscriptos confirmados en esta carrera.' : t ? `${f.length} de ${rows.length} inscriptos` : `${rows.length} ${rows.length === 1 ? 'inscripto confirmado' : 'inscriptos confirmados'}`;
+      num.textContent = !rows.length ? 'Todavía no hay inscriptos confirmados en esta carrera.' : t ? (f.length ? `${f.length} de ${rows.length} inscriptos` : `No encontramos “${inp.value.trim()}” entre los confirmados`) : `${rows.length} ${rows.length === 1 ? 'inscripto confirmado' : 'inscriptos confirmados'}`;
       out.innerHTML = cats.map(k => { const g = f.filter(r => r.categoria === k).sort((a, b) => a.apellido.localeCompare(b.apellido, 'es')); return `<section class="l-cat"><h2>${esc(k)} <span>${g.length}</span></h2><ul>${g.map(r => `<li><b>${esc(r.apellido)} ${esc(r.nombre)}${r.pareja ? ' / ' + esc(r.pareja) : ''}</b><span>${esc([r.ciudad, r.equipo].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></section>`; }).join('');
     };
     const load = async () => {
       const c = cfg[sel.value], yo = ++turno; if (!c) { num.textContent = 'No hay carreras con inscripción abierta.'; return; }
       $('#l-sub').textContent = `${c.name}. ${c.when}`; $('#l-go').href = `${R}inscribirme/?c=${sel.value}`;
-      rows = []; out.innerHTML = ''; num.textContent = 'Cargando la lista…';
+      rows = []; out.innerHTML = ''; inp.value = ''; busca.hidden = true; num.textContent = 'Cargando la lista…';
       try {
         const j = await (await fetch(`${lst.dataset.url}?inscriptos=${encodeURIComponent(c.name)}`)).json();
-        if (yo !== turno) return; if (!Array.isArray(j.inscriptos)) throw new Error('formato'); rows = j.inscriptos; draw();
+        if (yo !== turno) return; if (!Array.isArray(j.inscriptos)) throw new Error('formato'); rows = j.inscriptos; busca.hidden = !rows.length; draw();
       } catch (e) { if (yo === turno) num.textContent = 'No pudimos cargar la lista. Probá de nuevo en un rato.'; }
     };
-    sel.addEventListener('change', () => { history.replaceState(null, '', '?c=' + sel.value); load(); }); inp.addEventListener('input', draw); load();
+    sel.addEventListener('change', () => { history.replaceState(null, '', '?c=' + sel.value); load(); }); inp.addEventListener('input', draw); busca.addEventListener('submit', e => { e.preventDefault(); draw(); inp.blur(); }); load();
   }
 
   // Fotos de cada carrera: salen de las carpetas de Drive de Adrián (o un ejemplo, si todavía no está conectado)

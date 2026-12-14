@@ -7,7 +7,7 @@ SITE = B.parent
 D = B / 'data'
 NOINDEX = True          # muestra: al lanzar con el dominio real, poner False
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "19"
+V = "20"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
@@ -747,10 +747,12 @@ ins = f'''<section class="ph"><div class="wrap"><h1>Inscribirme</h1><p class="le
 </form></div></section>
 <script id="races-data" type="application/json">{json.dumps(races_map, ensure_ascii=False)}</script>
 <script id="ins-cfg" type="application/json">{json.dumps({'url': INSC_URL}, ensure_ascii=False)}</script>'''
-lst = f'''<section class="ph"><div class="wrap"><h1 class="mid">Lista de inscriptos</h1><p class="lead" id="l-sub">Elegí la carrera.</p></div></section>
+lst = f'''<section class="ph"><div class="wrap"><h1 class="mid">Lista de inscriptos</h1><p class="lead" id="l-sub">Elegí la carrera.</p><div class="btns" style="margin-top:18px"><a class="btn y" id="l-go" href="{{{{R}}}}calendario/">Inscribirme en esta carrera</a></div></div></section>
 <section class="sec"><div class="wrap" id="lista" data-url="{INSC_URL}">
-<div class="l-top"><div class="fld"><label for="l-race">Carrera</label><select id="l-race">{race_opts}</select></div><div class="fld"><label for="l-q">Buscar por nombre, ciudad o equipo</label><input id="l-q" type="search" placeholder="Ej: Torres" autocomplete="off"></div><a class="btn" id="l-go" href="{{{{R}}}}calendario/">Inscribirme</a></div>
-<p id="l-n" class="l-n" aria-live="polite">Cargando la lista…</p><div id="l-out"></div>
+<div class="fld l-race"><label for="l-race">¿De qué carrera querés ver la lista?</label><select id="l-race">{race_opts}</select></div>
+<p id="l-n" class="l-n" aria-live="polite">Cargando la lista…</p>
+<form class="l-busca" id="l-busca" role="search" hidden><div class="fld"><label for="l-q">Buscá a alguien en la lista</label><input id="l-q" type="search" placeholder="Nombre o apellido" autocomplete="off" enterkeyhint="search"></div><button class="btn" type="submit">Buscar</button></form>
+<div id="l-out"></div>
 <p class="small" style="margin-top:26px;max-width:62ch">¿Te anotaste y no aparecés? Te sumamos a la lista cuando confirmamos el pago, de lunes a viernes a las 13 y a las 20.</p></div></section>
 <script id="l-cfg" type="application/json">{json.dumps({r['id']: {'name': r['name'], 'when': when(r) + ' · ' + r['place'], 'cats': [c[0] for g in r['cats'].values() for k in ('d', 'c', 'm') for c in g.get(k, [])]} for r in OPEN}, ensure_ascii=False)}</script>'''
 page('inscriptos/index.html', 'Lista de inscriptos | Kilómetro Infinito', 'Inscriptos confirmados de las próximas carreras con el crono de KMI, por categoría.', lst, 'calendario/', noindex=True, sitemap=False, fab=False)
