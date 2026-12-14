@@ -5,7 +5,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 B = pathlib.Path(__file__).parent
 SITE = B.parent
 D = B / 'data'
-NOINDEX = True          # muestra: al lanzar con el dominio real, poner False
+NOINDEX = True          # muestra. Al lanzar: False, y solo eso (crea el CNAME y arregla el 404 y los buscadores)
+RAIZ = '/kilometro-infinito-website/' if NOINDEX else '/'
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
 V = "21"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
@@ -828,7 +829,9 @@ Publicamos {S['events']} clasificaciones y {miles(S['results_unique'])} resultad
 - Contacto: {MAIL}, (0249) 15-455-1251
 ''', encoding='utf8')
 (SITE / '.nojekyll').write_text('', encoding='utf8')
-page('404.html', 'Página no encontrada | Kilómetro Infinito', 'No encontramos esa página.', '<section class="ph"><div class="wrap"><h1>Se salió del circuito</h1><p class="lead">Esa página no está. Buscá tu nombre o andá a los resultados.</p>' + finder('nf') + '<p style="margin-top:20px"><a class="btn" href="/kilometro-infinito-website/resultados/">Resultados</a></p></div></section>', noindex=True, sitemap=False)
+if not NOINDEX:
+    (SITE / 'CNAME').write_text(DOMAIN.split('//')[1] + '\n', encoding='utf8')
+page('404.html', 'Página no encontrada | Kilómetro Infinito', 'No encontramos esa página.', '<section class="ph"><div class="wrap"><h1>Se salió del circuito</h1><p class="lead">Esa página no está. Buscá tu nombre o andá a los resultados.</p>' + finder('nf') + '<p style="margin-top:20px"><a class="btn" href="' + RAIZ + 'resultados/">Resultados</a></p></div></section>', noindex=True, sitemap=False)
 f404 = SITE / '404.html'
-f404.write_text(f404.read_text(encoding='utf8').replace('<head>', '<head><base href="/kilometro-infinito-website/">', 1), encoding='utf8')
+f404.write_text(f404.read_text(encoding='utf8').replace('<head>', f'<head><base href="{RAIZ}">', 1), encoding='utf8')
 print('tablas', count_p, 'texto', txt_pages, 'archivo', len(arch), 'sitemap', len(written))
