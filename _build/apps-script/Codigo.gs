@@ -5,8 +5,8 @@
  *  1. Recibe cada inscripción de la web: guarda el comprobante en Drive, agrega una fila a la planilla
  *     de esa carrera (la de Adrián o la que comparte con el organizador) y le avisa a Adrián por mail.
  *  2. Le pasa a la web la lista de fotos de cada carrera, sacada de una carpeta de Drive.
- *  3. Le escribe al corredor: un mail apenas se anota ("la recibimos") y otro cuando Adrián cambia
- *     el Estado de su fila de "Pendiente" a "Confirmado" (eso lo hace la función alEditar).
+ *  3. Le escribe al corredor: un mail apenas se anota, con el cronograma de la carrera. Es la respuesta definitiva.
+ *     Los que Adrián pasa de "Pendiente" a "Confirmado" aparecen en la lista pública.
  *  4. Arma sola, por carrera, una pestaña con los confirmados ordenados por categoría.
  * Los pagos los sigue revisando Adrián a mano.
  * Después de pegar una versión nueva: correr UNA VEZ la función instalar (botón ▶ Ejecutar).
@@ -21,6 +21,8 @@ const COLUMNAS = ['Fecha', 'Estado', 'Apellido', 'Nombre', 'Ciudad', 'DNI', 'Nac
 const IMPRESCINDIBLES = ['Estado', 'Apellido', 'Nombre', 'Categoría', 'Mail', 'Comprobante', 'Mail al corredor'];
 // La categoría va por la edad al 31 de diciembre de este año, salvo que la carrera diga otro.
 const ANIO = 2027;
+// El mail de "recibimos tu inscripción" ya es la respuesta definitiva. Con true, además sale otro al pasar a Confirmado.
+const MAIL_AL_CONFIRMAR = false;
 const ESTADOS = ['Pendiente', 'Confirmado', 'Rechazado'];
 
 function carpeta_(nombre, padre) {
@@ -31,7 +33,7 @@ function carpeta_(nombre, padre) {
 const AVISAR_POR_MAIL = true;
 // A quién le llegan los avisos. Vacío = a la cuenta de Google donde está instalado esto.
 // Si lo instala Toribio en su cuenta, acá va el mail de Adrián (y la planilla se le comparte).
-const MAILS_AVISO = 'granpremiopb@gmail.com';
+const MAILS_AVISO = 'kminfinito@yahoo.com.ar';
 // Clave que comparte con el bot de WhatsApp para mandar avisos de "consulta para responder".
 const CLAVE_BOT = '';
 
@@ -158,16 +160,24 @@ function mailCorredor_(para, asunto, cuerpo) {
   return true;
 }
 
+// Cronograma que manda la web: hasta 8 renglones cortos, sin links.
+function cronograma_(lista) {
+  return (Array.isArray(lista) ? lista : []).slice(0, 8).map(x => texto_(x, 110)).filter(x => x && !/https?:|www\.|@/i.test(x));
+}
+
+// Es la respuesta definitiva al corredor (pedido de Adrián, 14/12/2026). Si ve algo raro en el pago, le escribe él.
 function mailRecibida_(f, carrera) {
+  const cron = cronograma_(f.cronograma), lugar = cronograma_([f.lugar])[0];
   return mailCorredor_(f.mail, `Recibimos tu inscripción · ${carrera}`,
 `Hola ${f.nombre},
 
 Recibimos tu inscripción a ${carrera} y el comprobante de pago.
-${f.categoria}${f.modalidad ? ' · ' + f.modalidad : ''}${f.monto ? ' · $ ' + Number(f.monto).toLocaleString('es-AR') : ''}
-
-Revisamos el pago a mano y te escribimos de nuevo cuando quede confirmada.
+${f.categoria}${f.modalidad && f.categoria.indexOf(f.modalidad) < 0 ? ' · ' + f.modalidad : ''}${f.monto ? ' · $ ' + Number(f.monto).toLocaleString('es-AR') : ''}
+${cron.length ? '\nCronograma:\n' + cron.map(x => '- ' + x).join('\n') + '\n' : ''}${lugar ? '\nLugar: ' + lugar + '\n' : ''}
+Ya está todo, no tenés que hacer nada más. Si vemos algún problema con el pago, te escribimos.
 Si tenés alguna duda, respondé este mail.
 
+Nos vemos en la largada.
 Kilómetro Infinito`);
 }
 
@@ -206,7 +216,7 @@ function alEditar(e) {
       const a = String(hoja.getRange(1, col.edad).getValue()).match(/(\d\d)\s*$/);
       hoja.getRange(r, col.edad).setValue(edad_(de('nacimiento'), a ? 2000 + Number(a[1]) : ANIO, hoja.getParent().getSpreadsheetTimeZone()));
     }
-    if (!toca(col.estado) || String(de('estado')).trim() !== 'Confirmado') continue;
+    if (!MAIL_AL_CONFIRMAR || !toca(col.estado) || String(de('estado')).trim() !== 'Confirmado') continue;
     const aviso = hoja.getRange(r, col['mail al corredor']);
     if (/confirmación/i.test(String(de('mail al corredor')))) continue;
     const f = { nombre: de('nombre'), categoria: de('categoria'), mail: String(de('mail')).trim() };
@@ -231,6 +241,22 @@ function instalar() {
     if (!col.estado || !col.apellido) return;
     migrarHoja_(h);
     prepararHoja_(h);
+    pestanaCategorias_(libro, h);
+  });
+}
+
+// Pone las columnas de cada carrera en el orden de COLUMNAS (apellido, nombre, ciudad, DNI...). Las que agregó Adrián quedan al final.
+function ordenar() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  libro.getSheets().forEach(h => {
+    if (h.getName() === 'Carreras' || / · por categoría$/.test(h.getName()) || !columnas_(h).apellido) return;
+    let destino = 1;
+    COLUMNAS.forEach(c => {
+      const actual = columnas_(h)[clave_(c)];
+      if (!actual) return;
+      if (actual !== destino) h.moveColumns(h.getRange(1, actual), destino);
+      destino++;
+    });
     pestanaCategorias_(libro, h);
   });
 }
@@ -284,7 +310,7 @@ function doPost(e) {
     // Mail al corredor: "recibimos tu inscripción"
     const aviso = hoja.getRange(filaN, col['mail al corredor']);
     try {
-      const ok = mailRecibida_({ nombre: f.nombre, categoria: f.categoria, modalidad: modalidad, monto: f.monto, mail: f.mail }, carrera);
+      const ok = mailRecibida_({ nombre: f.nombre, categoria: f.categoria, modalidad: modalidad, monto: f.monto, mail: f.mail, cronograma: d.cronograma, lugar: texto_(d.lugar, 110) }, carrera);
       aviso.setValue(ok ? `Recibida enviada ${ahora_()}` : 'Mail inválido');
     } catch (e3) { aviso.setValue('No salió el mail de recibida'); }
 

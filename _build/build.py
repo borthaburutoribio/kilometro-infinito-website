@@ -7,7 +7,7 @@ SITE = B.parent
 D = B / 'data'
 NOINDEX = True          # muestra: al lanzar con el dominio real, poner False
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "20"
+V = "21"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
@@ -17,7 +17,7 @@ PAGO_BATAN = {'alias': 'Batanbike.mtb', 'cbu': '0110157330015713591283', 'titula
 # Cada carrera puede tener su propia cuenta ('pago': {...}) y, si inscribe el organizador, su link ('ext': 'https://...').
 def pago_de(r): return r.get('pago') or PAGO
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSegLqTnWHF24_hhah0eCGhpEGIKlq71XwLnVv1Ek3I0skuifA/viewform'
-MAIL = 'kminfinito@live.com.ar'
+MAIL = 'kminfinito@yahoo.com.ar'
 IG = 'https://www.instagram.com/kminfinito/'
 POS_KMI = 'https://docs.google.com/spreadsheets/d/1h9AeYl0ClRnpHUMTt_7VwpnqsYwFmUZoqhFEcxXVCYs/edit?usp=sharing'
 POS_3P = 'https://docs.google.com/spreadsheets/d/1xYnDkZZXhkPNhwY4M6jldYbkFb69C2Qcar6OFJ3lMfA/edit?usp=sharing'
@@ -136,8 +136,8 @@ def finder(pid='home', on_ink=True, label='Escribí tu nombre o apellido'):
 
 
 FAQ = [
- ('¿Cómo me inscribo en una carrera?', 'Entrás a la carrera en el calendario y tocás Inscribirme. Cargás tus datos, ves a qué cuenta transferir, pagás y subís la foto del comprobante ahí mismo. Sin comprobante no queda hecha la inscripción. Después te confirmamos, con el horario de acreditación y de largada.'),
- ('¿Cuándo me confirman?', 'Revisamos los pagos a mano, de lunes a viernes, a las 13 y a las 20. Por lo general no pasan más de 24 horas. Revisá también la carpeta de spam.'),
+ ('¿Cómo me inscribo en una carrera?', 'Entrás a la carrera en el calendario y tocás Inscribirme. Cargás tus datos, ves a qué cuenta transferir, pagás y subís la foto del comprobante ahí mismo. Sin comprobante no queda hecha la inscripción. Te llega un mail con el cronograma: acreditación, largada y premiación.'),
+ ('¿Cuándo aparezco en la lista de inscriptos?', 'Revisamos los pagos a mano, de lunes a viernes, a las 13 y a las 20. Por lo general no pasan más de 24 horas. Revisá también la carpeta de spam.'),
  ('¿Puedo anotarme por WhatsApp o por redes?', 'Por redes y por WhatsApp no tomamos inscripciones. Anotate desde la página de la carrera, o anotate en persona en Bikes Amigorena (Colón 7199, Mar del Plata) o con nosotros en las carreras previas.'),
  ('¿En qué categoría corro?', 'Se inscribe por año de nacimiento: se toma la edad que vas a tener al 31 de diciembre. En la página de cada carrera elegís la modalidad y la rama, ponés tu año y te dice tu categoría.'),
  ('Me anoté y no puedo ir. ¿Me devuelven la plata?', 'Cada organizador fija su regla. Fijate en la página de tu carrera y, si tenés dudas, llamá al número de Informes que figura ahí.'),
@@ -647,7 +647,7 @@ fotos = f'''<section class="ph"><div class="wrap"><h1>Fotos</h1><p class="lead">
 page('fotos/index.html', 'Fotos y afiches de las carreras | Kilómetro Infinito', 'Fotos de largadas, barro y podios, y el archivo de afiches de las carreras cronometradas por KMI.', fotos, 'fotos/')
 
 # ---------------------------------------------------------------- Inscripción
-PASOS = [('Elegí tu carrera', 'En el calendario entrás a la carrera, elegís la modalidad y la rama, ponés tu año y ves tu categoría.'), ('Cargá tus datos', 'Tocás Inscribirme y completás nombre, DNI, fecha de nacimiento, celular y mail. Si ya te anotaste antes desde el mismo celular, se completan solos.'), ('Transferí y subí el comprobante', 'Te mostramos el monto de hoy y la cuenta. Transferís y subís la foto o el PDF del comprobante. Sin comprobante no queda hecha la inscripción.'), ('Te confirmamos', 'Te llega un mail apenas te anotás. Revisamos el pago y, cuando queda confirmada, te llega otro mail con tu categoría.')]
+PASOS = [('Elegí tu carrera', 'En el calendario entrás a la carrera, elegís la modalidad y la rama, ponés tu año y ves tu categoría.'), ('Cargá tus datos', 'Tocás Inscribirme y completás nombre, DNI, fecha de nacimiento, celular y mail. Si ya te anotaste antes desde el mismo celular, se completan solos.'), ('Transferí y subí el comprobante', 'Te mostramos el monto de hoy y la cuenta. Transferís y subís la foto o el PDF del comprobante. Sin comprobante no queda hecha la inscripción.'), ('Te llega el mail', 'Apenas te anotás te llega un mail con tu categoría y el cronograma. Cuando revisamos el pago aparecés en la lista de inscriptos.')]
 insc = f'''<section class="ph"><div class="wrap"><h1>Cómo inscribirme</h1><p class="lead">Son cuatro pasos y se hacen todos desde la web. El precio sube por tramos, así que conviene no dejarlo para último momento.</p></div></section>
 <section class="sec"><div class="wrap scene"><div class="pic rv">{img('corredoras-con-numero-mar-de-cobo')}</div><div><ol class="say" style="list-style:none">{''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in PASOS)}</ol><a class="btn" href="{{{{R}}}}calendario/">Elegir carrera</a></div></div></section>
 <section class="sec soft"><div class="wrap"><h2 style="margin-bottom:20px">Preguntas</h2>{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)}</div></section>'''
@@ -701,7 +701,7 @@ _bot = {'actualizado': datetime.date.today().isoformat(), 'anio_referencia': 202
 (SITE / 'assets/data').mkdir(parents=True, exist_ok=True)
 json.dump(_bot, open(SITE / 'assets/data/carreras.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
-races_map = {r['id']: {'name': r['name'], 'date': r['date'], 'tiers': r['tiers'], 'cats': r['cats'], 'dist': r['dist'], 'insc': r['insc'], 'pago': pago_de(r), 'year': r.get('year', 2026), 'pair': bool(r.get('pair'))} for r in OPEN}
+races_map = {r['id']: {'name': r['name'], 'date': r['date'], 'tiers': r['tiers'], 'cats': r['cats'], 'dist': r['dist'], 'insc': r['insc'], 'pago': pago_de(r), 'year': r.get('year', 2026), 'pair': bool(r.get('pair')), 'sched': [f'{b}: {a}' for a, b in r['sched']], 'lugar': ', '.join(x for x in (r.get('venue'), r['place']) if x)} for r in OPEN}
 race_opts = ''.join(f'<option value="{r["id"]}">{esc(r["name"])} · {fdate(r["date"])}</option>' for r in OPEN)
 pickers = ''.join(f'<div data-for="{r["id"]}" hidden>{catpicker(r, "i-" + r["id"])}</div>' for r in OPEN)
 
@@ -742,7 +742,7 @@ ins = f'''<section class="ph"><div class="wrap"><h1>Inscribirme</h1><p class="le
 <p class="small" style="margin-top:12px">Sin comprobante no queda hecha la inscripción.</p>
 <div class="nav-st"><button type="button" class="btn line" data-prev>Volver</button><button type="submit" class="btn y" id="i-send">Enviar inscripción</button></div></fieldset>
 
-<div class="st done" data-st="5" hidden tabindex="-1"><h2>Listo, recibimos tu inscripción</h2><p id="i-res"></p><p>Te mandamos un mail con los datos. Revisamos el pago a mano, de lunes a viernes a las 13 y a las 20, y cuando quede confirmada te llega otro mail. Si no lo ves, fijate en Spam o Promociones.</p><p class="small" id="i-demo" hidden>Versión de muestra: todavía no se guarda en la planilla de KMI.</p><div class="btns" style="margin-top:20px"><a class="btn line" id="i-lista" href="{{{{R}}}}inscriptos/">Lista de inscriptos</a><a class="btn" href="{{{{R}}}}calendario/">Volver al calendario</a></div></div>
+<div class="st done" data-st="5" hidden tabindex="-1"><h2>Listo, recibimos tu inscripción</h2><p id="i-res"></p><p>Te mandamos un mail con los datos y el cronograma. Si no lo ves, fijate en Spam o Promociones. Revisamos los pagos de lunes a viernes a las 13 y a las 20, y ahí aparecés en la lista de inscriptos.</p><p class="small" id="i-demo" hidden>Versión de muestra: todavía no se guarda en la planilla de KMI.</p><div class="btns" style="margin-top:20px"><a class="btn line" id="i-lista" href="{{{{R}}}}inscriptos/">Lista de inscriptos</a><a class="btn" href="{{{{R}}}}calendario/">Volver al calendario</a></div></div>
 <p class="err" id="i-err" role="alert" hidden></p>
 </form></div></section>
 <script id="races-data" type="application/json">{json.dumps(races_map, ensure_ascii=False)}</script>

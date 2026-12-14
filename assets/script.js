@@ -276,7 +276,7 @@
       const btn = $('#i-send'); btn.disabled = true; btn.textContent = 'Enviando…';
       try {
         if (cfg.url) {
-          const body = { carrera: race.name, carreraId: sel.value, anio: race.year, modalidad: s.mod, rama: { d: 'Damas', c: 'Caballeros', m: 'Mixta' }[s.g], pareja: race.pair ? `${$('#i-papellido').value.trim()} ${$('#i-pnombre').value.trim()} · DNI ${$('#i-pdni').value.replace(/\D/g, '')} · ${$('#i-pnac').value} · ${$('#i-pciudad').value.trim()} · ${$('#i-pcel').value.trim()}` : '', categoria: s.cat, monto: t[s.mod], ...d, comprobante: await toData(f) };
+          const body = { carrera: race.name, carreraId: sel.value, anio: race.year, cronograma: race.sched, lugar: race.lugar, modalidad: s.mod, rama: { d: 'Damas', c: 'Caballeros', m: 'Mixta' }[s.g], pareja: race.pair ? `${$('#i-papellido').value.trim()} ${$('#i-pnombre').value.trim()} · DNI ${$('#i-pdni').value.replace(/\D/g, '')} · ${$('#i-pnac').value} · ${$('#i-pciudad').value.trim()} · ${$('#i-pcel').value.trim()}` : '', categoria: s.cat, monto: t[s.mod], ...d, comprobante: await toData(f) };
           const r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
           const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error');
         } else { await toData(f); $('#i-demo').hidden = false; }
