@@ -57,6 +57,14 @@
     const now = Date.now(), r = races.find(x => new Date(x.start) > now);
     if (r) { $('[data-n-name]', nb).firstChild.textContent = r.name; $('[data-n-name]', nb).href = R + 'calendario/' + r.id + '/'; $('[data-n-when]', nb).textContent = r.when; $('[data-clock]', nb).dataset.clock = r.start; $('[data-n-btn]', nb).href = R + 'calendario/' + r.id + '/'; }
   }
+  // Portada: solo las carreras con la inscripción abierta hoy; si no queda ninguna, la próxima carrera
+  const ol = $('[data-openlist]');
+  if (ol) {
+    const now = Date.now();
+    const abiertas = $$('li', ol).filter(li => !(li.hidden = now < new Date(li.dataset.from) || now > new Date(li.dataset.to))).length;
+    ol.hidden = !abiertas; if (nb) nb.hidden = !!abiertas;
+    $('.lbl', ol).textContent = abiertas === 1 ? 'Inscripción abierta' : 'Inscripciones abiertas';
+  }
   // Marca las pasadas en las listas
   $$('[data-race-date]').forEach(li => { if (new Date(li.dataset.raceDate) < Date.now()) { const t = $('.st', li); if (t) t.textContent = 'Ya se corrió'; } });
 

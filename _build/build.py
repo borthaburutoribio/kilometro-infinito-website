@@ -7,7 +7,7 @@ SITE = B.parent
 D = B / 'data'
 NOINDEX = True          # muestra: al lanzar con el dominio real, poner False
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "17"
+V = "18"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
@@ -232,6 +232,33 @@ def when(r):
 races_json = '<script id="races-data" type="application/json">' + json.dumps([{'id': r['id'], 'name': r['name'], 'start': r['start'], 'when': f"{when(r)} · {r['place']}"} for r in UPCOMING if not r['status'].startswith('Postergada')], ensure_ascii=False) + '</script>'
 
 
+# Tarjeta de la portada: todas las carreras con la inscripción abierta, cada una con su reloj y su botón.
+# Se arma sola con 'open' y las fechas de 'tiers' (la primera abre, la última cierra; el navegador lo vuelve a chequear).
+# Si no hay ninguna abierta, muestra la próxima carrera.
+HERO_OPEN = [r for r in UPCOMING if r['open'] and not r.get('tbd') and r['tiers'] and r['tiers'][-1]['to'] >= _hoy]
+
+
+def hero_race(r):
+    go = r.get('ext') or f'{{{{R}}}}inscribirme/?c={r["id"]}'
+    return f"""<li data-from="{r['tiers'][0]['from']}T00:00:00-03:00" data-to="{r['tiers'][-1]['to']}T23:59:59-03:00">
+<a class="t" href="{{{{R}}}}calendario/{r['id']}/">{esc(r['name'])}<span class="d">{when(r)} · {esc(r['place'])}</span></a>
+<div class="clock" data-clock="{r['start']}" aria-label="Tiempo hasta la largada">0d 00:00:00</div>
+<a class="btn y" href="{go}"{' target="_blank" rel="noopener"' if r.get('ext') else ''} aria-label="Inscribirme en {esc(r['name'])}">Inscribirme</a>
+</li>"""
+
+
+nextcard = f"""<div class="nextcard openlist" data-openlist{'' if HERO_OPEN else ' hidden'}>
+<p class="lbl">{'Inscripciones abiertas' if len(HERO_OPEN) != 1 else 'Inscripción abierta'}</p>
+<ul>{''.join(hero_race(r) for r in HERO_OPEN)}</ul>
+</div>
+<div class="nextcard" data-nextbar{' hidden' if HERO_OPEN else ''}>
+<p class="lbl">Próxima carrera</p>
+<a class="t" data-n-name href="{{{{R}}}}calendario/{NEXT['id']}/">{esc(NEXT['name'])}<span class="d" data-n-when>{when(NEXT)} · {NEXT['place']}</span></a>
+<div class="clock" data-clock="{NEXT['start']}" aria-label="Tiempo hasta la largada">0d 00:00:00</div>
+<a class="btn w" style="width:100%;min-height:44px;padding:8px 18px" data-n-btn href="{{{{R}}}}calendario/{NEXT['id']}/">Ver carrera</a>
+</div>"""
+
+
 def noflyer(r):
     d = datetime.date.fromisoformat(r['date'])
     return f'<div class="fl fl-ph" aria-hidden="true"><b>{d.day}</b><span>{MES[d.month - 1]} {d.year}</span><small>Afiche en camino</small></div>'
@@ -298,12 +325,7 @@ home = f'''
 <p class="lead">Cronometramos carreras de mountain bike, duatlón y running en el sudeste bonaerense desde 2006.</p>
 <div class="btns"><a class="btn y" href="{{{{R}}}}calendario/">Calendario e inscripción</a><a class="btn line" href="{{{{R}}}}resultados/">Ver resultados</a></div>
 </div>
-<div class="nextcard" data-nextbar>
-<p class="lbl">Próxima carrera</p>
-<a class="t" data-n-name href="{{{{R}}}}calendario/{NEXT['id']}/">{esc(NEXT['name'])}<span class="d" data-n-when>{when(NEXT)} · {NEXT['place']}</span></a>
-<div class="clock" data-clock="{NEXT['start']}" aria-label="Tiempo hasta la largada">0d 00:00:00</div>
-<a class="btn w" style="width:100%;min-height:44px;padding:8px 18px" data-n-btn href="{{{{R}}}}calendario/{NEXT['id']}/">Ver carrera</a>
-</div>
+{nextcard}
 </div></div>
 </section>
 {races_json}
