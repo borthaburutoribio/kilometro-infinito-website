@@ -177,7 +177,14 @@
     $$('.seg', cp).forEach(seg => seg.addEventListener('click', e => {
       const b = e.target.closest('.seg-b'); if (!b) return;
       $$('.seg-b', seg).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      st[seg.dataset.k] = b.dataset.v; run(); cp.dispatchEvent(new Event('cpchange'));
+      st[seg.dataset.k] = b.dataset.v;
+      // Categoría única (e-bike): no se elige rama
+      if (seg.dataset.k === 'mod') {
+        const unica = !!(race.cats[st.mod] || {}).u, sg = $('.seg[data-k="g"]', cp);
+        sg.hidden = sg.previousElementSibling.hidden = unica;
+        if (unica) { st.g = 'u'; $$('.seg-b', sg).forEach(x => x.setAttribute('aria-pressed', 'false')); } else if (st.g === 'u') st.g = '';
+      }
+      run(); cp.dispatchEvent(new Event('cpchange'));
     }));
     yr.addEventListener('input', () => { st.y = parseInt(yr.value, 10) || 0; run(); cp.dispatchEvent(new Event('cpchange')); });
     if (yr2) yr2.addEventListener('input', () => { st.y2 = parseInt(yr2.value, 10) || 0; run(); cp.dispatchEvent(new Event('cpchange')); });
@@ -227,6 +234,7 @@
         if (race.pair && !s.cat) return 'Poné los dos años de nacimiento (4 números) para ver la categoría.';
         if (!s.cat) return 'Poné tu año de nacimiento (4 números) para ver tu categoría.';
         if (!tierOf(race)) return 'La inscripción de esta carrera no está abierta hoy. Escribinos y lo vemos.';
+        if (!tierOf(race)[s.mod]) return `Estamos confirmando el valor de ${s.cat}. Escribinos y te lo pasamos.`;
       }
       if (n === 2) {
         for (const k of ['nombre', 'apellido', 'dni', 'nac', 'cel', 'mail', 'ciudad']) { const el = $('#i-' + k); if (!el.value.trim()) { el.focus(); return 'Falta completar: ' + el.labels[0].textContent + '.'; } }
@@ -276,7 +284,7 @@
       const btn = $('#i-send'); btn.disabled = true; btn.textContent = 'Enviando…';
       try {
         if (cfg.url) {
-          const body = { carrera: race.name, carreraId: sel.value, anio: race.year, cronograma: race.sched, lugar: race.lugar, modalidad: s.mod, rama: { d: 'Damas', c: 'Caballeros', m: 'Mixta' }[s.g], pareja: race.pair ? `${$('#i-papellido').value.trim()} ${$('#i-pnombre').value.trim()} · DNI ${$('#i-pdni').value.replace(/\D/g, '')} · ${$('#i-pnac').value} · ${$('#i-pciudad').value.trim()} · ${$('#i-pcel').value.trim()}` : '', categoria: s.cat, monto: t[s.mod], ...d, comprobante: await toData(f) };
+          const body = { carrera: race.name, carreraId: sel.value, anio: race.year, cronograma: race.sched, lugar: race.lugar, modalidad: s.mod === 'ebike' ? 'E-bike' : s.mod, rama: { d: 'Damas', c: 'Caballeros', m: 'Mixta', u: 'Única' }[s.g], pareja: race.pair ? `${$('#i-papellido').value.trim()} ${$('#i-pnombre').value.trim()} · DNI ${$('#i-pdni').value.replace(/\D/g, '')} · ${$('#i-pnac').value} · ${$('#i-pciudad').value.trim()} · ${$('#i-pcel').value.trim()}` : '', categoria: s.cat, monto: t[s.mod], ...d, comprobante: await toData(f) };
           const r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
           const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error');
         } else { await toData(f); $('#i-demo').hidden = false; }
@@ -284,7 +292,7 @@
         $('#i-lista').href = race.insc || `${R}inscriptos/?c=${sel.value}`;
         go(5); $('.steps', ins).hidden = true;
       } catch (er) {
-        say('No se pudo enviar. Revisá la conexión y probá de nuevo. Si sigue sin andar, escribinos a kminfinito@live.com.ar.');
+        say('No se pudo enviar. Revisá la conexión y probá de nuevo. Si sigue sin andar, escribinos a kminfinito@yahoo.com.ar.');
       } finally { btn.disabled = false; btn.textContent = 'Enviar inscripción'; }
     });
   }

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14",
+ "actualizado": "2026-12-15",
  "anio_referencia": 2026,
  "carreras": [
   {
@@ -527,6 +527,7 @@
     "competitiva": "78 km, 2 vueltas",
     "pro_copa_argentina": "78 km, 2 vueltas, con licencia Facimo",
     "gravel": "78 km, 2 vueltas",
+    "e_bike": "78 km, 2 vueltas",
     "promocional": "39 km, 1 vuelta",
     "principiante": "22 km, 1 vuelta"
    },
@@ -670,6 +671,17 @@
       ]
      ]
     },
+    "e_bike": {
+     "damas": [],
+     "caballeros": [],
+     "unica": [
+      [
+       "E-bike",
+       0,
+       200
+      ]
+     ]
+    },
     "promocional": {
      "damas": [
       [
@@ -755,6 +767,29 @@
    }
   },
   {
+   "id": "atardecer-en-la-laguna-2027",
+   "nombre": "Atardecer en la Laguna",
+   "fecha": "2027-03-20",
+   "lugar": "Mar Chiquita",
+   "sede": "",
+   "mapa": "",
+   "tipo": "Running, 4K y 8K",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/atardecer-en-la-laguna-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
    "id": "vuelta-escuela-granja-2027",
    "nombre": "21ª Vuelta a la Escuela Granja",
    "fecha": "2027-03-21",
@@ -772,6 +807,29 @@
    "organiza": "",
    "info": "",
    "link": "calendario/vuelta-escuela-granja-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
+   "id": "duatlon-vivorata-2027",
+   "nombre": "2º Duatlón Rural Vivoratá",
+   "fecha": "2027-05-09",
+   "lugar": "Vivoratá",
+   "sede": "",
+   "mapa": "",
+   "tipo": "Duatlón rural",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/duatlon-vivorata-2027/",
    "inscribirme": "",
    "lista_inscriptos": "",
    "tramos": [],
@@ -818,6 +876,29 @@
    "organiza": "",
    "info": "",
    "link": "calendario/rally-cross-miramar-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
+   "id": "duatlon-mar-chiquita-2027",
+   "nombre": "Duatlón Rural Laguna Mar Chiquita",
+   "fecha": "2027-06-13",
+   "lugar": "Mar Chiquita",
+   "sede": "",
+   "mapa": "",
+   "tipo": "Duatlón rural",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/duatlon-mar-chiquita-2027/",
    "inscribirme": "",
    "lista_inscriptos": "",
    "tramos": [],

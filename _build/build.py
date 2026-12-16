@@ -8,7 +8,7 @@ D = B / 'data'
 NOINDEX = True          # muestra. Al lanzar: False, y solo eso (crea el CNAME y arregla el 404 y los buscadores)
 RAIZ = '/kilometro-infinito-website/' if NOINDEX else '/'
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "21"
+V = "22"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
@@ -190,7 +190,7 @@ RACES = [
  
   'place': 'Batán', 'venue': 'Predio El Mojón', 'map': 'https://maps.app.goo.gl/xhChCMjd56Zw2gug8', 'org': 'Batán Bike Team', 'mode': 'MTB, gravel y e-bike', 'status': 'Inscripción abierta hasta el 4 de marzo', 'open': True, 'series': 'vuelta-mtb-batan',
   'sched': [('Sábado 6/3, 15 a 18 hs', 'Acreditación en el predio El Mojón'), ('Domingo 7/3, 7 a 8.30 hs', 'Acreditación'), ('Domingo 7/3, 9.30 hs', 'Largada'), ('14 hs aprox.', 'Premiación')],
-  'dist': {'comp': '78 km, 2 vueltas', 'pro': '78 km, 2 vueltas, con licencia Facimo', 'grav': '78 km, 2 vueltas', 'promo': '39 km, 1 vuelta', 'prin': '22 km, 1 vuelta'}, 'champ': 'Copa Argentina de Rural Bike',
+  'dist': {'comp': '78 km, 2 vueltas', 'pro': '78 km, 2 vueltas, con licencia Facimo', 'grav': '78 km, 2 vueltas', 'ebike': '78 km, 2 vueltas', 'promo': '39 km, 1 vuelta', 'prin': '22 km, 1 vuelta'}, 'champ': 'Copa Argentina de Rural Bike',
   'incl': 'Medalla finisher, número, seguro, kit del corredor, 3 puestos de hidratación en el circuito y fruta e hidratación en la llegada, 2 ambulancias con médicos y 5 puestos de primeros auxilios.',
   'prizes': 'Del 1º al 5º en todas las categorías. Generales competitivas del 1º al 10º, damas y caballeros (incluye la PRO Copa Argentina); promocionales y principiantes del 1º al 5º. Jersey de campeón Copa Argentina y de ganadores de las categorías competitivas. Premio al mejor corredor de Batán, dama y caballero. En efectivo para la general competitiva, damas y caballeros: $ 300.000 al 1º, $ 250.000 al 2º, $ 200.000 al 3º, $ 180.000 al 4º, $ 150.000 al 5º, $ 120.000 al 6º y $ 100.000 del 7º al 10º.',
   'centros': 'Mar del Plata: GoldenBike, Alberti 1266. Tandil: PF Bike, San Lorenzo 441. Necochea: Martínez Bike, Diagonal San Martín 1217. Tres Arroyos: Greco’s Bike Store, Alte. Blanco Escalada 6211. Chascomús: BjBike, Alvear 607. La Plata: Wayra Cycling, Camino Centenario entre 403 y 405, Villa Elisa. Quilmes Oeste: Servis Bike, Fornabaio 2104 esq. Marconi. Morón: Nitro Bike, Salta 490.',
@@ -204,11 +204,15 @@ RACES = [
                     'c': [['Elite', 18, 34], ['Master A', 35, 39], ['Master B1', 40, 44], ['Master B2', 45, 49], ['Master C1', 50, 54], ['Master C2', 55, 59], ['Master D1', 60, 64], ['Master D2', 65, 69], ['Master E', 70, 200]]},
            'pro': {'d': [['Damas PRO', 0, 200]], 'c': [['Caballeros PRO libre', 0, 200]]},
            'grav': {'d': [['Gravel Damas', 0, 200]], 'c': [['Gravel Caballeros', 0, 200]]},
+           'ebike': {'u': [['E-bike', 0, 200]]},  # única, sin ramas (Adrián, 14/12). Falta su precio: al tenerlo, sumar 'ebike' en cada tier
            'promo': {'d': [['Promo Damas A', 0, 39], ['Promo Damas B', 40, 49], ['Promo Damas C', 50, 59], ['Promo Damas D', 60, 200]], 'c': [['Promo Caballeros A', 0, 39], ['Promo Caballeros B', 40, 49], ['Promo Caballeros C', 50, 59], ['Promo Caballeros D', 60, 200]]},
            'prin': {'d': [['Principiantes Damas A', 0, 39], ['Principiantes Damas B', 40, 49], ['Principiantes Damas C', 50, 200]], 'c': [['Principiantes Caballeros A', 0, 39], ['Principiantes Caballeros B', 40, 49], ['Principiantes Caballeros C', 50, 200]]}}},
+ {'id': 'atardecer-en-la-laguna-2027', 'name': 'Atardecer en la Laguna', 'date': '2027-03-20', 'start': '2027-03-20T18:00:00-03:00', 'flyer': None, 'place': 'Mar Chiquita', 'mode': 'Running, 4K y 8K', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
  {'id': 'vuelta-escuela-granja-2027', 'name': '21ª Vuelta a la Escuela Granja', 'date': '2027-03-21', 'start': '2027-03-21T09:00:00-03:00', 'flyer': None, 'place': 'Tandil', 'mode': 'MTB rural', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'vuelta-escuela-granja'},
+ {'id': 'duatlon-vivorata-2027', 'name': '2º Duatlón Rural Vivoratá', 'date': '2027-05-09', 'start': '2027-05-09T09:00:00-03:00', 'flyer': None, 'place': 'Vivoratá', 'mode': 'Duatlón rural', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
  {'id': 'vuelta-a-gardey-2027', 'name': '11ª Vuelta a Gardey', 'date': '2027-05-30', 'start': '2027-05-30T09:00:00-03:00', 'flyer': None, 'place': 'Gardey', 'mode': 'En parejas', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'vuelta-a-gardey'},
  {'id': 'rally-cross-miramar-2027', 'name': '6º Rally Cross Miramar', 'date': '2027-06-06', 'start': '2027-06-06T09:00:00-03:00', 'flyer': None, 'place': 'Miramar', 'mode': 'Rally cross', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'rally-cross-miramar'},
+ {'id': 'duatlon-mar-chiquita-2027', 'name': 'Duatlón Rural Laguna Mar Chiquita', 'date': '2027-06-13', 'start': '2027-06-13T09:00:00-03:00', 'flyer': None, 'place': 'Mar Chiquita', 'mode': 'Duatlón rural', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'duatlon-mar-chiquita'},
  {'id': 'rally-mtb-mar-de-las-pampas-2027', 'name': '4º Rally MTB Mar de las Pampas', 'date': '2027-08-08', 'start': '2027-08-08T09:00:00-03:00', 'flyer': None, 'place': 'Mar de las Pampas', 'mode': 'Rally MTB', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
  {'id': 'desafio-de-los-leones-2027', 'name': '9º Desafío de los Leones', 'date': '2027-09-05', 'start': '2027-09-05T09:00:00-03:00', 'flyer': None, 'place': 'Balcarce', 'mode': 'En parejas', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'desafio-de-los-leones'},
  {'id': 'vuelta-a-azucena-2027', 'name': '3ª Vuelta a Azucena', 'date': '2027-09-12', 'start': '2027-09-12T09:00:00-03:00', 'flyer': None, 'place': 'Azucena', 'mode': '', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
@@ -331,17 +335,17 @@ home = f'''
 </section>
 {races_json}
 
+<section class="sec yel"><div class="wrap">
+<div class="sec-h"><h2>Lo que viene</h2><p>En cada carrera ponés tu año de nacimiento y te decimos tu categoría y cuánto pagás hoy.</p></div>
+<ul class="lineup">{''.join(race_row(r) for r in UPCOMING)}</ul>
+</div></section>
+
 <section class="full find on-ink">{img('arco-negro-llegada-camino', 'bg') if False else img('largada-running-arco-rojo', 'bg')}<div class="wrap">
 <div class="bigfig" data-count="{S['results_unique']}">{miles(S['results_unique'])}</div>
 <h2>tiempos publicados. Alguno es tuyo.</h2>
 {finder()}
 <p class="try">Probá con <a href="{{{{R}}}}corredor/?n={esc(top[0][0])}">{esc(top[0][0])}</a>, que corrió {top[0][1]} carreras, o con <a href="{{{{R}}}}corredor/?n={esc(top[1][0])}">{esc(top[1][0])}</a>, que corrió {top[1][1]}.</p>
 <div class="figs"><div><b>{S['events']}</b>carreras en la web</div><div><b>{miles(S['runners'])}</b>corredores distintos</div><div><b>{S['places']}</b>localidades</div><div><b>20</b>años de crono</div></div>
-</div></section>
-
-<section class="sec yel"><div class="wrap">
-<div class="sec-h"><h2>Lo que viene</h2><p>En cada carrera ponés tu año de nacimiento y te decimos tu categoría y cuánto pagás hoy.</p></div>
-<ul class="lineup">{''.join(race_row(r) for r in UPCOMING)}</ul>
 </div></section>
 
 {story}
@@ -394,13 +398,13 @@ cal = f'''<section class="ph"><div class="wrap"><h1>Calendario</h1><p class="lea
 <section class="sec"><div class="wrap"><ul class="lineup">{''.join(race_row(r, 'h2') for r in UPCOMING)}</ul>
 </div></section>
 <section class="sec soft"><div class="wrap two"><div><h2>¿Cómo me anoto?</h2><p style="margin-top:14px;max-width:44ch">Formulario, mail, pago, comprobante. Te lo contamos paso a paso.</p><p style="margin-top:20px"><a class="btn" href="{{{{R}}}}inscripcion/">Cómo inscribirme</a></p></div>{img('corredores-reunidos-previa')}</div></section>'''
-page('calendario/index.html', 'Calendario de carreras 2026 y 2027 | Kilómetro Infinito', 'Próximas carreras cronometradas por KMI: Batán Run, Vuelta MTB a Batán, Escuela Granja, Gardey, Miramar, Mar de las Pampas, Desafío de los Leones y Azucena. Categorías, precios e inscripción.', cal, 'calendario/', band='saludo-bajo-arco-largada-mar-de-cobo')
+page('calendario/index.html', 'Calendario de carreras 2026 y 2027 | Kilómetro Infinito', 'Próximas carreras cronometradas por KMI: Batán Run, Vuelta MTB a Batán, Atardecer en la Laguna, Escuela Granja, duatlones de Vivoratá y Mar Chiquita, Gardey, Miramar, Mar de las Pampas, Desafío de los Leones y Azucena. Categorías, precios e inscripción.', cal, 'calendario/', band='saludo-bajo-arco-largada-mar-de-cobo')
 
-MOD = {'comp': 'Competitiva', 'pro': 'PRO con licencia Facimo', 'grav': 'Gravel', 'promo': 'Promocional', 'prin': 'Principiante', '5k': '5K', '10k': '10K'}
-MODS = {'comp': 'Competitivas', 'pro': 'PRO Copa Argentina, con licencia Facimo', 'grav': 'Gravel', 'promo': 'Promocionales', 'prin': 'Principiantes', '5k': '5K', '10k': '10K'}
+MOD = {'comp': 'Competitiva', 'pro': 'PRO con licencia Facimo', 'grav': 'Gravel', 'ebike': 'E-bike', 'promo': 'Promocional', 'prin': 'Principiante', '5k': '5K', '10k': '10K'}
+MODS = {'comp': 'Competitivas', 'pro': 'PRO Copa Argentina, con licencia Facimo', 'grav': 'Gravel', 'ebike': 'E-bike, única para damas y caballeros', 'promo': 'Promocionales', 'prin': 'Principiantes', '5k': '5K', '10k': '10K'}
 
 
-BTN = {'comp': 'Competitiva', 'pro': 'PRO', 'grav': 'Gravel', 'promo': 'Promo', 'prin': 'Principiantes', '5k': '5K', '10k': '10K'}
+BTN = {'comp': 'Competitiva', 'pro': 'PRO', 'grav': 'Gravel', 'ebike': 'E-bike', 'promo': 'Promo', 'prin': 'Principiantes', '5k': '5K', '10k': '10K'}
 def corta(d):
     """'78 km, 2 vueltas' -> '78 K · 2 Vtas' (pedido de Adrián, 11/12)"""
     m = re.match(r'([\d,.]+) km(?:, (\d+) vueltas?)?', d or '')
@@ -438,7 +442,7 @@ for r in RACES:
     cats_html = ''
     if r['cats']:
         for m, gs in r['cats'].items():
-            cats_html += f'<h3 style="margin-top:22px">{MODS[m]}' + (f' · {r["dist"].get(m)}' if r['dist'].get(m) else '') + '</h3><p style="margin-top:6px;max-width:80ch">' + ' · '.join(c[0] + ('' if not c[1] and c[2] >= 200 else f' ({c[1]} a {c[2]})' if c[1] and c[2] < 200 else (f' (hasta {c[2]})' if not c[1] else f' ({c[1]} y más)')) for g in ('d', 'c', 'm') for c in gs.get(g, [])) + '</p>'
+            cats_html += f'<h3 style="margin-top:22px">{MODS[m]}' + (f' · {r["dist"].get(m)}' if r['dist'].get(m) else '') + '</h3><p style="margin-top:6px;max-width:80ch">' + ' · '.join(c[0] + ('' if not c[1] and c[2] >= 200 else f' ({c[1]} a {c[2]})' if c[1] and c[2] < 200 else (f' (hasta {c[2]})' if not c[1] else f' ({c[1]} y más)')) for g in ('d', 'c', 'm', 'u') for c in gs.get(g, [])) + '</p>'
     facts = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in [
         ('Cuándo', when(r)), ('Dónde', esc(r.get('venue') or r['place']) + (f' · <a href="{r["map"]}" rel="noopener">Ver en el mapa</a>' if r.get('map') else '')), ('Modalidad', esc(r['mode'])), ('Organiza', esc(r.get('org', ''))), ('Campeonato', esc(r.get('champ', ''))), ('Informes', (tels(r) + ' · ' if r.get('info') else '') + f'<a href="mailto:{MAIL}">{MAIL}</a>')] if v)
     sched = ''.join(f'<dt>{a}</dt><dd>{esc(b)}</dd>' for a, b in r['sched'])
@@ -470,7 +474,7 @@ for r in RACES:
 <section class="nextbar on-ink"{' hidden' if r.get('tbd') else ''}><div class="wrap race-bar"><div class="clock" data-clock="{r['start']}" data-done="Ya se corrió">0d 00:00:00</div>{f'<div class="btns"><a class="btn line" href="{lista_de(r)}">Lista de inscriptos</a><a class="btn y" href="#inscripcion">Inscribirme</a></div>' if r['open'] else ''}</div></section>
 <section class="sec"><div class="wrap two"><dl class="facts">{facts}</dl><dl class="facts">{sched}</dl></div></section>
 {tool}{past}'''
-    schema = [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': r['name'], 'startDate': r['start'], 'eventStatus': 'https://schema.org/' + ('EventPostponed' if r.get('tbd') else 'EventScheduled'), 'location': {'@type': 'Place', 'name': r.get('venue') or r['place'], 'address': {'@type': 'PostalAddress', 'addressLocality': r['place'], 'addressRegion': 'Buenos Aires', 'addressCountry': 'AR'}}, 'organizer': {'@type': 'Organization', 'name': r.get('org') or 'Kilómetro Infinito'}}]
+    schema = [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': r['name'], 'startDate': r['start'] if r['sched'] else r['date'], 'eventStatus': 'https://schema.org/' + ('EventPostponed' if r.get('tbd') else 'EventScheduled'), 'location': {'@type': 'Place', 'name': r.get('venue') or r['place'], 'address': {'@type': 'PostalAddress', 'addressLocality': r['place'], 'addressRegion': 'Buenos Aires', 'addressCountry': 'AR'}}, 'organizer': {'@type': 'Organization', 'name': r.get('org') or 'Kilómetro Infinito'}}]
     page(f'calendario/{r["id"]}/index.html', f'{r["name"]}, {"postergada" if r.get("tbd") else fdate(r["date"])} | Inscripción y categorías', f'{r["name"]} en {r["place"]}, {when(r)}. {r["status"]}. Categorías, precios por fecha e inscripción.', body, 'calendario/', schema=schema, band=r.get('band'), fab=not r['open'])
     if r.get('old'):
         page(f'p/{r["old"]}.html', r['name'], r['status'], f'<section class="ph"><div class="wrap"><h1 class="mid">{esc(r["name"])}</h1><p class="lead"><a href="{{{{R}}}}calendario/{r["id"]}/">Esta carrera se mudó acá</a></p></div></section><script>location.replace("../calendario/{r["id"]}/")</script>', noindex=True, sitemap=False)
@@ -688,7 +692,7 @@ page('publicidad/index.html', 'Publicidad en la web de KMI | Kilómetro Infinito
 OPEN = [r for r in RACES if r['open'] and not r.get('ext') and r['date'] >= _hoy]
 
 # Lista de carreras para el bot de WhatsApp: la lee sola, así su prompt no se toca nunca.
-_MODN = {'comp': 'competitiva', 'pro': 'pro_copa_argentina', 'grav': 'gravel', 'promo': 'promocional', 'prin': 'principiante', '5k': '5k', '10k': '10k'}
+_MODN = {'comp': 'competitiva', 'pro': 'pro_copa_argentina', 'grav': 'gravel', 'ebike': 'e_bike', 'promo': 'promocional', 'prin': 'principiante', '5k': '5k', '10k': '10k'}
 _bot = {'actualizado': datetime.date.today().isoformat(), 'anio_referencia': 2026, 'carreras': [{
     'id': r['id'], 'nombre': r['name'], 'fecha': r['date'], 'lugar': r['place'], 'sede': r.get('venue', ''), 'mapa': r.get('map', ''),
     'tipo': r['mode'], 'estado': r['status'], 'inscripcion_abierta': r['open'],
@@ -697,7 +701,7 @@ _bot = {'actualizado': datetime.date.today().isoformat(), 'anio_referencia': 202
     'campeonato': r.get('champ', ''), 'incluye': r.get('incl', ''), 'organiza': r.get('org', ''), 'info': r.get('info', ''),
     'link': f'calendario/{r["id"]}/', 'inscribirme': (r.get('ext') or f'inscribirme/?c={r["id"]}') if r['open'] else '', 'lista_inscriptos': r.get('insc', ''),
     'tramos': [{'desde': t['from'], 'hasta': t['to'], **{_MODN[k]: v for k, v in t.items() if k in _MODN}} for t in r['tiers']],
-    'categorias': {_MODN[m]: {'damas': g.get('d', []), 'caballeros': g.get('c', [])} for m, g in r['cats'].items()},
+    'categorias': {_MODN[m]: {'damas': g.get('d', []), 'caballeros': g.get('c', []), **({'unica': g['u']} if 'u' in g else {})} for m, g in r['cats'].items()},
 } for r in RACES]}
 (SITE / 'assets/data').mkdir(parents=True, exist_ok=True)
 json.dump(_bot, open(SITE / 'assets/data/carreras.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
