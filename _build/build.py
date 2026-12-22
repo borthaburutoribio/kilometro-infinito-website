@@ -197,14 +197,14 @@ RACES = [
   'note': 'Pagando en los centros de inscripción, 10% menos. Los menores de edad necesitan una autorización de su padre, madre o tutor.',
   'insc': '', 'info': '223 436-0342 (Marcelo) · 223 504-9446 (Walter)', 'infoTel': '+542234360342',
   # Precios confirmados por Adrián el 11/12: gravel y PRO pagan lo mismo que la competitiva.
-  'tiers': [{'from': '2026-12-11', 'to': '2027-01-15', 'comp': 120000, 'pro': 120000, 'grav': 120000, 'promo': 80000, 'prin': 60000},
-            {'from': '2027-01-16', 'to': '2027-02-16', 'comp': 130000, 'pro': 130000, 'grav': 130000, 'promo': 90000, 'prin': 70000},
-            {'from': '2027-02-17', 'to': '2027-03-04', 'comp': 150000, 'pro': 150000, 'grav': 150000, 'promo': 100000, 'prin': 80000}],
+  'tiers': [{'from': '2026-12-11', 'to': '2027-01-15', 'comp': 120000, 'pro': 120000, 'grav': 120000, 'ebike': 120000, 'promo': 80000, 'prin': 60000},
+            {'from': '2027-01-16', 'to': '2027-02-16', 'comp': 130000, 'pro': 130000, 'grav': 130000, 'ebike': 130000, 'promo': 90000, 'prin': 70000},
+            {'from': '2027-02-17', 'to': '2027-03-04', 'comp': 150000, 'pro': 150000, 'grav': 150000, 'ebike': 150000, 'promo': 100000, 'prin': 80000}],
   'cats': {'comp': {'d': [['Damas A', 0, 29], ['Damas B', 30, 39], ['Damas C', 40, 49], ['Damas D', 50, 200]],
                     'c': [['Elite', 18, 34], ['Master A', 35, 39], ['Master B1', 40, 44], ['Master B2', 45, 49], ['Master C1', 50, 54], ['Master C2', 55, 59], ['Master D1', 60, 64], ['Master D2', 65, 69], ['Master E', 70, 200]]},
            'pro': {'d': [['Damas PRO', 0, 200]], 'c': [['Caballeros PRO libre', 0, 200]]},
            'grav': {'d': [['Gravel Damas', 0, 200]], 'c': [['Gravel Caballeros', 0, 200]]},
-           'ebike': {'u': [['E-bike', 0, 200]]},  # única, sin ramas (Adrián, 14/12). Falta su precio: al tenerlo, sumar 'ebike' en cada tier
+           'ebike': {'u': [['E-bike', 0, 200]]},  # única, sin ramas (Adrián, 14/12). Paga como la competitiva (16/12)
            'promo': {'d': [['Promo Damas A', 0, 39], ['Promo Damas B', 40, 49], ['Promo Damas C', 50, 59], ['Promo Damas D', 60, 200]], 'c': [['Promo Caballeros A', 0, 39], ['Promo Caballeros B', 40, 49], ['Promo Caballeros C', 50, 59], ['Promo Caballeros D', 60, 200]]},
            'prin': {'d': [['Principiantes Damas A', 0, 39], ['Principiantes Damas B', 40, 49], ['Principiantes Damas C', 50, 200]], 'c': [['Principiantes Caballeros A', 0, 39], ['Principiantes Caballeros B', 40, 49], ['Principiantes Caballeros C', 50, 200]]}}},
  {'id': 'atardecer-en-la-laguna-2027', 'name': 'Atardecer en la Laguna', 'date': '2027-03-20', 'start': '2027-03-20T18:00:00-03:00', 'flyer': None, 'place': 'Mar Chiquita', 'mode': 'Running, 4K y 8K', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
@@ -436,7 +436,7 @@ def lista_de(r): return r['insc'] or f'{{{{R}}}}inscriptos/?c={r["id"]}'
 for r in RACES:
     tiers = ''
     if r['tiers']:
-        cols = [m for m in MOD if m in r['tiers'][0] and not (m in ('pro', 'grav') and r['tiers'][0][m] == r['tiers'][0].get('comp'))]
+        cols = [m for m in MOD if m in r['tiers'][0] and not (m in ('pro', 'grav', 'ebike') and r['tiers'][0][m] == r['tiers'][0].get('comp'))]
         tiers = '<div class="tiers">' + ''.join(
             f'<div class="tier" data-from="{t["from"]}" data-to="{t["to"]}"><span class="small">Del {fdate(t["from"], False)} al {fdate(t["to"], False)}</span>' + ''.join(f'<b class="num">$ {miles(t[m])}</b><span class="small">{MODS[m]}</span>' for m in cols) + '</div>' for t in r['tiers']) + '</div>'
     cats_html = ''
@@ -460,7 +460,7 @@ for r in RACES:
 <div><h2>Costo de inscripción</h2>{tiers}{f'<p style="margin-top:12px" class="small">{esc(r["note"])}</p>' if r.get('note') else ''}<p style="margin-top:18px">{esc(r.get('refund', ''))}</p><p style="margin-top:10px"><b>Incluye:</b> {esc(r['incl'])}</p>{f'<p style="margin-top:10px"><b>Premios:</b> {esc(r["prizes"])}</p>' if r.get('prizes') else ''}
 <p style="margin-top:10px"><b>En persona:</b> {esc(r.get('centros') or 'Bikes Amigorena, Colón 7199, Mar del Plata, o con nosotros en las carreras previas.')}</p></div>
 </div></section>
-<section class="sec soft"><div class="wrap"><h2>Todas las categorías</h2><p style="margin-top:8px">Edad al 31 de diciembre de {r.get('year', 2026)}.{' Gravel y PRO se pagan como la competitiva.' if 'pro' in r['tiers'][0] else ''}</p>{cats_html}</div></section>
+<section class="sec soft"><div class="wrap"><h2>Todas las categorías</h2><p style="margin-top:8px">Edad al 31 de diciembre de {r.get('year', 2026)}.{' Gravel, PRO y e-bike se pagan como la competitiva.' if 'pro' in r['tiers'][0] else ''}</p>{cats_html}</div></section>
 <script id="races-data" type="application/json">{json.dumps({r['id']: data}, ensure_ascii=False)}</script>'''
     elif r.get('incl'):
         tool = f'''<section class="sec"><div class="wrap two"><div><h2>Distancias</h2><div class="tiers">{''.join(f'<div class="tier"><b class="num">{v}</b><span class="small">{MOD[k]}</span></div>' for k, v in r['dist'].items())}</div><p style="margin-top:18px"><b>Incluye:</b> {esc(r['incl'])}</p>

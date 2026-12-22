@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15",
+ "actualizado": "2026-12-22",
  "anio_referencia": 2026,
  "carreras": [
   {
@@ -545,6 +545,7 @@
      "competitiva": 120000,
      "pro_copa_argentina": 120000,
      "gravel": 120000,
+     "e_bike": 120000,
      "promocional": 80000,
      "principiante": 60000
     },
@@ -554,6 +555,7 @@
      "competitiva": 130000,
      "pro_copa_argentina": 130000,
      "gravel": 130000,
+     "e_bike": 130000,
      "promocional": 90000,
      "principiante": 70000
     },
@@ -563,6 +565,7 @@
      "competitiva": 150000,
      "pro_copa_argentina": 150000,
      "gravel": 150000,
+     "e_bike": 150000,
      "promocional": 100000,
      "principiante": 80000
     }
