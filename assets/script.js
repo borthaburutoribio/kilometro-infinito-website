@@ -120,6 +120,12 @@
     sh.addEventListener('click', async () => { const url = location.href, text = `Mis ${rows.length} carreras con el crono de KMI`; try { if (navigator.share) await navigator.share({ title: text, url }); else { await navigator.clipboard.writeText(url); sh.textContent = 'Link copiado'; } } catch { } });
   })();
 
+  // Compartir una carrera (en el celular abre WhatsApp y demás; en la compu copia el link)
+  $$('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    const url = location.href.split('#')[0], title = b.dataset.share;
+    try { if (navigator.share) await navigator.share({ title, text: `${title}, con el crono de KMI`, url }); else { await navigator.clipboard.writeText(url); b.textContent = 'Link copiado'; } } catch { }
+  }));
+
   // Tabla de resultados: filtro y resaltar al corredor
   const rt = $('#res');
   if (rt) {

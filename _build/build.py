@@ -8,7 +8,7 @@ D = B / 'data'
 NOINDEX = False          # muestra. Al lanzar: False, y solo eso (crea el CNAME y arregla el 404 y los buscadores)
 RAIZ = '/kilometro-infinito-website/' if NOINDEX else '/'
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "22"
+V = "23"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
@@ -472,7 +472,7 @@ for r in RACES:
         past = f'''<section class="sec yel"><div class="wrap"><div class="sec-h"><h2>Ediciones anteriores</h2><p><a href="{{{{R}}}}competencias/{sid}/">Toda la historia de {esc(SER[sid]['name'])}</a></p></div><ul class="races">{''.join(race_li(e) for e in eds) if False else ''}</ul>{'<div class="cards">' + ''.join(f'<a href="{{{{R}}}}p/{e["pages"][0]["slug"]}.html">{flyer(e["flyer"], e["name"])}<h3>{esc(e["name"])}</h3><p class="small">{fdate(e["date"])} · {e["n"]} corredores</p></a>' for e in eds if e['flyer']) + '</div>'}</div></section>'''
     body = f'''<section class="ph"><div class="wrap ph-g"><div><p class="crumbs"><a href="{{{{R}}}}calendario/">Calendario</a></p><h1 class="mid">{esc(r['name'])}</h1><p class="lead">{when(r)} · {esc(r['place'])}</p><p style="margin-top:8px;font-weight:600">{esc(r['status'])}</p></div>{flyer(r['flyer'], r['name'], '', False)}</div></section>
 <section class="nextbar on-ink"{' hidden' if r.get('tbd') else ''}><div class="wrap race-bar"><div class="clock" data-clock="{r['start']}" data-done="Ya se corrió">0d 00:00:00</div>{f'<div class="btns"><a class="btn line" href="{lista_de(r)}">Lista de inscriptos</a><a class="btn y" href="#inscripcion">Inscribirme</a></div>' if r['open'] else ''}</div></section>
-<section class="sec"><div class="wrap two"><dl class="facts">{facts}</dl><dl class="facts">{sched}</dl></div></section>
+<section class="sec"><div class="wrap two"><dl class="facts">{facts}</dl><div><dl class="facts">{sched}</dl><p style="margin-top:18px"><button type="button" class="btn line" data-share="{esc(r['name'])}">Compartir esta carrera</button></p></div></div></section>
 {tool}{past}'''
     schema = [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': r['name'], 'startDate': r['start'] if r['sched'] else r['date'], 'eventStatus': 'https://schema.org/' + ('EventPostponed' if r.get('tbd') else 'EventScheduled'), 'location': {'@type': 'Place', 'name': r.get('venue') or r['place'], 'address': {'@type': 'PostalAddress', 'addressLocality': r['place'], 'addressRegion': 'Buenos Aires', 'addressCountry': 'AR'}}, 'organizer': {'@type': 'Organization', 'name': r.get('org') or 'Kilómetro Infinito'}}]
     page(f'calendario/{r["id"]}/index.html', f'{r["name"]}, {"postergada" if r.get("tbd") else fdate(r["date"])} | Inscripción y categorías', f'{r["name"]} en {r["place"]}, {when(r)}. {r["status"]}. Categorías, precios por fecha e inscripción.', body, 'calendario/', schema=schema, band=r.get('band'), fab=not r['open'])
