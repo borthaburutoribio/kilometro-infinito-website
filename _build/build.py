@@ -151,7 +151,7 @@ def faq_schema(items):
     return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
 
 
-ORG = {'@context': 'https://schema.org', '@type': 'SportsOrganization', 'name': 'Kilómetro Infinito', 'alternateName': 'KMI', 'url': DOMAIN, 'email': MAIL, 'telephone': '+54 249 455-1251', 'slogan': 'Único límite, tu imaginación', 'foundingDate': '2006', 'sameAs': [IG],
+ORG = {'@context': 'https://schema.org', '@type': ['SportsOrganization', 'LocalBusiness'], 'name': 'Kilómetro Infinito', 'alternateName': 'KMI', 'url': DOMAIN, 'email': MAIL, 'telephone': '+54 249 455-1251', 'slogan': 'Único límite, tu imaginación', 'foundingDate': '2006', 'sameAs': [IG],
        'address': {'@type': 'PostalAddress', 'addressLocality': 'Ayacucho', 'addressRegion': 'Buenos Aires', 'addressCountry': 'AR'}, 'knowsAbout': ['Cronometraje deportivo', 'Mountain bike', 'Rural bike', 'Duatlón', 'Running']}
 
 # ---------------------------------------------------------------- Próximas carreras
@@ -289,7 +289,7 @@ STEPS = [
  ('2024', 'ciclista-barro-bosque-rosa', 'Sudamericano en Balcarce', 'Clasificaciones del Campeonato Sudamericano de MTB, del 11 al 13 de octubre, y de los 1ros. Juegos Juveniles Nacionales de MTB, el 10.'),
  ('2026', 'corredores-reunidos-previa', '20 años no es nada', f'17° Campeonato KMI, Copa Bikes Amigorena. Y en esta web, {miles(S["results_unique"])} resultados de {miles(S["runners"])} corredores, buscables por nombre. Seguimos con la misma frase: único límite, tu imaginación.'),
 ]
-story = '<section class="story" aria-label="Historia de Kilómetro Infinito"><div class="story-bg" aria-hidden="true">' + ''.join(f'<img {"class=on " if i == 0 else ""}src="{{{{R}}}}assets/img/{p}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}">' for i, (y, p, t, x) in enumerate(STEPS)) + '</div><div class="story-steps">' + ''.join(
+story = '<section class="story" aria-label="Historia de Kilómetro Infinito"><div class="story-bg" aria-hidden="true">' + ''.join(f'<img {"class=on " if i == 0 else ""}src="{{{{R}}}}assets/img/{p}.webp" alt="" loading="{"eager" if i == 0 else "lazy"}">' for i, (y, p, t, x) in enumerate(STEPS)) + '</div><h2 class="sr">Nuestra historia, año por año</h2><div class="story-steps">' + ''.join(
     f'<article class="step" data-y="{y}" data-i="{i}"><div class="card-g"><div class="y">{y}</div><h3>{t}</h3><p>{x}</p>{"<p class=note>Las fotos son de carreras de los últimos años.</p>" if i == 0 else ""}</div></article>' for i, (y, p, t, x) in enumerate(STEPS)) + '</div></section>'
 
 top = json.load(open(SITE / 'assets/data/names.json', encoding='utf8'))[:20]
@@ -495,7 +495,7 @@ by_year = collections.defaultdict(list)
 for e in E:
     by_year[e['date'][:4]].append(e)
 years = sorted(by_year, reverse=True)
-listing = ''.join(f'<div class="year" data-year="{y}">{y}</div><ul class="races">{"".join(race_li(e) for e in by_year[y])}</ul>' for y in years)
+listing = ''.join(f'<h2 class="sr">Carreras de {y}</h2><div class="year" data-year="{y}">{y}</div><ul class="races">{"".join(race_li(e) for e in by_year[y])}</ul>' for y in years)
 rank = ''.join(f'<li><a href="{{{{R}}}}corredor/?n={esc(n)}">{esc(n)}<span>{c} carreras</span></a></li>' for n, c in top)
 places_opts = ''.join(f'<option>{esc(n)}</option>' for n in sorted({e['place'] for e in E if e['place']}))
 disc_opts = ''.join(f'<option>{esc(n)}</option>' for n, _ in collections.Counter(e['disc'] for e in E).most_common())
@@ -527,7 +527,19 @@ page('corredor/index.html', 'Tus resultados | Kilómetro Infinito', 'Todas tus c
 # Tablas (mismas URLs viejas)
 COLS = [('posg', 'Gral.', 'hm'), ('pos', 'Pos.', ''), ('cat', 'Cat.', 'hm'), ('name', 'Corredor', 'n'), ('bib', 'Placa', 'hm'), ('from', 'Procedencia', 'hm'), ('time', 'Tiempo', ''), ('gap', 'Dif.', 'hm'), ('avg', 'Prom.', 'hm')]
 count_p = 0
-for f in glob.glob(str(D / 'results' / '*.json')):
+_vistos = set()
+
+
+def _etiqueta(tit):
+    t = tit.lower()
+    for k, v in (('mixt', 'Mixtos'), ('dama', 'Damas'), ('femen', 'Damas'), ('masc', 'Caballeros'), ('caball', 'Caballeros'), ('pareja', 'Parejas'), ('individual', 'Individuales'), ('posta', 'Postas'), ('promo', 'Promocionales'), ('princip', 'Principiantes'), ('compet', 'Competitivas'), ('kids', 'Kids'), ('menor', 'Menores')):
+        if k in t:
+            return v
+    m = re.search(r'(\d+)\s*k\b', t)
+    return f'{m[1]}K' if m else ''
+
+
+for f in sorted(glob.glob(str(D / 'results' / '*.json'))):
     d = json.load(open(f, encoding='utf8'))
     slug = d['slug']
     e = ev_by_slug.get(slug)
@@ -575,7 +587,13 @@ for f in glob.glob(str(D / 'results' / '*.json')):
     bodyp = f'''<section class="ph"><div class="wrap{' ph-g' if fl else ''}"><div><p class="crumbs"><a href="{{{{R}}}}resultados/">Resultados</a></p><h1 class="mid">{esc(name)}</h1><p class="lead">{ser}{fdate(date)}{' · ' + esc(place) if place else ''} · {tot} en la clasificación{' ' + kind if kind else ''}</p>{sib}</div>{fl}</div></section>
 <section class="sec" id="res" style="padding-top:12px"><div class="wrap">{pub("res")}<div class="tools"><input id="res-q" type="search" placeholder="Buscá tu nombre, placa o ciudad" aria-label="Filtrar la tabla">{f'<select id="res-cat" aria-label="Ir a la categoría"><option value="">Ir a la categoría</option>{opts}</select>' if len(secs) > 1 else ''}</div>{blocks}
 <p class="small" style="margin-top:26px"><a href="{{{{R}}}}calendario/">Próximas carreras</a> · ¿Ves un error? <a href="mailto:{MAIL}">Escribinos</a></p></div></section>'''
-    page(f'p/{slug}.html', f'{name} {date[:4]} | Clasificación{" " + kind if kind else ""}', f'Clasificación{" " + kind if kind else ""} de {name}, {fdate(date)}{", " + place if place else ""}: {tot} corredores, tiempos y posiciones. Cronometró KMI.', bodyp, 'resultados/')
+    _tit = f'{name} {date[:4]} | Clasificación{" " + kind if kind else ""}'
+    if _tit in _vistos:
+        _e = _etiqueta(d['title']) or (secs[0]['name'] if len(secs) == 1 and secs[0]['name'] else '') or ('parte ' + slug.rsplit('_', 1)[-1] if '_' in slug else '') or slug.replace('-', ' ')[:40]
+        _tit = f'{name} {date[:4]} | Clasificación{" " + kind if kind else ""}, {_e}'
+        kind = (kind + ', ' if kind else '') + _e.lower()
+    _vistos.add(_tit)
+    page(f'p/{slug}.html', _tit, f'Clasificación{" " + kind if kind else ""} de {name}, {fdate(date)}{", " + place if place else ""}: {tot} corredores, tiempos y posiciones. Cronometró KMI.', bodyp, 'resultados/')
     count_p += 1
 
 # ---------------------------------------------------------------- Competencias
@@ -598,7 +616,7 @@ for sid, s in sorted(SER.items(), key=lambda kv: -len(kv[1]['editions'])):
 {f'<section class="sec soft"><div class="wrap"><h2 style="margin-bottom:18px">Los afiches, año por año</h2><div class="pgrid af">{gallery}</div></div></section>' if gallery else ''}'''
     page(f'competencias/{sid}/index.html', f'{s["name"]}: resultados e historia | KMI', f'{s["name"]} en {s["place"]}: {len(eds)} ediciones, ganadores, cantidad de corredores por año y clasificaciones completas.', b, 'competencias/', band=BANDS[sum(map(ord, sid)) % len(BANDS)])
 page('competencias/index.html', 'Competencias clásicas de MTB y duatlón | Kilómetro Infinito', 'Las carreras que se repiten año a año con el crono de KMI: Vuelta a Gardey, Desafío de las Tres Cruces, Desafío de los Leones, Rally Costa del Este y más.',
-     f'<section class="ph"><div class="wrap"><h1>Competencias</h1><p class="lead">Las que vuelven todos los años. Entrás a cualquiera y ves sus ediciones, quién ganó y los afiches.</p></div></section><section class="sec"><div class="wrap cards">{cards}</div></section>', 'competencias/', band='largada-mtb-arco-negro-peloton')
+     f'<section class="ph"><div class="wrap"><h1>Competencias</h1><p class="lead">Las que vuelven todos los años. Entrás a cualquiera y ves sus ediciones, quién ganó y los afiches.</p></div></section><section class="sec"><div class="wrap cards"><h2 class="sr">Todas las competencias</h2>{cards}</div></section>', 'competencias/', band='largada-mtb-arco-negro-peloton')
 
 # ---------------------------------------------------------------- Campeonatos
 FECHAS = [('2026-04-19', 'Ayacucho', 'KMI MTB Timing, 20 años de KMI'), ('2026-05-03', 'Rauch', 'Hangar Race Bike'), ('2026-06-07', 'Miramar', 'Rally Cross Miramar'), ('2026-07-12', 'Balcarce', 'Las 3 hs de MTB'), ('2026-08-02', 'Mar de las Pampas', 'Rally Bike Mar de las Pampas'), ('2026-08-09', 'Ayacucho', 'Temple de Acero “El Desafío”'), ('2026-08-23', 'Azucena', '2ª Vuelta a Azucena'), ('2026-09-13', 'Mar del Plata', 'Rally Mar y Sierras'), ('2026-11-08', 'Mechongué', 'Rural Bike ACEPT'), ('2026-11-22', 'Coronel Vidal', 'Rally Bike Vidal Bike, la final')]
@@ -619,7 +637,7 @@ SERV = [('Cronometraje', 'Tiempo de cada corredor, por vuelta si el circuito las
         ('Inscripciones', 'El corredor se anota desde la web: carga sus datos, transfiere y sube el comprobante. Nosotros controlamos los pagos y la planilla de inscriptos queda a la vista. Centro de inscripción en Bikes Amigorena, Mar del Plata.'),
         ('Campeonato', 'Si querés, tu fecha puede sumar al Campeonato KMI, con su público fijo que viene a buscar puntos.')]
 crono = f'''<section class="ph"><div class="wrap"><h1>Cronometraje</h1><p class="lead">Para clubes, escuelas, municipios y grupos que quieren hacer su carrera bien. Llevamos 20 años y {S['events']} clasificaciones publicadas.</p><p style="margin-top:20px"><a class="btn" href="#presupuesto">Pedir presupuesto</a></p></div></section>
-<section class="sec"><div class="wrap scene"><div class="pic rv">{img('adrian-poo-sombrero-locucion')}</div><div><ul class="say" style="margin-top:-24px">{''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in SERV)}</ul></div></div></section>
+<section class="sec"><div class="wrap scene"><div class="pic rv">{img('adrian-poo-sombrero-locucion')}</div><div><h2 class="sr">Qué hacemos en cada carrera</h2><ul class="say" style="margin-top:-24px">{''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in SERV)}</ul></div></div></section>
 <section class="sec ink on-ink"><div class="wrap two"><div><h2>Trabajamos con</h2><p style="margin-top:14px;max-width:44ch">Cicles Club Ayacucho, escuelas como el ACEPT N° 20 de Mechongué, Rotary Club de Villa Gesell Playa, Club de Leones de Balcarce, DC Eventos Deportivos, entre otros. Muchas carreras son a beneficio y lo seguimos cuidando como el primer día.</p></div><div>{mapsvg}</div></div></section>
 <section class="sec yel" id="presupuesto"><div class="wrap two"><div><h2>Contanos tu carrera</h2><p style="margin-top:14px;max-width:40ch">Completá lo que sepas. Se arma el mensaje y nos llega por WhatsApp.</p><div style="margin-top:22px">{img('predio-desde-arriba-arco-rojo')}</div></div>
 <form class="tool on-ink" id="budget" onsubmit="return false">
@@ -654,7 +672,7 @@ page('fotos/index.html', 'Fotos y afiches de las carreras | Kilómetro Infinito'
 # ---------------------------------------------------------------- Inscripción
 PASOS = [('Elegí tu carrera', 'En el calendario entrás a la carrera, elegís la modalidad y la rama, ponés tu año y ves tu categoría.'), ('Cargá tus datos', 'Tocás Inscribirme y completás nombre, DNI, fecha de nacimiento, celular y mail. Si ya te anotaste antes desde el mismo celular, se completan solos.'), ('Transferí y subí el comprobante', 'Te mostramos el monto de hoy y la cuenta. Transferís y subís la foto o el PDF del comprobante. Sin comprobante no queda hecha la inscripción.'), ('Te llega el mail', 'Apenas te anotás te llega un mail con tu categoría y el cronograma. Cuando revisamos el pago aparecés en la lista de inscriptos.')]
 insc = f'''<section class="ph"><div class="wrap"><h1>Cómo inscribirme</h1><p class="lead">Son cuatro pasos y se hacen todos desde la web. El precio sube por tramos, así que conviene no dejarlo para último momento.</p></div></section>
-<section class="sec"><div class="wrap scene"><div class="pic rv">{img('corredoras-con-numero-mar-de-cobo')}</div><div><ol class="say" style="list-style:none">{''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in PASOS)}</ol><a class="btn" href="{{{{R}}}}calendario/">Elegir carrera</a></div></div></section>
+<section class="sec"><div class="wrap scene"><div class="pic rv">{img('corredoras-con-numero-mar-de-cobo')}</div><div><h2 class="sr">Cómo inscribirte, paso a paso</h2><ol class="say" style="list-style:none">{''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in PASOS)}</ol><a class="btn" href="{{{{R}}}}calendario/">Elegir carrera</a></div></div></section>
 <section class="sec soft"><div class="wrap"><h2 style="margin-bottom:20px">Preguntas</h2>{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)}</div></section>'''
 page('inscripcion/index.html', 'Cómo inscribirme en una carrera de KMI | Paso a paso', 'Datos, transferencia y comprobante, todo desde la web: cómo inscribirte en las carreras con el crono de Kilómetro Infinito y a quién preguntarle.', insc, schema=[faq_schema(FAQ)])
 
@@ -791,7 +809,7 @@ for f in glob.glob(str(B / 'raw/pages/*.json')):
         lines = ['Esta página no tiene contenido para mostrar.']
     title = re.sub(r'\s+', ' ', p['t']).strip()
     b = f'<section class="ph"><div class="wrap"><p class="crumbs"><a href="{{{{R}}}}campeonatos/">Campeonatos</a> · <a href="{{{{R}}}}resultados/">Resultados</a></p><h1 class="mid">{esc(title)}</h1></div></section><section class="sec"><div class="wrap prose">' + ''.join(f'<p>{esc(x)}</p>' for x in lines[:400]) + '</div></section>'
-    page(f'p/{slug}.html', title, f'{title}. Kilómetro Infinito.', b, 'campeonatos/')
+    page(f'p/{slug}.html', f'{title} | Kilómetro Infinito', f'{title}. Kilómetro Infinito.', b, 'campeonatos/')
     txt_pages += 1
 
 posts = json.load(open(B / 'raw/posts_km.json', encoding='utf8'))
@@ -814,7 +832,7 @@ for e in posts:
     fl = fl_by.get((d, e['title']['$t']))
     pic = flyer(fl, t) if fl else ''
     b = f'<section class="ph"><div class="wrap"><p class="crumbs"><a href="{{{{R}}}}archivo/">Archivo</a></p><h1 class="mid">{esc(t)}</h1><p class="lead">{fdate(d)}</p></div></section><section class="sec"><div class="wrap two"><div class="prose">' + ''.join(f'<p>{esc(x)}</p>' for x in lines[:500]) + f'</div>{pic}</div></section>'
-    page(u, t, f'{t}. Publicado por Kilómetro Infinito el {fdate(d)}.', b, 'resultados/', noindex=not re.search(r'clasif|historia', t, re.I))
+    page(u, f'{t} | Kilómetro Infinito', f'{t}. Publicado por Kilómetro Infinito el {fdate(d)}.', b, 'resultados/', noindex=not re.search(r'clasif|historia', t, re.I))
     arch.append((d, t, u))
 arch.sort(reverse=True)
 page('archivo/index.html', 'Archivo de KMI, 2010 a 2021 | Kilómetro Infinito', 'Los primeros años de Kilómetro Infinito: crónicas, fotos y clasificaciones publicadas en el blog desde 2010.',
