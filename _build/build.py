@@ -515,7 +515,9 @@ for r in RACES:
     _ev.update({'endDate': r['date'], 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'url': f'{DOMAIN}/calendario/{r["id"]}/',
                 'description': f'{r["name"]} en {r["place"]}' + (f' ({r["mode"]})' if r.get('mode') else '') + '. Cronometraje y clasificaciones de Kilómetro Infinito.',
                 'image': [f'{DOMAIN}/assets/afiches/{r["flyer"][:-4]}.webp' if r.get('flyer') and (SITE / 'assets' / 'afiches' / f'{r["flyer"][:-4]}.webp').exists() else f'{DOMAIN}/assets/img/largada-running-arco-rojo.webp'],
-                'sport': r.get('mode') or 'Ciclismo y running'})
+                'sport': r.get('mode') or 'Ciclismo y running',
+                'performer': {'@type': 'PerformingGroup', 'name': f'Corredores de {r["name"]}'}})
+    _ev['organizer']['url'] = DOMAIN + '/' if not r.get('org') else f'{DOMAIN}/calendario/{r["id"]}/'
     _vig = [t for t in r.get('tiers') or [] if t['to'] >= _hoy]
     if _vig and r['open'] and not r.get('ext'):
         _pr = [v for k, v in _vig[0].items() if isinstance(v, int)]
