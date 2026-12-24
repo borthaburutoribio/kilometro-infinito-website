@@ -77,8 +77,40 @@ NAV = [('Calendario', 'calendario/'), ('Resultados', 'resultados/'), ('Competenc
 written = []
 
 
+_TITLES = set()
+
+
 def page(path, title, desc, body, active='', schema=None, noindex=False, sitemap=True, fab=True, canonical=True, band=None):
     """path sin barra inicial: 'calendario/index.html' o 'p/x.html'."""
+    # Google corta el título cerca de los 60-65 caracteres y la descripción cerca de los 160
+    if len(title) > 65 and title.endswith(' | Kilómetro Infinito'):
+        title = title[:-len(' | Kilómetro Infinito')] + ' | KMI'
+    _orig = title
+    if len(title) > 70:
+        title = title.replace(' | Clasificación por categorías', ' | Por categorías').replace(' | Clasificación general', ' | General')
+    if len(title) > 70:
+        head, _, tail = title.rpartition(' | ')
+        if head and len(tail) < 40:
+            room = 70 - len(tail) - 4
+            title = (head[:room].rsplit(' ', 1)[0].rstrip(' ,.-·') + '…' if len(head) > room else head) + ' | ' + tail
+    if title in _TITLES and title != _orig:
+        title = _orig
+    _TITLES.add(title)
+    if len(desc) > 165:
+        cut = desc[:162]
+        dot = cut.rfind('. ')
+        desc = cut[:dot + 1] if dot > 90 else cut.rsplit(' ', 1)[0].rstrip(' ,.;:') + '…'
+    # Migas de pan para Google
+    if not noindex and path != 'index.html' and path != '404.html':
+        _sec = {'calendario': ('Calendario', 'calendario/'), 'p': ('Resultados', 'resultados/'), 'archivo': ('Archivo', 'archivo/')}
+        _first = path.split('/')[0]
+        if re.match(r'^\d{4}$', _first): _first = 'archivo'
+        _items = [('Inicio', '')]
+        if _first in _sec and path not in ('calendario/index.html', 'archivo/index.html'):
+            _items.append(_sec[_first])
+        _items.append((_orig.split(' | ')[0], path.replace('index.html', '')))
+        schema = list(schema or []) + [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': f'{DOMAIN}/{u}'} for i, (n, u) in enumerate(_items)]}]
     hero_list = ['arco-bienvenidos-rojo-ciclistas', 'largada-mtb-arco-negro-peloton', 'ciclista-barro-arco-negro', 'corredores-reunidos-previa', 'largada-running-arco-rojo', 'ciclista-barro-bosque', 'podio-running-mar-de-cobo']
     pic = band or hero_list[sum(map(ord, path)) % len(hero_list)]
     body = body.replace('<section class="ph">', '<section class="ph">' + img(pic, 'ph-bg', lazy=False), 1)
@@ -86,6 +118,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False, sitemap
     R = '../' * depth or './'
     url = '/' + path.replace('index.html', '')
     nav = ''.join(f'<a href="{R}{u}"' + (' aria-current="page"' if u == active else '') + f'>{n}</a>' for n, u in NAV)
+    _ogimg = next((x['image'][0] for x in (schema or []) if x.get('@type') == 'SportsEvent' and x.get('image')), f'{DOMAIN}/assets/img/largada-running-arco-rojo.webp')
     sc = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (schema or []))
     robots = '<meta name="robots" content="noindex,follow">' if (NOINDEX or noindex) else ''
     cta = f'<a class="btn y fab" href="{R}calendario/">Ver carreras e inscribirme</a>' if fab else ''
@@ -97,7 +130,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False, sitemap
 <meta name="description" content="{esc(desc)}">
 {robots}<link rel="canonical" href="{DOMAIN}{url}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="es_AR">
-<meta property="og:image" content="{DOMAIN}/assets/img/largada-running-arco-rojo.webp"><meta name="theme-color" content="#0B1533">
+<meta property="og:image" content="{_ogimg}"><meta name="theme-color" content="#0B1533">
 <link rel="icon" href="{R}assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -393,7 +426,7 @@ home = f'''
 <div class="btns" style="margin-top:22px"><a class="btn y" href="https://wa.me/{WA}?text={esc('Hola Adrián! Te escribo desde la web de KMI.')}" rel="noopener">WhatsApp (0249) 15-455-1251</a><a class="btn line" href="{IG}" rel="noopener">Instagram @kminfinito</a></div>
 </div></section>
 '''
-page('index.html', 'Kilómetro Infinito | Cronometraje de carreras de MTB, duatlón y running', f'Cronometraje y clasificaciones de carreras en el sudeste bonaerense desde 2006. Buscá tu nombre entre {miles(S["results_unique"])} resultados y mirá el calendario con inscripción.', home, schema=[ORG, faq_schema(FAQ)])
+page('index.html', 'Kilómetro Infinito | Cronometraje de MTB, duatlón y running', f'Cronometraje y clasificaciones de carreras en el sudeste bonaerense desde 2006. Buscá tu nombre entre {miles(S["results_unique"])} resultados y mirá el calendario con inscripción.', home, schema=[ORG, faq_schema(FAQ)])
 
 # ---------------------------------------------------------------- Calendario
 cal = f'''<section class="ph"><div class="wrap"><h1>Calendario</h1><p class="lead">Las carreras con el crono de KMI que vienen en lo que queda de 2026 y lo que ya hay confirmado de 2027.</p></div></section>
@@ -478,6 +511,16 @@ for r in RACES:
 <section class="sec"><div class="wrap two"><dl class="facts">{facts}</dl><div><dl class="facts">{sched}</dl><p style="margin-top:18px"><button type="button" class="btn line" data-share="{esc(r['name'])}">Compartir esta carrera</button></p></div></div></section>
 {tool}{past}'''
     schema = [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': r['name'], 'startDate': r['start'] if r['sched'] else r['date'], 'eventStatus': 'https://schema.org/' + ('EventPostponed' if r.get('tbd') else 'EventScheduled'), 'location': {'@type': 'Place', 'name': r.get('venue') or r['place'], 'address': {'@type': 'PostalAddress', 'addressLocality': r['place'], 'addressRegion': 'Buenos Aires', 'addressCountry': 'AR'}}, 'organizer': {'@type': 'Organization', 'name': r.get('org') or 'Kilómetro Infinito'}}]
+    _ev = schema[0]
+    _ev.update({'endDate': r['date'], 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'url': f'{DOMAIN}/calendario/{r["id"]}/',
+                'description': f'{r["name"]} en {r["place"]}' + (f' ({r["mode"]})' if r.get('mode') else '') + '. Cronometraje y clasificaciones de Kilómetro Infinito.',
+                'image': [f'{DOMAIN}/assets/afiches/{r["flyer"][:-4]}.webp' if r.get('flyer') and (SITE / 'assets' / 'afiches' / f'{r["flyer"][:-4]}.webp').exists() else f'{DOMAIN}/assets/img/largada-running-arco-rojo.webp'],
+                'sport': r.get('mode') or 'Ciclismo y running'})
+    _vig = [t for t in r.get('tiers') or [] if t['to'] >= _hoy]
+    if _vig and r['open'] and not r.get('ext'):
+        _pr = [v for k, v in _vig[0].items() if isinstance(v, int)]
+        if _pr:
+            _ev['offers'] = {'@type': 'AggregateOffer', 'priceCurrency': 'ARS', 'lowPrice': min(_pr), 'highPrice': max(_pr), 'availability': 'https://schema.org/InStock', 'validFrom': _vig[0]['from'], 'url': f'{DOMAIN}/inscribirme/?c={r["id"]}'}
     page(f'calendario/{r["id"]}/index.html', f'{r["name"]}, {"postergada" if r.get("tbd") else fdate(r["date"])} | Inscripción y categorías', f'{r["name"]} en {r["place"]}, {when(r)}. {r["status"]}. Categorías, precios por fecha e inscripción.', body, 'calendario/', schema=schema, band=r.get('band'), fab=not r['open'])
     if r.get('old'):
         page(f'p/{r["old"]}.html', r['name'], r['status'], f'<section class="ph"><div class="wrap"><h1 class="mid">{esc(r["name"])}</h1><p class="lead"><a href="{{{{R}}}}calendario/{r["id"]}/">Esta carrera se mudó acá</a></p></div></section><script>location.replace("../calendario/{r["id"]}/")</script>', noindex=True, sitemap=False)

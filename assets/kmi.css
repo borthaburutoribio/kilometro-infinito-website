@@ -600,3 +600,12 @@ tr.me td{background:#FFF3B8!important;font-weight:600}
   .lineup.clamp h3{font-size:1rem}
 }
 @keyframes liIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+/* celulares chicos: entran logo, buscador y menú */
+@media(max-width:380px){
+  .bar .wrap{gap:8px}
+  .brand{font-size:.9rem;gap:8px}
+  .brand img{width:36px;height:36px}
+  .menu-t{padding:0 13px;margin-left:6px}
+  .hs{margin-left:auto}
+}
+.facts a[href^="mailto:"]{overflow-wrap:anywhere}
