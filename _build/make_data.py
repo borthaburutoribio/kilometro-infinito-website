@@ -84,7 +84,7 @@ PLACES = [('Mar de las Pampas', 'mar de las pampas', -37.327, -57.023), ('Mar de
           ('Lezama', 'lezama', -35.87, -57.9), ('Garibaldi', 'garibaldi', -36.5, -59.5), ('Dolores', 'dolores', -36.31, -57.67), ('Cacharí', 'cachari', -36.378, -59.5)]
 
 
-FIX = [('Batan', 'Batán'), ('Desafio', 'Desafío'), ('Duatlon', 'Duatlón'), ('Dualton', 'Duatlón'), ('Mechongue', 'Mechongué'), ('Olavarria', 'Olavarría'), ('Maipu', 'Maipú'), ('Quequen', 'Quequén'), ('Vivorata', 'Vivoratá'), ('Dua Cross', 'Dúa Cross'), ('Sebastian', 'Sebastián'), ('Tandileofu', 'Tandileofú'), ('Gesele', 'Gesell'), (' Domingo', ''), ('Coronel Vidal Bike', 'Coronel Vidal')]
+FIX = [('Batan', 'Batán'), ('Desafio', 'Desafío'), ('Duatlon', 'Duatlón'), ('Dualton', 'Duatlón'), ('Mechongue', 'Mechongué'), ('Olavarria', 'Olavarría'), ('Maipu', 'Maipú'), ('Quequen', 'Quequén'), ('Vivorata', 'Vivoratá'), ('Dua Cross', 'Dúa Cross'), ('Sebastian', 'Sebastián'), ('Tandileofu', 'Tandileofú'), ('Gesele', 'Gesell'), (' Domingo', ''), ('Coronel Vidal Bike', 'Coronel Vidal'), ('A.c.e.p.t.', 'ACEPT'), ('A.C.E.P.T.', 'ACEPT')]
 
 
 def pretty(n):
@@ -174,6 +174,9 @@ for e in sorted(posts, key=lambda x: x['published']['$t']):
         low = norm(p['title'])
         kind = 'general' if 'general' in low else 'categorias' if 'categ' in low else ''
         ev['pages'].append({'slug': l['slug'], 'kind': kind, 'n': p['n'], 'title': p['title']})
+    # el posteo de reglamentos enlaza la tabla del campeonato: se muestra con el nombre del campeonato
+    if norm(title).startswith('reglamento') and len(ev['pages']) == 1 and 'campeonato' in norm(ev['pages'][0]['title']):
+        ev.update(name=pretty(smart(clean_title(ev['pages'][0]['title']))), disc='Campeonato', place='')
     # si no se sabe cual es cual: la de mas filas es la general o la unica
     events.append(ev)
 

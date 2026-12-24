@@ -6,7 +6,7 @@ ok=0;err=0
 for p in pg:
     f=R/'pages'/f"{p['id']}.json"
     if f.exists(): ok+=1; continue
-    u=f"https://www.kilometroinfinito.com.ar/feeds/pages/default/{p['id']}?alt=json"
+    u=f"https://www.blogger.com/feeds/5716268896151058205/pages/default/{p['id']}?alt=json"
     for a in range(3):
         try:
             j=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=90).read().decode('utf8'))

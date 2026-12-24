@@ -214,8 +214,9 @@ RACES = [
  {'id': 'rally-cross-miramar-2027', 'name': '6º Rally Cross Miramar', 'date': '2027-06-06', 'start': '2027-06-06T09:00:00-03:00', 'flyer': None, 'place': 'Miramar', 'mode': 'Rally cross', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'rally-cross-miramar'},
  {'id': 'duatlon-mar-chiquita-2027', 'name': 'Duatlón Rural Laguna Mar Chiquita', 'date': '2027-06-13', 'start': '2027-06-13T09:00:00-03:00', 'flyer': None, 'place': 'Mar Chiquita', 'mode': 'Duatlón rural', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'duatlon-mar-chiquita'},
  {'id': 'rally-mtb-mar-de-las-pampas-2027', 'name': '4º Rally MTB Mar de las Pampas', 'date': '2027-08-08', 'start': '2027-08-08T09:00:00-03:00', 'flyer': None, 'place': 'Mar de las Pampas', 'mode': 'Rally MTB', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
+ {'id': 'vuelta-los-pinos-mtb-2027', 'name': '1ª Vuelta a Los Pinos de MTB Rural', 'date': '2027-08-15', 'start': '2027-08-15T09:00:00-03:00', 'flyer': None, 'place': 'Los Pinos (Balcarce)', 'mode': 'MTB rural', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
  {'id': 'desafio-de-los-leones-2027', 'name': '9º Desafío de los Leones', 'date': '2027-09-05', 'start': '2027-09-05T09:00:00-03:00', 'flyer': None, 'place': 'Balcarce', 'mode': 'En parejas', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': '', 'series': 'desafio-de-los-leones'},
- {'id': 'vuelta-a-azucena-2027', 'name': '3ª Vuelta a Azucena', 'date': '2027-09-12', 'start': '2027-09-12T09:00:00-03:00', 'flyer': None, 'place': 'Azucena', 'mode': '', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
+ {'id': 'vuelta-a-azucena-2027', 'name': '3ª Vuelta a Azucena', 'date': '2027-09-19', 'start': '2027-09-19T09:00:00-03:00', 'flyer': None, 'place': 'Azucena', 'mode': '', 'status': 'Fecha confirmada, todavía no publicamos la información de esta edición', 'open': False, 'tiers': [], 'cats': {}, 'sched': [], 'dist': {}, 'champ': '', 'incl': '', 'insc': '', 'venue': '', 'org': '', 'info': ''},
 ]
 RACES[0]['series'] = 'rural-bike-mechongue'
 RACES[1]['series'] = 'vuelta-coronel-vidal'
@@ -398,7 +399,7 @@ cal = f'''<section class="ph"><div class="wrap"><h1>Calendario</h1><p class="lea
 <section class="sec"><div class="wrap"><ul class="lineup">{''.join(race_row(r, 'h2') for r in UPCOMING)}</ul>
 </div></section>
 <section class="sec soft"><div class="wrap two"><div><h2>¿Cómo me anoto?</h2><p style="margin-top:14px;max-width:44ch">Formulario, mail, pago, comprobante. Te lo contamos paso a paso.</p><p style="margin-top:20px"><a class="btn" href="{{{{R}}}}inscripcion/">Cómo inscribirme</a></p></div>{img('corredores-reunidos-previa')}</div></section>'''
-page('calendario/index.html', 'Calendario de carreras 2026 y 2027 | Kilómetro Infinito', 'Próximas carreras cronometradas por KMI: Batán Run, Vuelta MTB a Batán, Atardecer en la Laguna, Escuela Granja, duatlones de Vivoratá y Mar Chiquita, Gardey, Miramar, Mar de las Pampas, Desafío de los Leones y Azucena. Categorías, precios e inscripción.', cal, 'calendario/', band='saludo-bajo-arco-largada-mar-de-cobo')
+page('calendario/index.html', 'Calendario de carreras 2026 y 2027 | Kilómetro Infinito', 'Próximas carreras cronometradas por KMI: Batán Run, Vuelta MTB a Batán, Atardecer en la Laguna, Escuela Granja, duatlones de Vivoratá y Mar Chiquita, Gardey, Miramar, Mar de las Pampas, Los Pinos, Desafío de los Leones y Azucena. Categorías, precios e inscripción.', cal, 'calendario/', band='saludo-bajo-arco-largada-mar-de-cobo')
 
 MOD = {'comp': 'Competitiva', 'pro': 'PRO con licencia Facimo', 'grav': 'Gravel', 'ebike': 'E-bike', 'promo': 'Promocional', 'prin': 'Principiante', '5k': '5K', '10k': '10K'}
 MODS = {'comp': 'Competitivas', 'pro': 'PRO Copa Argentina, con licencia Facimo', 'grav': 'Gravel', 'ebike': 'E-bike, única para damas y caballeros', 'promo': 'Promocionales', 'prin': 'Principiantes', '5k': '5K', '10k': '10K'}
@@ -530,6 +531,13 @@ count_p = 0
 _vistos = set()
 
 
+def _chip(tit, i):
+    t = tit.lower()
+    if re.search(r'genral|gral|general', t): return 'General'
+    if 'categ' in t: return 'Por categorías'
+    return _etiqueta(tit) or f'Tabla {i + 1}'
+
+
 def _etiqueta(tit):
     t = tit.lower()
     for k, v in (('mixt', 'Mixtos'), ('dama', 'Damas'), ('femen', 'Damas'), ('masc', 'Caballeros'), ('caball', 'Caballeros'), ('pareja', 'Parejas'), ('individual', 'Individuales'), ('posta', 'Postas'), ('promo', 'Promocionales'), ('princip', 'Principiantes'), ('compet', 'Competitivas'), ('kids', 'Kids'), ('menor', 'Menores')):
@@ -579,7 +587,7 @@ for f in sorted(glob.glob(str(D / 'results' / '*.json'))):
     place = e['place'] if e else ''
     sib = ''
     if e and len(e['pages']) > 1:
-        sib = '<div class="chips">' + ''.join(f'<a class="chip {"on" if p["slug"] == slug else ""}" href="{p["slug"]}.html">{"Por categorías" if p["kind"] == "categorias" else "General" if p["kind"] == "general" else esc(p["title"])[:30]}</a>' for p in e['pages']) + '</div>'
+        sib = '<div class="chips">' + ''.join(f'<a class="chip {"on" if p["slug"] == slug else ""}" href="{p["slug"]}.html">{"Por categorías" if p["kind"] == "categorias" else "General" if p["kind"] == "general" else _chip(p["title"], i)}</a>' for i, p in enumerate(e['pages'])) + '</div>'
     ser = f'<a href="{{{{R}}}}competencias/{e["series"]}/">{esc(SER[e["series"]]["name"])}</a> · ' if e and e.get('series') and e['series'] in SER else ''
     fl = flyer(e['flyer'], name) if e else ''
     kind = 'general' if 'general' in d['title'].lower() else 'por categorías' if 'categ' in d['title'].lower() else ''
@@ -853,7 +861,7 @@ Publicamos {S['events']} clasificaciones y {miles(S['results_unique'])} resultad
 (SITE / '.nojekyll').write_text('', encoding='utf8')
 if not NOINDEX:
     (SITE / 'CNAME').write_text(DOMAIN.split('//')[1] + '\n', encoding='utf8')
-page('404.html', 'Página no encontrada | Kilómetro Infinito', 'No encontramos esa página.', '<section class="ph"><div class="wrap"><h1>Se salió del circuito</h1><p class="lead">Esa página no está. Buscá tu nombre o andá a los resultados.</p>' + finder('nf') + '<p style="margin-top:20px"><a class="btn" href="' + RAIZ + 'resultados/">Resultados</a></p></div></section>', noindex=True, sitemap=False)
+page('404.html', 'Página no encontrada | Kilómetro Infinito', 'No encontramos esa página.', '<section class="ph"><div class="wrap"><h1>Se salió del circuito</h1><p class="lead">Esa página no está. Buscá tu nombre o andá a los resultados.</p>' + finder('nf') + '<p style="margin-top:20px"><a class="btn" href="' + RAIZ + 'resultados/">Resultados</a></p><p id="viejo" class="muted" style="margin-top:28px;max-width:52ch" hidden>¿Buscabas la página vieja de Blogger? <a id="viejo-a" href="https://kilometroinfinito.blogspot.com/">Abrila en el blog anterior</a>.</p></div></section><script>(function(){var p=location.pathname,q=location.search;if(/^\/(search|feeds|b\/|\d{4}\/|p\/)/.test(p)||/[?&](m|updated-max|max-results)=/.test(q)){var a=document.getElementById("viejo-a");a.href="https://kilometroinfinito.blogspot.com"+p+q;document.getElementById("viejo").hidden=false}})()</script>', noindex=True, sitemap=False)
 f404 = SITE / '404.html'
 f404.write_text(f404.read_text(encoding='utf8').replace('<head>', f'<head><base href="{RAIZ}">', 1), encoding='utf8')
 print('tablas', count_p, 'texto', txt_pages, 'archivo', len(arch), 'sitemap', len(written))

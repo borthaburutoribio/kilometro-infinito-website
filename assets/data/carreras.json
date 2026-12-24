@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-24",
  "anio_referencia": 2026,
  "carreras": [
   {
@@ -931,6 +931,29 @@
    "categorias": {}
   },
   {
+   "id": "vuelta-los-pinos-mtb-2027",
+   "nombre": "1ª Vuelta a Los Pinos de MTB Rural",
+   "fecha": "2027-08-15",
+   "lugar": "Los Pinos (Balcarce)",
+   "sede": "",
+   "mapa": "",
+   "tipo": "MTB rural",
+   "estado": "Fecha confirmada, todavía no publicamos la información de esta edición",
+   "inscripcion_abierta": false,
+   "cierre_inscripcion": "",
+   "horarios": [],
+   "distancias": {},
+   "campeonato": "",
+   "incluye": "",
+   "organiza": "",
+   "info": "",
+   "link": "calendario/vuelta-los-pinos-mtb-2027/",
+   "inscribirme": "",
+   "lista_inscriptos": "",
+   "tramos": [],
+   "categorias": {}
+  },
+  {
    "id": "desafio-de-los-leones-2027",
    "nombre": "9º Desafío de los Leones",
    "fecha": "2027-09-05",
@@ -956,7 +979,7 @@
   {
    "id": "vuelta-a-azucena-2027",
    "nombre": "3ª Vuelta a Azucena",
-   "fecha": "2027-09-12",
+   "fecha": "2027-09-19",
    "lugar": "Azucena",
    "sede": "",
    "mapa": "",
