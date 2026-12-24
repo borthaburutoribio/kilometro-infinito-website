@@ -308,7 +308,7 @@
         } else { await toData(f); $('#i-demo').hidden = false; }
         $('#i-res').textContent = `${d.nombre} ${d.apellido}, ${s.cat} en ${race.name}.`;
         $('#i-lista').href = race.insc || `${R}inscriptos/?c=${sel.value}`;
-        sent = true; await finish(true);
+        sent = true; try { window.gtag && gtag('event', 'generate_lead', { carrera: race.name }); } catch (er) {} await finish(true);
         go(5); $('.steps', ins).hidden = true;
       } catch (er) {
         if (!sent) await finish(false);

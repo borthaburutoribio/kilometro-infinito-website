@@ -77,6 +77,8 @@ NAV = [('Calendario', 'calendario/'), ('Resultados', 'resultados/'), ('Competenc
 written = []
 
 
+GA4 = 'G-9PCLSNTT1Q'  # Google Analytics, cuenta de Toribio (torobortha), 24/12/2026
+GA = '' if NOINDEX else f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA4}");</script>'
 _TITLES = set()
 
 
@@ -124,7 +126,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False, sitemap
     cta = f'<a class="btn y fab" href="{R}calendario/">Ver carreras e inscribirme</a>' if fab else ''
     doc = f'''<!doctype html>
 <html lang="es-AR" data-root="{R}">
-<head>
+<head>{GA}
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
