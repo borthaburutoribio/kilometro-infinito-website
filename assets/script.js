@@ -68,6 +68,10 @@
   // Marca las pasadas en las listas
   $$('[data-race-date]').forEach(li => { if (new Date(li.dataset.raceDate) < Date.now()) { const t = $('.st', li); if (t) t.textContent = 'Ya se corrió'; } });
 
+  // Esqueleto mientras carga y el brillo que destapa el contenido
+  const skel = (el, n = 6, cls = '') => { el.innerHTML = `<div class="sk ${cls}" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`; };
+  const reveal = el => { el.classList.remove('rvl'); void el.offsetWidth; el.classList.add('rvl'); el.addEventListener('animationend', () => el.classList.remove('rvl'), { once: true }); };
+
   // Buscador de corredores
   let namesP = null;
   const loadNames = () => namesP || (namesP = fetch(R + 'assets/data/names.json').then(r => r.json()).then(a => a.map(x => ({ d: x[0], c: x[1], k: norm(x[0]) }))));
@@ -97,11 +101,14 @@
     const q = new URLSearchParams(location.search).get('n');
     if (!q) return;
     const key = norm(q);
+    const pd = $('#p-data'), ske = document.createElement('div'); ske.className = 'wrap'; ske.style.paddingBlock = '40px'; pd.before(ske); skel(ske, 9);
+    ske.querySelector('.sk').insertAdjacentHTML('afterbegin', '<i class="h"></i>');
     const crc = s => { let c, r = -1; for (let i = 0; i < s.length; i++) { c = (r ^ s.charCodeAt(i)) & 255; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; r = (r >>> 8) ^ c; } return (r ^ -1) >>> 0; };
     const [races2, shard] = await Promise.all([fetch(R + 'assets/data/races.json').then(r => r.json()), fetch(R + `assets/data/r/${crc(key) % 96}.json`).then(r => r.json()).catch(() => ({}))]);
     const rows = shard[key];
     $('#p-name').textContent = q;
     document.title = q + ' · resultados en Kilómetro Infinito';
+    ske.remove();
     if (!rows) { $('#p-none').hidden = false; return; }
     const pos = r => parseInt(r[1], 10);
     const pods = rows.filter(r => pos(r) >= 1 && pos(r) <= 3).length, wins = rows.filter(r => pos(r) === 1).length;
@@ -115,7 +122,7 @@
     const top = Object.entries(places).sort((a, b) => b[1] - a[1]).slice(0, 12);
     $('#p-places').innerHTML = top.map(([a, b]) => `<li>${esc(a)} <b>${b}</b></li>`).join('');
     $('#p-rows').innerHTML = rows.map(r => { const e = races2[r[0]], p = pos(r); return `<tr class="${p >= 1 && p <= 3 ? 'pod' : ''}"><td>${esc(r[1] || '')}</td><td class="n"><a href="${R}p/${r[4]}.html?n=${encodeURIComponent(q)}">${esc(e[0])}</a></td><td style="white-space:nowrap">${fecha(e[1]).replace(/ de (\d{4})/, ' $1').replace(' de ', ' ')}</td><td class="hm">${esc(e[2])}</td><td class="hm">${esc(r[3])}</td><td>${esc(r[2])}</td></tr>`; }).join('');
-    $('#p-data').hidden = false;
+    $('#p-data').hidden = false; reveal($('#p-data'));
     const sh = $('#p-share');
     sh.addEventListener('click', async () => { const url = location.href, text = `Mis ${rows.length} carreras con el crono de KMI`; try { if (navigator.share) await navigator.share({ title: text, url }); else { await navigator.clipboard.writeText(url); sh.textContent = 'Link copiado'; } } catch { } });
   })();
@@ -287,7 +294,12 @@
       const race = RACES[sel.value], s = curPick(), t = tierOf(race);
       const d = Object.fromEntries(F.map(k => [k, $('#i-' + k).value.trim()]));
       try { if ($('#i-rec').checked) localStorage.setItem(KEY, JSON.stringify(d)); else localStorage.removeItem(KEY); } catch (er) {}
-      const btn = $('#i-send'); btn.disabled = true; btn.textContent = 'Enviando…';
+      const btn = $('#i-send'), lbl = 'Enviar inscripción';
+      btn.classList.add('pg'); btn.innerHTML = `<span class="pg-f"></span><span>Enviando…</span>`; btn.disabled = true; btn.setAttribute('aria-label', 'Enviando la inscripción');
+      const fill = btn.firstChild; let pv = 0; const tick = setInterval(() => { pv += (0.92 - pv) * 0.09; fill.style.setProperty('--p', pv.toFixed(3)); }, 160);
+      requestAnimationFrame(() => btn.classList.add('run'));
+      const finish = ok => new Promise(res => { clearInterval(tick); fill.style.setProperty('--p', ok ? 1 : 0); setTimeout(() => { btn.classList.remove('run'); if (ok) { btn.classList.add('pg-ok'); btn.lastChild.textContent = 'Inscripción enviada'; } setTimeout(res, ok ? 650 : 350); }, ok ? 450 : 300); });
+      let sent = false;
       try {
         if (cfg.url) {
           const body = { carrera: race.name, carreraId: sel.value, anio: race.year, cronograma: race.sched, lugar: race.lugar, modalidad: s.mod === 'ebike' ? 'E-bike' : s.mod, rama: { d: 'Damas', c: 'Caballeros', m: 'Mixta', u: 'Única' }[s.g], pareja: race.pair ? `${$('#i-papellido').value.trim()} ${$('#i-pnombre').value.trim()} · DNI ${$('#i-pdni').value.replace(/\D/g, '')} · ${$('#i-pnac').value} · ${$('#i-pciudad').value.trim()} · ${$('#i-pcel').value.trim()}` : '', categoria: s.cat, monto: t[s.mod], ...d, comprobante: await toData(f) };
@@ -296,10 +308,12 @@
         } else { await toData(f); $('#i-demo').hidden = false; }
         $('#i-res').textContent = `${d.nombre} ${d.apellido}, ${s.cat} en ${race.name}.`;
         $('#i-lista').href = race.insc || `${R}inscriptos/?c=${sel.value}`;
+        sent = true; await finish(true);
         go(5); $('.steps', ins).hidden = true;
       } catch (er) {
+        if (!sent) await finish(false);
         say('No se pudo enviar. Revisá la conexión y probá de nuevo. Si sigue sin andar, escribinos a kminfinito@yahoo.com.ar.');
-      } finally { btn.disabled = false; btn.textContent = 'Enviar inscripción'; }
+      } finally { btn.disabled = false; btn.classList.remove('pg', 'run', 'pg-ok'); btn.removeAttribute('aria-label'); btn.textContent = lbl; }
     });
   }
 
@@ -319,11 +333,11 @@
     const load = async () => {
       const c = cfg[sel.value], yo = ++turno; if (!c) { num.textContent = 'No hay carreras con inscripción abierta.'; return; }
       $('#l-sub').textContent = `${c.name}. ${c.when}`; $('#l-go').href = `${R}inscribirme/?c=${sel.value}`;
-      rows = []; out.innerHTML = ''; inp.value = ''; busca.hidden = true; num.textContent = 'Cargando la lista…';
+      rows = []; skel(out, 8); inp.value = ''; busca.hidden = true; num.textContent = 'Cargando la lista…';
       try {
         const j = await (await fetch(`${lst.dataset.url}?inscriptos=${encodeURIComponent(c.name)}`)).json();
-        if (yo !== turno) return; if (!Array.isArray(j.inscriptos)) throw new Error('formato'); rows = j.inscriptos; busca.hidden = !rows.length; draw();
-      } catch (e) { if (yo === turno) num.textContent = 'No pudimos cargar la lista. Probá de nuevo en un rato.'; }
+        if (yo !== turno) return; if (!Array.isArray(j.inscriptos)) throw new Error('formato'); rows = j.inscriptos; busca.hidden = !rows.length; draw(); reveal(out);
+      } catch (e) { if (yo === turno) { out.innerHTML = ''; num.textContent = 'No pudimos cargar la lista. Probá de nuevo en un rato.'; } }
     };
     sel.addEventListener('change', () => { history.replaceState(null, '', '?c=' + sel.value); load(); }); inp.addEventListener('input', draw); busca.addEventListener('submit', e => { e.preventDefault(); draw(); inp.blur(); }); load();
   }
@@ -358,10 +372,10 @@
     };
     if (!url) verDemo();
     else {
-      list.innerHTML = '<p>Cargando las carreras…</p>';
+      skel(list, 6, 'cards');
       fetch(url + '?fotos=lista').then(r => r.json()).then(al => {
         if (!al.length) { verDemo(); return; }
-        list.innerHTML = al.map(a => card(a.nombre, a.n, th(a.tapa, 600), a.id)).join('');
+        list.innerHTML = al.map(a => card(a.nombre, a.n, th(a.tapa, 600), a.id)).join(''); reveal(list);
         list.onclick = e => { const b = e.target.closest('.alb'); if (!b) return; b.disabled = true;
           fetch(url + '?fotos=' + encodeURIComponent(b.dataset.act)).then(r => r.json()).then(d => open(d.nombre, d.fotos.map(id => ({ small: th(id, 600), full: th(id, 1600), dl: 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id) })))).finally(() => { b.disabled = false; }); };
       }).catch(() => { list.innerHTML = '<p>No pudimos cargar las fotos. Probá de nuevo en un rato.</p>'; });
@@ -410,5 +424,98 @@
       const f = t => { const p = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString('es-AR'); if (p < 1) requestAnimationFrame(f); };
       requestAnimationFrame(f);
     }); io.observe(el);
+  });
+  // ---------- Microinteracciones (24/12) ----------
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  // Mueve un elemento de un rectángulo a otro: el borde de adelante sale primero y el de atrás lo alcanza
+  const glide = (el, from, to, onEnd) => {
+    if (el._raf) cancelAnimationFrame(el._raf);
+    const set = r => { el.style.left = r.l + 'px'; el.style.top = r.t + 'px'; el.style.width = Math.max(0, r.r - r.l) + 'px'; el.style.height = Math.max(0, r.b - r.t) + 'px'; };
+    if (!from) { set(to); onEnd && onEnd(); return; }
+    const fwdX = to.l > from.l, fwdY = to.t > from.t, t0 = performance.now(), FAST = 230, SLOW = 430;
+    const out = x => 1 - Math.pow(1 - x, 3), back = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+    const ed = (a, b, lead, t) => { const p = Math.min(1, t / (lead ? FAST : SLOW)); return a + (b - a) * (lead ? out(p) : back(p)); };
+    const step = now => {
+      const t = now - t0;
+      set({ l: ed(from.l, to.l, !fwdX, t), r: ed(from.r, to.r, fwdX, t), t: ed(from.t, to.t, !fwdY, t), b: ed(from.b, to.b, fwdY, t) });
+      if (t < SLOW) el._raf = requestAnimationFrame(step); else { set(to); el._raf = 0; onEnd && onEnd(); }
+    };
+    el._raf = requestAnimationFrame(step);
+  };
+  const relRect = (el, box) => { const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(); return { l: a.left - b.left, r: a.right - b.left, t: a.top - b.top, b: a.bottom - b.top }; };
+
+  // 1 + 4. Pastilla que viaja entre las opciones (modalidad, rama)
+  $$('.seg').forEach(seg => {
+    const th = document.createElement('span'); th.className = 'seg-th'; th.setAttribute('aria-hidden', 'true');
+    seg.classList.add('th'); seg.prepend(th);
+    let cur = null;
+    const place = anim => {
+      const b = $('.seg-b[aria-pressed="true"]', seg);
+      if (!anim && th._raf) return;
+      if (!b || !seg.offsetParent) { th.classList.remove('on'); cur = null; return; }
+      const to = relRect(b, seg); glide(th, anim && cur ? cur : null, to); cur = to; th.classList.add('on');
+    };
+    seg.addEventListener('click', e => { if (e.target.closest('.seg-b')) requestAnimationFrame(() => place(true)); });
+    new MutationObserver(() => requestAnimationFrame(() => place(false))).observe(seg, { attributes: true, attributeFilter: ['hidden'] });
+    addEventListener('resize', () => place(false)); place(false);
+    ['click', 'change'].forEach(ev => document.addEventListener(ev, e => { if (!seg.contains(e.target)) requestAnimationFrame(() => place(false)); }));
+    setTimeout(() => place(false), 400);
+  });
+
+  // 4. Rayita del menú de la compu
+  const navEl = $('.nav');
+  if (navEl) {
+    const u = document.createElement('span'); u.className = 'nav-u'; u.setAttribute('aria-hidden', 'true'); navEl.append(u);
+    const links = $$('a:not(.btn)', navEl), home = $('a[aria-current=page]:not(.btn)', navEl); let cur = null;
+    const rectOf = a => { const r = relRect(a, navEl); return { l: r.l, r: r.r, t: r.b - 7, b: r.b - 4.5 }; };
+    const go = a => { if (!a || innerWidth <= 1060) { u.classList.remove('on'); cur = null; return; } const to = rectOf(a); glide(u, cur, to); cur = to; u.classList.add('on'); };
+    links.forEach(a => { a.addEventListener('mouseenter', () => go(a)); a.addEventListener('focus', () => go(a)); });
+    navEl.addEventListener('mouseleave', () => home ? go(home) : (u.classList.remove('on'), cur = null));
+    addEventListener('resize', () => { cur = null; go(home); });
+    if (document.fonts) document.fonts.ready.then(() => go(home)); else go(home);
+  }
+
+  // 7. El menú del celular nace del botón
+  if (mt && navEl) {
+    const origin = () => { const b = mt.getBoundingClientRect(), n = navEl.getBoundingClientRect(); navEl.style.setProperty('--ox', (b.left + b.width / 2 - n.left) + 'px'); navEl.style.setProperty('--oy', (b.top + b.height / 2 - n.top) + 'px'); };
+    mt.addEventListener('pointerdown', origin); mt.addEventListener('keydown', origin); origin();
+  }
+
+  // 8. Buscador del encabezado
+  const hs = $('.hs');
+  if (hs) {
+    const hb = $('.hs-i', hs), hi = $('input', hs), hul = $('.sug', hs);
+    const width = () => { const wrap = hs.parentElement, wr = wrap.getBoundingClientRect(), pad = parseFloat(getComputedStyle(wrap).paddingLeft) || 0, r = hs.getBoundingClientRect(); return Math.min(380, r.right - wr.left - pad); };
+    const open = () => { hs.style.setProperty('--hsw', width() + 'px'); hs.classList.add('open'); hb.setAttribute('aria-expanded', 'true'); hb.setAttribute('aria-label', 'Cerrar el buscador'); hi.tabIndex = 0; setTimeout(() => hi.focus(), 120); };
+    const close = () => { hs.classList.remove('open'); hb.setAttribute('aria-expanded', 'false'); hb.setAttribute('aria-label', 'Buscar un corredor'); hi.tabIndex = -1; hi.value = ''; hul.innerHTML = ''; };
+    hb.addEventListener('click', () => hs.classList.contains('open') ? close() : open());
+    hi.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); hb.focus(); } });
+    document.addEventListener('click', e => { if (hs.classList.contains('open') && !hs.contains(e.target) && !hi.value) close(); });
+  }
+
+  // 3. Botones imán: se inclinan hacia el mouse, el texto un poco más
+  $$('.btn.y, .nav a.btn, .hero .btn').forEach(b => {
+    if (b.closest('.seg,.nav-st')) return;
+    if (![...b.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || b.children.length) return;
+    b.classList.add('mg'); b.innerHTML = `<span class="mg-l">${b.innerHTML}</span>`;
+    b.addEventListener('pointermove', e => {
+      if (!FINE.matches) return;
+      const r = b.getBoundingClientRect(), dx = (e.clientX - r.left - r.width / 2) / (r.width / 2), dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+      b.classList.add('mv'); b.style.setProperty('--mx', dx * 6 + 'px'); b.style.setProperty('--my', dy * 5 + 'px'); b.style.setProperty('--lx', dx * 4 + 'px'); b.style.setProperty('--ly', dy * 3 + 'px');
+    });
+    b.addEventListener('pointerleave', () => { b.classList.remove('mv'); ['--mx', '--my', '--lx', '--ly'].forEach(k => b.style.removeProperty(k)); });
+  });
+  // "Lo que viene": ver todas las fechas
+  $$('.more[aria-controls]').forEach(b => {
+    const ul = document.getElementById(b.getAttribute('aria-controls')), txt = b.textContent;
+    b.addEventListener('click', () => {
+      const open = ul.classList.contains('clamp'), h0 = ul.offsetHeight;
+      ul.classList.toggle('clamp', !open);
+      $$('li', ul).forEach((li, i) => { li.classList.remove('new'); if (open && i >= 5) { li.style.animationDelay = Math.min(i - 5, 10) * 40 + 'ms'; li.classList.add('new'); } });
+      const h1 = ul.offsetHeight;
+      if (innerWidth > 1100) { ul.style.height = h0 + 'px'; void ul.offsetHeight; ul.style.height = h1 + 'px'; setTimeout(() => { ul.style.height = ''; }, 600); }
+      b.setAttribute('aria-expanded', String(open)); b.textContent = open ? b.dataset.less : txt;
+      if (!open) ul.closest('section').scrollIntoView({ block: 'start' });
+    });
   });
 })();

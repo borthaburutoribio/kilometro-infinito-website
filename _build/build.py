@@ -8,7 +8,7 @@ D = B / 'data'
 NOINDEX = False          # muestra. Al lanzar: False, y solo eso (crea el CNAME y arregla el 404 y los buscadores)
 RAIZ = '/kilometro-infinito-website/' if NOINDEX else '/'
 DOMAIN = 'https://www.kilometroinfinito.com.ar'
-V = "23"
+V = "24"
 WA = '5492494551251'    # (0249) 15-455-1251, A CONFIRMAR que tenga WhatsApp
 # Inscripción: URL de la app de Google (Apps Script) de Adrián. Vacía = modo muestra (no guarda nada).
 INSC_URL = 'https://script.google.com/macros/s/AKfycbyX5nslH1D2sNbe-xS3zNK0K2HwgkS162-wRtogjChUb85MXXIOvM4e_7yzB82oYqyEYQ/exec'
@@ -108,6 +108,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False, sitemap
 <header class="bar"><a class="pub-top" href="{R}publicidad/"><span>¿Tenés una marca o un comercio?</span> <b>Publicitá en KMI</b></a><div class="wrap">
 <a class="brand" href="{R}"><img src="{R}assets/img/logo-kmi.webp" width="44" height="44" alt="">Kilómetro Infinito</a>
 <button class="menu-t" aria-expanded="false">Menú</button>
+<form class="hs" data-finder role="search" autocomplete="off"><div class="hs-box"><button type="button" class="hs-i" aria-label="Buscar un corredor" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><label class="sr" for="f-hs">Buscá un corredor por nombre</label><input id="f-hs" type="search" placeholder="Buscá tu nombre" autocomplete="off" enterkeyhint="search" tabindex="-1"></div><ul class="sug" aria-live="polite"></ul></form>
 <nav class="nav" aria-label="Principal">{nav}<a class="btn" href="{R}contacto/">Contacto</a></nav>
 </div></header>
 <main id="main">
@@ -338,7 +339,8 @@ home = f'''
 
 <section class="sec yel"><div class="wrap">
 <div class="sec-h"><h2>Lo que viene</h2><p>En cada carrera ponés tu año de nacimiento y te decimos tu categoría y cuánto pagás hoy.</p></div>
-<ul class="lineup">{''.join(race_row(r) for r in UPCOMING)}</ul>
+<ul class="lineup{' clamp' if len(UPCOMING) > 5 else ''}" id="lineup">{''.join(race_row(r) for r in UPCOMING)}</ul>
+{f'<div class="more-w"><button type="button" class="btn line more" aria-expanded="false" aria-controls="lineup" data-less="Ver menos">Ver las {len(UPCOMING)} fechas</button><a class="more-cal" href="{{{{R}}}}calendario/">Ir al calendario</a></div>' if len(UPCOMING) > 5 else ''}
 </div></section>
 
 <section class="full find on-ink">{img('arco-negro-llegada-camino', 'bg') if False else img('largada-running-arco-rojo', 'bg')}<div class="wrap">
@@ -861,7 +863,7 @@ Publicamos {S['events']} clasificaciones y {miles(S['results_unique'])} resultad
 (SITE / '.nojekyll').write_text('', encoding='utf8')
 if not NOINDEX:
     (SITE / 'CNAME').write_text(DOMAIN.split('//')[1] + '\n', encoding='utf8')
-page('404.html', 'Página no encontrada | Kilómetro Infinito', 'No encontramos esa página.', '<section class="ph"><div class="wrap"><h1>Se salió del circuito</h1><p class="lead">Esa página no está. Buscá tu nombre o andá a los resultados.</p>' + finder('nf') + '<p style="margin-top:20px"><a class="btn" href="' + RAIZ + 'resultados/">Resultados</a></p><p id="viejo" class="muted" style="margin-top:28px;max-width:52ch" hidden>¿Buscabas la página vieja de Blogger? <a id="viejo-a" href="https://kilometroinfinito.blogspot.com/">Abrila en el blog anterior</a>.</p></div></section><script>(function(){var p=location.pathname,q=location.search;if(/^\/(search|feeds|b\/|\d{4}\/|p\/)/.test(p)||/[?&](m|updated-max|max-results)=/.test(q)){var a=document.getElementById("viejo-a");a.href="https://kilometroinfinito.blogspot.com"+p+q;document.getElementById("viejo").hidden=false}})()</script>', noindex=True, sitemap=False)
+page('404.html', 'Página no encontrada | Kilómetro Infinito', 'No encontramos esa página.', '<section class="ph"><div class="wrap"><h1>Se salió del circuito</h1><p class="lead">Esa página no está. Buscá tu nombre o andá a los resultados.</p>' + finder('nf') + '<p style="margin-top:20px"><a class="btn" href="' + RAIZ + 'resultados/">Resultados</a></p><p id="viejo" class="muted" style="margin-top:28px;max-width:52ch" hidden>¿Buscabas la página vieja de Blogger? <a id="viejo-a" href="https://kilometroinfinito.blogspot.com/">Abrila en el blog anterior</a>.</p></div></section><script>(function(){var p=location.pathname,q=location.search;if(/^\\/(search|feeds|b\\/|\\d{4}\\/|p\\/)/.test(p)||/[?&](m|updated-max|max-results)=/.test(q)){var a=document.getElementById("viejo-a");a.href="https://kilometroinfinito.blogspot.com"+p+q;document.getElementById("viejo").hidden=false}})()</script>', noindex=True, sitemap=False)
 f404 = SITE / '404.html'
 f404.write_text(f404.read_text(encoding='utf8').replace('<head>', f'<head><base href="{RAIZ}">', 1), encoding='utf8')
 print('tablas', count_p, 'texto', txt_pages, 'archivo', len(arch), 'sitemap', len(written))
