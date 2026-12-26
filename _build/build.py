@@ -856,7 +856,7 @@ def text_of(c):
 
 have_tables = {p.stem for p in (D / 'results').glob('*.json')}
 txt_pages = 0
-for f in glob.glob(str(B / 'raw/pages/*.json')):
+for f in sorted(glob.glob(str(B / 'raw/pages/*.json'))):
     p = json.load(open(f, encoding='utf8'))
     slug = p['u'].split('/p/')[-1].replace('.html', '')
     if slug in have_tables:
