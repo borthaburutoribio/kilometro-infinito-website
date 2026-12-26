@@ -18,7 +18,7 @@ for d,k in [('www.kilometroinfinito.com.ar','km'),('www.kmitodoapulmon.com.ar','
         j=get(f'https://www.blogger.com/feeds/{BID[d]}/pages/summary?alt=json&max-results=150&start-index={i}')
         e=j['feed'].get('entry',[])
         if not e: break
-        pg+=[{'t':x['title']['$t'],'d':x['published']['$t'][:10],'id':x['id']['$t'].split('page-')[-1],'u':[l['href'] for l in x['link'] if l['rel']=='alternate'][0]} for x in e]
+        pg+=[{'t':x['title']['$t'],'d':x['published']['$t'][:10],'id':x['id']['$t'].split('page-')[-1],'up':x['updated']['$t'],'u':[l['href'] for l in x['link'] if l['rel']=='alternate'][0]} for x in e]
         i+=len(e); time.sleep(.3)
     json.dump(pg,open(R/f'pages_{k}.json','w',encoding='utf8'),ensure_ascii=False,indent=0)
     print(d,'posts',len(out),'pages',len(pg))

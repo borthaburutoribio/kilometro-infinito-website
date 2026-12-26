@@ -1,0 +1,76 @@
+# Robot de KMI: lee el Blogger de Adrián y publica en la web los resultados nuevos o corregidos.
+# Corre solo cada 2 horas. Si algo falla, GitHub manda un mail a la cuenta dueña del repo.
+name: Actualizar desde Blogger
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-blogger
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recuperar lo ya bajado
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: _build/raw/pages
+          key: blogger-pages-none
+          restore-keys: blogger-pages-
+
+      - name: Preparar archivos fijos
+        run: |
+          mkdir -p _build/raw/flyers _build/raw/pages _build/data
+          cp _build/seed/flyers.json _build/raw/flyers.json
+          cp _build/seed/photos.json _build/data/photos.json
+          while read -r f; do touch "_build/raw/flyers/$f"; done < _build/seed/flyers_ok.txt
+
+      - name: Leer Blogger
+        working-directory: _build
+        run: |
+          python fetch_feeds.py
+          python fetch_pages.py | tee "$RUNNER_TEMP/bajadas.txt"
+
+      - name: Guardar lo bajado
+        uses: actions/cache/save@v4
+        with:
+          path: _build/raw/pages
+          key: blogger-pages-${{ hashFiles('_build/raw/pages_km.json') }}
+        continue-on-error: true
+
+      - name: Rearmar la web
+        working-directory: _build
+        run: |
+          python parse_results.py
+          python make_data.py
+          python build.py | tee "$RUNNER_TEMP/build.txt"
+
+      - name: Controlar y publicar
+        run: |
+          # Freno de seguridad: el robot nunca borra páginas. Si faltara alguna, no publica.
+          borradas=$(git status --porcelain | grep -c '^ D' || true)
+          if [ "$borradas" != "0" ]; then
+            echo "Se iban a borrar $borradas archivos. No publico."; git status --porcelain | grep '^ D' | head -20; exit 1
+          fi
+          if [ -z "$(git status --porcelain)" ]; then echo "Sin cambios."; exit 0; fi
+          nuevas=$(grep -c "^NUEVA/EDITADA" "$RUNNER_TEMP/bajadas.txt" || true)
+          git config user.name "Robot KMI"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Actualización automática desde Blogger ($nuevas páginas nuevas o editadas)"
+          git push
