@@ -160,8 +160,22 @@ def page(path, title, desc, body, active='', schema=None, noindex=False, sitemap
     f = SITE / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(doc, encoding='utf8')
-    if sitemap:
+    if sitemap and not (noindex or NOINDEX):  # en el sitemap solo va lo que queremos que Google muestre
         written.append(url)
+
+
+def redir(path, target, title):
+    """Dirección vieja que ahora vive en otra página. GitHub Pages no hace 301: Google toma
+    refresh 0 + canonical como redirección permanente (por eso NO lleva noindex)."""
+    R = '../' * path.count('/') or './'
+    f = SITE / path
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f'''<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<link rel="canonical" href="{DOMAIN}/{target}">
+<meta http-equiv="refresh" content="0; url={R}{target}">
+</head><body><p><a href="{R}{target}">{esc(title)}</a></p></body></html>''', encoding='utf8')
 
 
 def finder(pid='home', on_ink=True, label='Escribí tu nombre o apellido'):
@@ -527,7 +541,7 @@ for r in RACES:
             _ev['offers'] = {'@type': 'AggregateOffer', 'priceCurrency': 'ARS', 'lowPrice': min(_pr), 'highPrice': max(_pr), 'availability': 'https://schema.org/InStock', 'validFrom': _vig[0]['from'], 'url': f'{DOMAIN}/inscribirme/?c={r["id"]}'}
     page(f'calendario/{r["id"]}/index.html', f'{r["name"]}, {"postergada" if r.get("tbd") else fdate(r["date"])} | Inscripción y categorías', f'{r["name"]} en {r["place"]}, {when(r)}. {r["status"]}. Categorías, precios por fecha e inscripción.', body, 'calendario/', schema=schema, band=r.get('band'), fab=not r['open'])
     if r.get('old'):
-        page(f'p/{r["old"]}.html', r['name'], r['status'], f'<section class="ph"><div class="wrap"><h1 class="mid">{esc(r["name"])}</h1><p class="lead"><a href="{{{{R}}}}calendario/{r["id"]}/">Esta carrera se mudó acá</a></p></div></section><script>location.replace("../calendario/{r["id"]}/")</script>', noindex=True, sitemap=False)
+        redir(f'p/{r["old"]}.html', f'calendario/{r["id"]}/', r['name'])
 
 # ---------------------------------------------------------------- Resultados
 def race_li(e):
@@ -557,6 +571,7 @@ res = f'''<section class="ph"><div class="wrap"><h1>Resultados</h1><p class="lea
 <select id="rl-p" aria-label="Lugar"><option value="">Todos los lugares</option>{places_opts}</select><span id="rl-c" class="small" aria-live="polite">{S['events']} carreras</span></div>
 {listing}
 <p style="margin-top:40px"><a class="btn line" href="{{{{R}}}}archivo/">Ver el archivo 2010 a 2014</a></p>
+<p style="margin-top:22px">Resultados por año: {' · '.join(f'<a href="{{{{R}}}}{y}/">{y}</a>' for y in years)}</p>
 </div></section>
 <section class="sec ink on-ink"><div class="wrap two"><div><h2>Los que más corrieron</h2><p style="margin-top:14px;max-width:40ch">Contando las clasificaciones publicadas en esta web. Si dos personas se llaman igual, acá cuentan como una; y si te anotaste de dos formas distintas, como dos.</p></div><ol class="rank">{rank}</ol></div></section>'''
 page('resultados/index.html', 'Resultados y clasificaciones de carreras | Kilómetro Infinito', f'Clasificaciones de {S["events"]} carreras de MTB, duatlón y running del sudeste bonaerense. Buscá tu nombre y encontrá tus tiempos.', res, 'resultados/', band='ciclista-barro-arco-negro')
@@ -842,8 +857,8 @@ page('inscribirme/index.html', 'Inscribirme | Kilómetro Infinito', 'Inscribite 
 cont = f'''<section class="ph"><div class="wrap"><h1>Contacto</h1><p class="lead">Adrián Eduardo Poó, Ayacucho, provincia de Buenos Aires.</p></div></section>
 <section class="sec"><div class="wrap two"><div><a class="mail" style="font-size:clamp(1.4rem,3.7vw,4rem)" href="mailto:{MAIL}">{MAIL}</a><dl class="facts" style="margin-top:28px"><dt>WhatsApp y teléfono</dt><dd><a href="https://wa.me/{WA}">(0249) 15-455-1251</a></dd><dt>Instagram</dt><dd><a href="{IG}" rel="noopener">@kminfinito</a></dd><dt>Facebook</dt><dd>Adrián Eduardo Poó (Kilómetro Infinito)</dd><dt>Inscripción en persona</dt><dd>Bikes Amigorena, Colón 7199, Mar del Plata</dd></dl><div class="btns" style="margin-top:24px"><a class="btn" href="{{{{R}}}}cronometraje/#presupuesto">Pedir presupuesto</a><a class="btn line" href="{{{{R}}}}calendario/">Inscribirme en una carrera</a></div></div>{img('adrian-poo-sombrero-locucion')}</div></section>'''
 page('contacto/index.html', 'Contacto | Kilómetro Infinito, Ayacucho', 'Teléfono, WhatsApp, mail e Instagram de Kilómetro Infinito (KMI), cronometraje de carreras en Ayacucho, provincia de Buenos Aires.', cont, 'contacto/')
-page('p/contacto.html', 'Contacto', 'Contacto', '<section class="ph"><div class="wrap"><h1 class="mid"><a href="{{R}}contacto/">Contacto</a></h1></div></section><script>location.replace("../contacto/")</script>', noindex=True, sitemap=False)
-page('p/calendario-de-competencias-2025-con-el.html', 'Calendario', 'Calendario', '<section class="ph"><div class="wrap"><h1 class="mid"><a href="{{R}}calendario/">Calendario</a></h1></div></section><script>location.replace("../calendario/")</script>', noindex=True, sitemap=False)
+redir('p/contacto.html', 'contacto/', 'Contacto')
+redir('p/calendario-de-competencias-2025-con-el.html', 'calendario/', 'Calendario')
 
 
 # ---------------------------------------------------------------- Páginas viejas de solo texto y posteos
@@ -854,12 +869,47 @@ def text_of(c):
     return [re.sub(r'\s+', ' ', x).strip() for x in t.split('\n') if x.strip()]
 
 
+# Direcciones viejas que Google todavía muestra o que Adrián borró en Blogger → su página de hoy
+MUDADAS = {
+    '2024/09/calendario-de-competencias-2025-con-el.html': 'calendario/',
+    'p/proximas-competencias-programadas-para.html': 'calendario/',
+    '2026/12/9a-vuelta-de-mtb-rural-batan-copa.html': 'calendario/vuelta-mtb-batan-2027/',
+    '2026/12/batan-run-2da-edicion-06marzo2027-batan.html': 'calendario/batan-run-2027/',
+    '2026/06/ii-duatlon-cross-batan-27sep2026-batan.html': 'p/2-dua-cross-batan-27092026-batan.html',
+    '2024/08/corriendo-por-mar-de-cobo-4-edicion.htm': 'p/4-corriendo-por-mar-de-cobo-03112024.html',
+    '2024/08/corriendo-por-mar-de-cobo-4-edicion.html': 'p/4-corriendo-por-mar-de-cobo-03112024.html',
+    '2026/05/rally-endurance-las-3-horas-mtb-de.html': 'p/rally-endurance-las-3hs-de-mtb-en.html',
+    '2026/03/1-duatlon-rural-vivorata-domingo-10-de.html': 'p/1-duatlon-rural-vivorata-17052026.html',
+    '2026/09/6-rural-bike-mechongue-08-noviembre.html': 'p/6-ruralbike-del-acept-n-20-mechongue.html',
+    '2026/07/5-duatlon-rural-laguna-de-mar-chiquita.html': 'p/6-dualton-rural-laguna-mar-chiquita.html',
+    '2026/07/corriendo-por-mar-de-cobo-11octubre2026.html': 'p/mar-de-cobo-corre-6ta-edicion-11102026.html',
+    'p/temple-de-acero-orden-de-largadas-36.html': 'p/temple-de-acero-el-desafio.html',
+    'p/8-desafio-de-los-leones-06092026.html': 'p/8-desafio-de-los-leones-06092026_01980960975.html',
+    '2026/07/8-edicion-desafio-de-los-leones.html': 'p/8-desafio-de-los-leones-06092026_01980960975.html',
+    '2026/01/desafio-de-los-leones-8-edicion.html': 'p/8-desafio-de-los-leones-06092026_01980960975.html',
+    '2026/04/5-rally-cross-miramar-07jun2026-miramar.html': 'p/5-rally-cross-miramar-07jun2026.html',
+    '2024/05/mtb-rural-de-la-esc-16-balcarce.html': 'p/2do-rural-bike-de-la-escuela-nro-16-09.html',
+    '2026/08/mtb-series-sierra-de-los-difuntos-4ta.html': 'p/4-mtb-series-sierra-de-los-difuntos.html',
+    '2026/03/10-vuelta-gardey-contrarreloj-en.html': 'p/10-vuelta-gardey-31052026-clasificacion.html',
+    'p/10-vuelta-gardey-31mayo2025-orden-de.html': 'p/10-vuelta-gardey-31052026-clasificacion.html',
+    '2026/06/3-rally-mtb-mar-de-las-pampas-02ago2026.html': 'p/3-rally-solidario-mar-de-las-pampas.html',
+    '2026/01/8va-vuelta-mtb-rural-batan-1-de-marzo.html': 'p/8-vuelta-de-mtb-rural-batan-01032026.html',
+    '2026/06/4-rally-mar-y-sierras-1309206-mar-del.html': 'p/4-rally-mar-y-sierras-13092026.html',
+    '2026/07/2-vuelta-de-ciclismo-rural-azucena.html': 'p/2a-vuelta-de-ciclismo-rural-azucena.html',
+    '2025/08/1-duatlon-cross-batan-23nov2025-batan.html': 'p/1-duatlon-cross-batan-23112025-batan.html',
+    '2026/04/gran-premio-160-aniversario-de-ayacucho.html': 'p/gran-premio-160-aniversario-de-ayacucho_0367152187.html',
+    'p/gran-premio-160-aniversario-de-ayacucho.html': 'p/gran-premio-160-aniversario-de-ayacucho_0367152187.html',
+    '2026/01/20-vuelta-la-escuela-granja-tandil.html': 'p/20-vuelta-la-escuela-granja-15032026.html',
+    '2026/05/1-duatlon-rural-coronel-vidal-domingo.html': '2026/',
+    '2026/01/1-rural-bike-dia-internacional-de-la.html': '2026/',
+}
+
 have_tables = {p.stem for p in (D / 'results').glob('*.json')}
 txt_pages = 0
 for f in sorted(glob.glob(str(B / 'raw/pages/*.json'))):
     p = json.load(open(f, encoding='utf8'))
     slug = p['u'].split('/p/')[-1].replace('.html', '')
-    if slug in have_tables:
+    if slug in have_tables or f'p/{slug}.html' in MUDADAS:
         continue
     lines = text_of(p['c'])
     if not lines:
@@ -882,8 +932,9 @@ for e in posts:
     ev = ev_by_post.get(u)
     if ev:
         first = ev['pages'][0]['slug']
-        b = f'<section class="ph"><div class="wrap"><h1 class="mid">{esc(ev["name"])}</h1><p class="lead"><a href="{{{{R}}}}p/{first}.html">Ver la clasificación</a></p></div></section><script>location.replace("{"../../p/" + first + ".html"}")</script>'
-        page(u, ev['name'], f'Clasificación de {ev["name"]}.', b, noindex=True, sitemap=False)
+        redir(u, f'p/{first}.html', ev['name'])
+        continue
+    if u in MUDADAS:
         continue
     lines = text_of(e['content']['$t'])
     fl = fl_by.get((d, e['title']['$t']))
@@ -894,6 +945,35 @@ for e in posts:
 arch.sort(reverse=True)
 page('archivo/index.html', 'Archivo de KMI, 2010 a 2021 | Kilómetro Infinito', 'Los primeros años de Kilómetro Infinito: crónicas, fotos y clasificaciones publicadas en el blog desde 2010.',
      f'<section class="ph"><div class="wrap"><h1>Archivo</h1><p class="lead">Lo que fuimos publicando desde 2010: crónicas, avisos y clasificaciones de antes de que tuvieran su propia tabla.</p></div></section><section class="sec"><div class="wrap"><ul class="rank" style="columns:1">' + ''.join(f'<li><a href="{{{{R}}}}{u}">{esc(t)}<span>{fdate(d)}</span></a></li>' for d, t, u in arch) + '</ul></div></section>', 'resultados/')
+
+# Año y mes: las direcciones /2026/ y /2026/11/ del Blogger, que Google sigue mostrando
+_MES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+_hdr = lambda crumbs, h, lead: f'<section class="ph"><div class="wrap"><p class="crumbs">{crumbs}</p><h1 class="mid">{h}</h1><p class="lead">{lead}</p></div></section>'
+_res = '<a href="{{R}}resultados/">Resultados</a>'
+_cls = lambda n: f'{n} carrera' + ('s' if n != 1 else '')
+_meses = {(u[:4], u[5:7]) for _, _, u in arch} | {(e['date'][:4], e['date'][5:7]) for e in E} | {(e['post'][:4], e['post'][5:7]) for e in E if e.get('post')}
+_meses = {(y, m) for y, m in _meses if y.isdigit() and m.isdigit()}
+for y in sorted({y for y, _ in _meses}):
+    evs = by_year.get(y, [])
+    ms = sorted(m for yy, m in _meses if yy == y)
+    links = ' · '.join(f'<a href="{{{{R}}}}{y}/{m}/">{_MES[int(m) - 1].capitalize()}</a>' for m in ms)
+    posts_y = [a for a in arch if a[2].startswith(y + '/') and a[2] not in MUDADAS]
+    extra = '<h2 style="font-size:var(--lead);margin:40px 0 12px">Publicaciones de ' + y + '</h2><ul class="rank" style="columns:1">' + ''.join(f'<li><a href="{{{{R}}}}{u}">{esc(t)}<span>{fdate(d)}</span></a></li>' for d, t, u in posts_y) + '</ul>' if posts_y else ''
+    lugares = list(dict.fromkeys(e['place'] for e in evs if e['place']))
+    page(f'{y}/index.html', f'Carreras {y}: resultados y clasificaciones | Kilómetro Infinito', (f'{_cls(len(evs))} de {y} con el crono de KMI: clasificación general y por categorías' + (f' en {", ".join(lugares[:4])} y más.' if len(lugares) > 4 else '.')) if evs else f'Publicaciones de Kilómetro Infinito en {y}.',
+         _hdr(_res, f'Carreras de {y}', (f'{_cls(len(evs))} con clasificación. ' if evs else '') + 'Por mes: ' + links) + f'<section class="sec"><div class="wrap"><ul class="races">{"".join(race_li(e) for e in evs)}</ul>{extra}</div></section>', 'resultados/', noindex=not evs)
+    for m in ms:
+        me = [e for e in evs if e['date'][5:7] == m]
+        mp_ = [a for a in arch if a[2].startswith(f'{y}/{m}/') and a[2] not in MUDADAS]
+        prox = [r for r in RACES if r['date'][:7] == f'{y}-{m}' and not me]
+        nm = f'{_MES[int(m) - 1]} de {y}'
+        ex = '<ul class="rank" style="columns:1;margin-top:30px">' + ''.join(f'<li><a href="{{{{R}}}}{u}">{esc(t)}<span>{fdate(d)}</span></a></li>' for d, t, u in mp_) + '</ul>' if mp_ else ''
+        px = '<ul class="rank" style="columns:1">' + ''.join(f'<li><a href="{{{{R}}}}calendario/{r["id"]}/">{esc(r["name"])}<span>{fdate(r["date"])}</span></a></li>' for r in prox) + '</ul>' if prox else ''
+        page(f'{y}/{m}/index.html', f'Carreras de {nm}: resultados | Kilómetro Infinito', f'Resultados de {nm} con el crono de KMI: ' + ', '.join(e['name'] for e in me[:3]) + '.' if me else f'Publicaciones de Kilómetro Infinito de {nm}.',
+             _hdr(_res + f' · <a href="{{{{R}}}}{y}/">{y}</a>', f'Carreras de {nm}', f'{_cls(len(me))} con clasificación.' if me else 'Ese mes no hubo clasificaciones publicadas.') + f'<section class="sec"><div class="wrap">{px}<ul class="races">{"".join(race_li(e) for e in me)}</ul>{ex}<p style="margin-top:34px"><a class="btn line" href="{{{{R}}}}{y}/">Todas las carreras de {y}</a></p></div></section>', 'resultados/', noindex=not me)
+for u, t in MUDADAS.items():
+    assert (SITE / (t if t.endswith('.html') else t + 'index.html')).exists(), t
+    redir(u, t, 'Kilómetro Infinito')
 
 # ---------------------------------------------------------------- Técnicos
 (SITE / 'robots.txt').write_text(('User-agent: *\nDisallow: /\n' if NOINDEX else 'User-agent: *\nAllow: /\nDisallow: /corredor/\n') + f'Sitemap: {DOMAIN}/sitemap.xml\n', encoding='utf8')
